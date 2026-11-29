@@ -45,4 +45,4 @@ Už 50 MHz sporadinio E plėtrą: **Johan IW2DNI** ir **Fabio IZ7NLJ**.
 
 ## Licencija
 
-E-LAYER ANALYZER yra laisva programinė įranga, licencijuota pagal **GNU GPL-3.0** (failas COPYING), tą pačią kaip YA-MS. Ji platinama be jokių garantijų. Išorinių šaltinių duomenys lieka atitinkamų institucijų nuosavybe, taikant jų sąlygas (pavyzdžiui, GIRO duomenys: CC BY-NC-SA 4.0, tik nekomerciniam naudojimui).
+E-LAYER ANALYZER nemokamas bet kokiam nekomerciniam naudojimui (asmeniniam, radijo mėgėjų, mokymosi ir mokslinių tyrimų, taip pat mokyklose, asociacijose ir viešosiose įstaigose) pagal PolyForm Noncommercial License 1.0.0 (failas [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md); galioja tekstas anglų kalba). Komercinis naudojimas be autoriaus leidimo neleidžiamas. Platinamas be jokių garantijų. Versijos iki 0.7.0 imtinai lieka pagal GNU GPL-3.0. Išorinių šaltinių duomenys lieka atitinkamų institucijų nuosavybe, taikant jų sąlygas (pavyzdžiui, GIRO duomenys: CC BY-NC-SA 4.0, tik nekomerciniam naudojimui).

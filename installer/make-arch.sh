@@ -23,7 +23,7 @@ pkgrel=1
 pkgdesc="Propagazione dello strato E: E-sporadico, F.A.I., meteor scatter, aurora (a cura di Costantino Cerrotta IC8TEM)"
 arch=('${ARCH}')
 url="https://github.com/ic8tem/E-LAYER-ANALYZER"
-license=('custom:freeware')
+license=('PolyForm-Noncommercial-1.0.0')
 depends=('fontconfig' 'libx11' 'libice' 'libsm' 'icu')
 options=('!strip' '!debug')
 package() {

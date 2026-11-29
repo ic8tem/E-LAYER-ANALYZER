@@ -22,7 +22,7 @@ Name:           e-layer-analyzer
 Version:        ${RV}
 Release:        1
 Summary:        Propagazione dello strato E: E-sporadico, F.A.I., meteor scatter, aurora
-License:        Freeware
+License:        PolyForm-Noncommercial-1.0.0
 URL:            https://github.com/ic8tem/E-LAYER-ANALYZER
 Packager:       Costantino Cerrotta IC8TEM
 AutoReqProv:    no

@@ -45,4 +45,4 @@
 
 ## 授權
 
-E-LAYER ANALYZER 是自由軟體，授權為 **GNU GPL-3.0**（COPYING 檔案），與 YA-MS 相同。不提供任何擔保。外部來源的資料仍屬於各自的機構，並依其條件使用（例如 GIRO 資料：CC BY-NC-SA 4.0，僅限非商業用途）。
+E-LAYER ANALYZER 依據 PolyForm Noncommercial License 1.0.0，可免費用於任何非商業用途（個人、業餘無線電、學習與研究，包括學校、協會與公家機關的使用）（檔案 [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md)，以英文文本為準）。未經作者許可，不得用於商業用途。本軟體不提供任何擔保。0.7.0 及以前的版本仍採用 GNU GPL-3.0。外部來源的資料仍屬於各自的機構，並依其條件使用（例如 GIRO 資料：CC BY-NC-SA 4.0，僅限非商業用途）。

@@ -45,4 +45,4 @@
 
 ## 라이선스
 
-E-LAYER ANALYZER는 자유 소프트웨어로, 라이선스는 **GNU GPL-3.0**(COPYING 파일)이며 YA-MS와 같습니다. 어떠한 보증도 없이 배포됩니다. 외부 출처의 데이터는 각 기관의 것으로, 그 조건을 따릅니다(예: GIRO 데이터: CC BY-NC-SA 4.0, 비상업적 용도만).
+E-LAYER ANALYZER는 PolyForm Noncommercial License 1.0.0에 따라 모든 비상업적 용도(개인, 아마추어 무선, 학습 및 연구, 학교·단체·공공기관의 사용 포함)로 무료입니다(파일 [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md), 영어 원문이 기준입니다). 저작자의 허락 없이 상업적으로 사용할 수 없습니다. 어떠한 보증도 없이 배포됩니다. 0.7.0까지의 버전은 계속 GNU GPL-3.0을 따릅니다. 외부 출처의 데이터는 각 기관의 것으로, 그 조건을 따릅니다(예: GIRO 데이터: CC BY-NC-SA 4.0, 비상업적 용도만).

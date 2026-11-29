@@ -45,4 +45,4 @@ Fyrir þróun sporadic-E á 50 MHz: **Johan IW2DNI** og **Fabio IZ7NLJ**.
 
 ## Leyfi
 
-E-LAYER ANALYZER er frjáls hugbúnaður með leyfinu **GNU GPL-3.0** (skráin COPYING), sama leyfi og YA-MS. Honum er dreift án nokkurrar ábyrgðar. Gögn ytri heimilda tilheyra áfram viðkomandi stofnunum, með þeirra skilmálum (til dæmis GIRO-gögn: CC BY-NC-SA 4.0, eingöngu til notkunar í óviðskiptalegum tilgangi).
+E-LAYER ANALYZER er ókeypis til allrar notkunar sem ekki er í hagnaðarskyni (einkanota, radíóamatöra, náms og rannsókna, einnig af skólum, félögum og opinberum stofnunum) samkvæmt PolyForm Noncommercial License 1.0.0 (skráin [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md); enski textinn gildir). Notkun í hagnaðarskyni er óheimil án leyfis höfundar. Því er dreift án nokkurrar ábyrgðar. Útgáfur til og með 0.7.0 eru áfram undir GNU GPL-3.0. Gögn ytri heimilda tilheyra áfram viðkomandi stofnunum, með þeirra skilmálum (til dæmis GIRO-gögn: CC BY-NC-SA 4.0, eingöngu til notkunar í óviðskiptalegum tilgangi).

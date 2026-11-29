@@ -9,7 +9,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>ELA</RootNamespace>
     <AssemblyName>E-LAYER-ANALYZER</AssemblyName>
-    <Version>0.7.0</Version>
+    <Version>0.7.1</Version>
     <Product>E-LAYER ANALYZER</Product>
     <Authors>Costantino Cerrotta IC8TEM</Authors>
     <Description>E-LAYER ANALYZER - analisi dei modi di propagazione dello strato E (sporadico E, F.A.I., meteor scatter, aurora)</Description>
@@ -33,6 +33,7 @@
     <None Include="data/**" CopyToOutputDirectory="PreserveNewest" LinkBase="data" />
     <None Include="doc/**" CopyToOutputDirectory="PreserveNewest" LinkBase="doc" />
     <None Include="LEGGIMI.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="COPYING" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="LICENSE.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="NOTICE.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

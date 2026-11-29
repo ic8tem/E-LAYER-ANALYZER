@@ -45,4 +45,4 @@ Za vývoj sporadické vrstvy E na 50 MHz: **Johan IW2DNI** a **Fabio IZ7NLJ**.
 
 ## Licence
 
-E-LAYER ANALYZER je svobodný software s licencí **GNU GPL-3.0** (soubor COPYING), stejnou jako YA-MS. Je šířen bez jakékoli záruky. Data z externích zdrojů zůstávají majetkem příslušných institucí a platí pro ně jejich podmínky (například data GIRO: CC BY-NC-SA 4.0, jen pro nekomerční použití).
+E-LAYER ANALYZER je zdarma pro jakékoli nekomerční použití (osobní, radioamatérské, studijní a výzkumné, i ve školách, spolcích a veřejných institucích) podle licence PolyForm Noncommercial License 1.0.0 (soubor [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md); závazný je anglický text). Komerční použití není bez svolení autora dovoleno. Je šířen bez jakékoli záruky. Verze do 0.7.0 včetně zůstávají pod GNU GPL-3.0. Data z externích zdrojů zůstávají majetkem příslušných institucí a platí pro ně jejich podmínky (například data GIRO: CC BY-NC-SA 4.0, jen pro nekomerční použití).

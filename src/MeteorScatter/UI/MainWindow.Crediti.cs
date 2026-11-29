@@ -1,4 +1,4 @@
-// YA-MS - sottolinguetta "Crediti" (Documenti tecnici, dopo "Fonti"): programma, autore, contatti, licenza GPL-3.0 e
+// YA-MS - sottolinguetta "Crediti" (Documenti tecnici, dopo "Fonti"): programma, autore, contatti, licenza PolyForm Noncommercial 1.0.0 e
 // crediti in schede su tre colonne come in YA-NEC (richiesta dell'autore, IC8TEM, 15/11/2026). Le fonti scientifiche
 // complete restano nella linguetta "Fonti".
 using System;
@@ -89,7 +89,7 @@ namespace YAMS
             head.Children.Add(new SelectableTextBlock { Text = Lang.T("Autore") + ": Costantino Cerrotta IC8TEM", FontSize = 13, Foreground = Pal.B(Pal.Fore) });
             head.Children.Add(new SelectableTextBlock { Text = Lang.T("Contatti") + ": ccerrotta@gmail.com · ic8tem@gmail.com · www.qrz.com/db/ic8tem · ko-fi.com/ic8tem", FontSize = 13, Foreground = Pal.B(Pal.Fore), TextWrapping = TextWrapping.Wrap });
             head.Children.Add(new SelectableTextBlock { Text = Lang.T("Codice sorgente") + ": github.com/ic8tem/YA-MS", FontSize = 13, Foreground = Pal.B(Pal.Fore) });
-            head.Children.Add(new SelectableTextBlock { Text = Lang.T("Licenza") + ": GNU GPL-3.0. " + Lang.T("YA-MS è software libero: puoi ridistribuirlo e modificarlo secondo i termini della GNU General Public License versione 3 (file COPYING). È distribuito senza alcuna garanzia."), FontSize = 12.5, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
+            head.Children.Add(new SelectableTextBlock { Text = Lang.T("Licenza") + ": PolyForm Noncommercial 1.0.0. " + Lang.T("YA-MS è gratuito per qualsiasi uso non commerciale (personale, radioamatoriale, di studio e di ricerca, anche da parte di scuole, associazioni ed enti pubblici) secondo la PolyForm Noncommercial License 1.0.0 (file LICENSE.md; fa fede il testo inglese). L'uso commerciale non è consentito senza il permesso dell'autore. È distribuito senza alcuna garanzia. Le versioni fino alla 1.8.27 restano sotto GNU GPL-3.0."), FontSize = 12.5, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
             col.Children.Add(new Border
             {
                 Background = Pal.B(Pal.Panel), BorderBrush = Pal.B(Pal.Border), BorderThickness = new Thickness(1),

@@ -45,4 +45,4 @@ Täielik loetelu on programmi sakil ALLIKAD.
 
 ## Litsents
 
-E-LAYER ANALYZER on vaba tarkvara **GNU GPL-3.0** litsentsiga (fail COPYING), sama mis YA-MS-il. Seda levitatakse ilma igasuguse garantiita. Väliste allikate andmed kuuluvad jätkuvalt vastavatele asutustele ja neile kehtivad nende tingimused (näiteks GIRO andmed: CC BY-NC-SA 4.0, ainult mitteäriliseks kasutamiseks).
+E-LAYER ANALYZER on tasuta igasuguseks mitteäriliseks kasutuseks (isiklik, raadioamatööri-, õppe- ja teadustöö, ka koolides, ühingutes ja avalikes asutustes) PolyForm Noncommercial License 1.0.0 alusel (fail [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md); kehtib ingliskeelne tekst). Äriline kasutamine pole ilma autori loata lubatud. Seda levitatakse ilma igasuguse garantiita. Versioonid kuni 0.7.0 (kaasa arvatud) jäävad GNU GPL-3.0 alla. Väliste allikate andmed kuuluvad jätkuvalt vastavatele asutustele ja neile kehtivad nende tingimused (näiteks GIRO andmed: CC BY-NC-SA 4.0, ainult mitteäriliseks kasutamiseks).

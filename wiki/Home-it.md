@@ -45,4 +45,4 @@ Per lo sviluppo dell'E-sporadico in 50 MHz: **Johan IW2DNI** e **Fabio IZ7NLJ**.
 
 ## Licenza
 
-E-LAYER ANALYZER è software libero, con licenza **GNU GPL-3.0** (file COPYING), la stessa di YA-MS. È distribuito senza alcuna garanzia. I dati delle fonti esterne restano dei rispettivi enti, con le loro condizioni (per esempio i dati GIRO: CC BY-NC-SA 4.0, solo uso non commerciale).
+E-LAYER ANALYZER è gratuito per qualsiasi uso non commerciale (personale, radioamatoriale, di studio e di ricerca, anche da parte di scuole, associazioni ed enti pubblici) secondo la PolyForm Noncommercial License 1.0.0 (file [LICENSE.md](https://github.com/ic8tem/E-LAYER-ANALYZER/blob/main/LICENSE.md); fa fede il testo inglese). L'uso commerciale non è consentito senza il permesso dell'autore. È distribuito senza alcuna garanzia. Le versioni fino alla 0.7.0 restano sotto GNU GPL-3.0. I dati delle fonti esterne restano dei rispettivi enti, con le loro condizioni (per esempio i dati GIRO: CC BY-NC-SA 4.0, solo uso non commerciale).

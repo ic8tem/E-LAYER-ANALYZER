@@ -28,7 +28,7 @@ namespace ELA
         static string ReadVersion()
         {
             var v = typeof(ElaWindow).Assembly.GetName().Version;
-            return v != null && (v.Major | v.Minor | v.Build) > 0 ? v.ToString(3) : "0.7.0";
+            return v != null && (v.Major | v.Minor | v.Build) > 0 ? v.ToString(3) : "0.7.1";
         }
 
         readonly PillTabs tabs = new PillTabs(true);
