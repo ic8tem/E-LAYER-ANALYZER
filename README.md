@@ -11,7 +11,7 @@ Nessun dato in AppData: tutto sta nella cartella `data` accanto al programma.
 |---|---|---|
 | Windows 10 e 11: 64 bit, 32 bit, ARM64 (Snapdragon) | `-win-x64-setup.exe`, `-win-x86-`, `-win-arm64-` oppure gli zip portatili | sì |
 | Windows 7 SP1, 8 e 8.1 (64 e 32 bit, .NET 6) | `-win7-x64-setup.exe`, `-win7-x86-` oppure gli zip portatili `-win7-...` | sì |
-| Mac Apple Silicon e Intel | `-osx-arm64.dmg`, `-osx-x64.dmg` oppure `-app.zip` | sì |
+| Mac Apple Silicon e Intel (macOS 11 o successivo; se macOS blocca il primo avvio: Impostazioni di Sistema > Privacy e sicurezza > **Apri comunque**) | `-osx-arm64.dmg`, `-osx-x64.dmg` oppure `-app.zip` | sì |
 | Qualsiasi Linux x86_64 e aarch64 | `.AppImage` oppure `-linux-x64-portatile.tar.gz`, `-linux-arm64-portatile.tar.gz` | sì |
 | Raspberry Pi OS 64 e 32 bit, Linux armv7l | `-linux-arm64-`, `-linux-arm-`, `-linux-armv7l-portatile.tar.gz` | sì |
 | Alpine Linux (musl) x86_64 e aarch64 | `-alpine-x64-portatile.tar.gz`, `-alpine-arm64-portatile.tar.gz` | sì |
@@ -19,6 +19,7 @@ Nessun dato in AppData: tutto sta nella cartella `data` accanto al programma.
 | Fedora, openSUSE | `.x86_64.rpm`, `.aarch64.rpm`, `.armv7hl.rpm` | **no**: si installa il `.rpm` nuovo |
 | Arch, Manjaro, EndeavourOS, Arch Linux ARM | `-x86_64.pkg.tar.zst`, `-aarch64.pkg.tar.zst` | **no**: si installa il pacchetto nuovo |
 | Slackware x86_64 e ARM64 | `-x86_64-1_ic8tem.txz`, `-aarch64-1_ic8tem.txz` | **no**: `upgradepkg` con il pacchetto nuovo |
+| Qualsiasi Linux x86_64 con Flatpak | `-linux-x86_64.flatpak` (`flatpak install --user ./E-LAYER-ANALYZER-...-linux-x86_64.flatpak`) | **no**: si installa il `.flatpak` nuovo |
 | FreeBSD amd64 | `-freebsd-amd64-sperimentale.tar.gz` (**sperimentale, non verificato**) | sì, se il programma parte |
 
 Gli aggiornamenti automatici e silenziosi funzionano con tutti i pacchetti **tranne quelli dei gestori di sistema** (`.deb`, `.rpm`,

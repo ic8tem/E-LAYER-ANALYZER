@@ -58,6 +58,7 @@ ui = os.path.join(DST, 'UI')
 # --- App.axaml: classe di E-LAYER ANALYZER
 p = os.path.join(EL, 'src', 'App.axaml'); s = rd(p)
 s = rep(s, 'x:Class="YAMS.App"', 'x:Class="ELA.App"', 'App.axaml')
+if 'Name="YA-MS"' in s: s = rep(s, 'Name="YA-MS"', 'Name="E-LAYER ANALYZER"', 'App.axaml Name')   # nome nella barra dei menu del Mac
 wr(p, s)
 
 # --- MainWindow.cs: finestra -> pannello
@@ -280,6 +281,13 @@ if 'Version = ReadVersion();' in s:
     yv = open(os.path.join(YA, 'VERSION'), encoding='utf-8').read().strip()
     s = rep(s, 'public static readonly string Version = ReadVersion();',
             'public static readonly string Version = "' + yv + '";   // E-LAYER ANALYZER: versione di YA-MS incorporata (tools/sync_yams.py)', 'AppPaths.Version')
+    wr(p, s)
+
+# --- cartella dati di riserva (programma in sola lettura: DMG, Gatekeeper, Flatpak): quella di E-LAYER ANALYZER, non di YA-MS
+p = os.path.join(DST, 'Core', 'AppPaths.cs'); s = rd(p)
+if 'static string FallbackDataDir()' in s:
+    i = s.index('static string FallbackDataDir()'); j = s.index('\n        }\n', i)
+    s = s[:i] + s[i:j].replace('AppName, "data")', '"E-LAYER-ANALYZER", "data")') + s[j:]
     wr(p, s)
 
 # --- Lang: anche le voci di E-LAYER ANALYZER (data/lingue/ela-<codice>.txt)

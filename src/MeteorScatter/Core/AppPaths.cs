@@ -9,7 +9,7 @@ namespace YAMS
     {
         public const string AppName = "YA-MS";
         // versione dal file VERSION (scritta nell'eseguibile durante la compilazione), senza il codice del commit
-        public static readonly string Version = "1.8.28";   // E-LAYER ANALYZER: versione di YA-MS incorporata (tools/sync_yams.py)
+        public static readonly string Version = "1.8.30";   // E-LAYER ANALYZER: versione di YA-MS incorporata (tools/sync_yams.py)
         static string ReadVersion()
         {
             try
@@ -49,12 +49,46 @@ namespace YAMS
             {
                 if (dataDir != null) return dataDir;
                 dataDir = Path.Combine(AppDir, "data");
+                // cartella del programma in sola lettura (Mac: avvio dal DMG o dalla copia protetta di Gatekeeper;
+                // Flatpak: /app): i dati vanno in una cartella personale scrivibile, altrimenti il programma non parte
+                if (!Writable(dataDir)) { dataDir = FallbackDataDir(); ReadOnlyProgramFolder = true; }
                 Directory.CreateDirectory(dataDir);
                 SeedFrom(Path.Combine(AppContext.BaseDirectory, "data"));
                 // su Mac i dati di partenza sono dentro il pacchetto (Contents/Resources/data)
                 SeedFrom(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Resources", "data")));
                 return dataDir;
             }
+        }
+
+        // true se la cartella del programma non e' scrivibile e i dati stanno nella cartella personale
+        public static bool ReadOnlyProgramFolder;
+
+        // il programma e' gestito da un gestore di pacchetti che lo aggiorna da se' (Flatpak)
+        public static bool PackageManaged { get { return !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FLATPAK_ID")); } }
+
+        static bool Writable(string dir)
+        {
+            try
+            {
+                Directory.CreateDirectory(dir);
+                string t = Path.Combine(dir, ".prova-scrittura-" + Environment.ProcessId);
+                File.WriteAllText(t, "");
+                File.Delete(t);
+                return true;
+            }
+            catch { return false; }
+        }
+
+        // Linux (anche Flatpak): $XDG_DATA_HOME/YA-MS/data (di solito ~/.local/share); Mac: ~/YA-MS/data; Windows: Documenti\YA-MS\data
+        static string FallbackDataDir()
+        {
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (OperatingSystem.IsWindows())
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "E-LAYER-ANALYZER", "data");
+            if (OperatingSystem.IsMacOS()) return Path.Combine(home, "E-LAYER-ANALYZER", "data");
+            string xdg = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+            if (string.IsNullOrEmpty(xdg)) xdg = Path.Combine(home, ".local", "share");
+            return Path.Combine(xdg, "E-LAYER-ANALYZER", "data");
         }
 
         // copia i file di partenza mancanti (non sovrascrive quelli gia' presenti o modificati dall'utente)

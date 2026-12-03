@@ -208,6 +208,7 @@ namespace ELA
         public static void Start(Window owner)
         {
             if (Program.ScreenshotDir != null || timer != null) return;
+            if (YAMS.AppPaths.PackageManaged) return;   // Flatpak: aggiorna il gestore dei pacchetti (flatpak update)
             timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(20) };
             timer.Tick += async (s, e) =>
             {

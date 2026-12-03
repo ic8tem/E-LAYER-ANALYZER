@@ -338,9 +338,45 @@ jobs:
           name: macos-${{ matrix.rid }}
           path: dist/*
 
+  flatpak:
+    # Flatpak per Linux x86_64 (provato su schermo virtuale): solo per le Release
+    runs-on: ubuntu-24.04
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Versione
+        run: echo "VER=$(tr -d ' \r\n' < VERSION)" >> $GITHUB_ENV
+      - name: Compila (Linux x64)
+        run: dotnet publish E-LAYER-ANALYZER.csproj -c Release -r linux-x64 --self-contained true -p:Version=$VER -p:DebugType=none -o publish/linux-x64 2>&1 | tail -3
+      - name: Pacchetto Flatpak
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq flatpak flatpak-builder xvfb dbus-x11 >/dev/null
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          ID=io.github.ic8tem.E_LAYER_ANALYZER; F=installer/flatpak; B=$F/build; mkdir -p $B dist
+          cp -R publish/linux-x64 $B/E-LAYER-ANALYZER; cp $F/e-layer-analyzer.sh $F/$ID.desktop src/Assets/ela-256.png $B/
+          sed -e "s/@VER@/$VER/" -e "s/@DATE@/$(date -u +%F)/" $F/$ID.metainfo.xml > $B/$ID.metainfo.xml
+          flatpak-builder --user --install-deps-from=flathub --force-clean --repo=fprepo fpbuild $F/$ID.yml 2>&1 | tail -5
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo fprepo dist/E-LAYER-ANALYZER-$VER-linux-x86_64.flatpak $ID
+          ls -la dist
+      - name: Prova del Flatpak installato (schermo virtuale)
+        run: |
+          flatpak install --user -y --noninteractive dist/E-LAYER-ANALYZER-$VER-linux-x86_64.flatpak
+          mkdir -p $HOME/fp
+          dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" timeout 420 flatpak run io.github.ic8tem.E_LAYER_ANALYZER --screenshot $HOME/fp 2>&1 | grep -v "^\s*$" | tail -5 || true
+          N=$(ls $HOME/fp/*.png 2>/dev/null | wc -l); echo "fotografie: $N"; ls ~/.var/app/io.github.ic8tem.E_LAYER_ANALYZER/data/E-LAYER-ANALYZER/data | head -5
+          [ "$N" -ge 5 ] || { echo "::error::il Flatpak non parte"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-flatpak
+          path: dist/*
+
   release:
     if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release'
-    needs: [ windows, linux, linux-extra, macos ]
+    needs: [ windows, linux, linux-extra, macos, flatpak ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -398,8 +434,10 @@ jobs:
             | Qualsiasi Linux ARM64 (AppImage) | - | [E-LAYER-ANALYZER-${{ env.VER }}-aarch64.AppImage](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-aarch64.AppImage) |
             | Alpine / musl x64 | - | [E-LAYER-ANALYZER-${{ env.VER }}-alpine-x64-portatile.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-alpine-x64-portatile.tar.gz) |
             | Alpine / musl ARM64 | - | [E-LAYER-ANALYZER-${{ env.VER }}-alpine-arm64-portatile.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-alpine-arm64-portatile.tar.gz) |
+            | Linux x86_64 Flatpak | [E-LAYER-ANALYZER-${{ env.VER }}-linux-x86_64.flatpak](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-linux-x86_64.flatpak) | - |
             | FreeBSD amd64 (sperimentale, non verificato) | - | [E-LAYER-ANALYZER-${{ env.VER }}-freebsd-amd64-sperimentale.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-freebsd-amd64-sperimentale.tar.gz) |
 
+            Novità della 0.8.1: pacchetto Flatpak per Linux x86_64; sul Mac il programma parte anche dal DMG o da una cartella in sola lettura (dati in ~/E-LAYER-ANALYZER/data), macOS minimo 11, uso della rete locale dichiarato e nome «E-LAYER ANALYZER» nella barra dei menu; METEOR SCATTER allineato a YA-MS 1.8.30 (Crediti con «Contatti dell'autore e ringraziamenti»).
             Novità della 0.8.0: nella linguetta PREVISIONE la nuova casella «Probabilità di Es (sperimentale, 50 MHz)» colora sulla mappa i quadrati Maidenhead con la probabilità che fra 30 minuti, 1 ora o 2 ore ci sia Es nel punto di riflessione del primo salto. Il modello (gradient boosting, uno per anticipo) è addestrato su cinque estati di decodifiche da tre stazioni italiane e usa le proprie decodifiche UDP degli ultimi 15 minuti, la foEs delle ionosonde GIRO, il Kp e il vento a 250 hPa di Open-Meteo; nella verifica che lascia fuori a turno un'estate intera batte la persistenza e la climatologia in ogni estate (CSI 0,42 a 30 minuti, 0,32 a 1 ora, 0,24 a 2 ore). Sui 144 MHz il modello non batte la persistenza ed è escluso. Nuove fonti [91]-[94] con il confronto fra gli studi; documento tecnico 3.17 e manuale aggiornati in tutte le lingue. Correzione dichiarata: nella wiki l'intervallo delle fonti era rimasto «[1]-[85]», ora «[1]-[94]».
             Novità della 0.7.1: nuova licenza PolyForm Noncommercial 1.0.0 (gratuito per qualsiasi uso non commerciale; l'uso commerciale richiede il permesso dell'autore; le versioni fino alla 0.7.0 restano GPL-3.0); METEOR SCATTER allineato a YA-MS 1.8.28 (calcolo più leggero con risultati identici: nuvole del traffico -82% di tempo, PSKReporter MQTT -65%, memoria dei nominativi CALL3 -78%).
             Novità della 0.7.0: nuova sottolinguetta PREVISIONE in SPORADIC-E: riconosce le nubi Es in formazione (spot di tutte le bande 28-144 MHz degli ultimi 30 minuti e ionosonde GIRO) e verifica dal proprio QTH, con 50 e 144 MHz separati, prima il primo salto utile, poi il doppio salto Es e, solo se il primo salto non c'è, il misto tropo + Es con una stazione virtuale raggiunta in condotto; modulo tropo comune preso da LIVETROPOVHF (profili verticali Open-Meteo/GFS, condotti con la formula di Kerr, angolo critico di intrappolamento ITU-R P.834) e abbattimento con ITU-R P.534-6; in REAL-TIME gli spot in 144 MHz fra 2400 e 3400 km possono diventare TR+ES con la nube ricollocata; gli spot <TR> confermano i condotti. Nuove fonti [86] ITU-R P.834, [87] DTIC AD-A169332, [88] «Very Long Distance Propagation in the 144 MHz Band», [89] mappe EA6VQ, [90] EI7GL. Interfaccia in 37 lingue, documenti e wiki in tutte le lingue.

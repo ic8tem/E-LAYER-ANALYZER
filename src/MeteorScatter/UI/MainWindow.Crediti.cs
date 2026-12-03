@@ -78,6 +78,80 @@ namespace YAMS
             };
         }
 
+        // ringraziamenti personali: motivo, nominativo, nome
+        static readonly string[][] Thanks =
+        {
+            new[] { "per il confronto continuo sulla materia del meteor scatter", "IV3GTH", "Gigi" },
+            new[] { "per l'idea del software previsionale e per le richieste in itinere", "IC8FAX", "Giacobbe" },
+        };
+
+        static Border Badge(string glyph, Color c)
+        {
+            return new Border
+            {
+                Width = 26, Height = 26, CornerRadius = new CornerRadius(6), Background = Pal.B(c),
+                Child = new TextBlock { Text = glyph, Foreground = Brushes.White, FontWeight = FontWeight.Bold, FontSize = 13, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }
+            };
+        }
+
+        static Border CardFrame(Control child)
+        {
+            return new Border
+            {
+                Background = Pal.B(Pal.Panel), BorderBrush = Pal.B(Pal.Border), BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(8), Padding = new Thickness(14, 12), Margin = new Thickness(5), Child = child
+            };
+        }
+
+        static Button LinkButton(string text, Action click)
+        {
+            Button b = new Button { Content = text, FontSize = 12, Padding = new Thickness(10, 4), Background = Pal.B(Pal.Panel3), Foreground = Pal.B(Pal.Fore), BorderThickness = new Thickness(0), CornerRadius = new CornerRadius(5) };
+            b.Click += (s, e) => click();
+            return b;
+        }
+
+        static Border ContactCard(string glyph, Color c, string title, string[] lines, string note, params Button[] buttons)
+        {
+            StackPanel sp = new StackPanel { Spacing = 4 };
+            StackPanel top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+            top.Children.Add(Badge(glyph, c));
+            top.Children.Add(new TextBlock { Text = title.ToUpperInvariant(), FontSize = 11, Foreground = Pal.B(Pal.Muted), VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(top);
+            foreach (string l in lines)
+                sp.Children.Add(new SelectableTextBlock { Text = l, FontSize = 16, FontWeight = FontWeight.SemiBold, Foreground = Pal.B(Pal.Azure), Margin = new Thickness(0, 2, 0, 0) });
+            sp.Children.Add(new TextBlock { Text = note, FontSize = 12.5, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap });
+            StackPanel bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(0, 4, 0, 0) };
+            foreach (Button b in buttons) bar.Children.Add(b);
+            sp.Children.Add(bar);
+            return CardFrame(sp);
+        }
+
+        static Border ThanksCard()
+        {
+            StackPanel sp = new StackPanel { Spacing = 0 };
+            StackPanel top = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(0, 0, 0, 6) };
+            top.Children.Add(Badge("♥", Pal.Red));
+            top.Children.Add(new TextBlock { Text = Lang.T("Ringraziamenti").ToUpperInvariant(), FontSize = 11, Foreground = Pal.B(Pal.Red), VerticalAlignment = VerticalAlignment.Center });
+            sp.Children.Add(top);
+            foreach (string[] t in Thanks)
+            {
+                Grid row = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), Margin = new Thickness(0, 6, 0, 0) };
+                row.Children.Add(new TextBlock { Text = Lang.T(t[0]), FontSize = 12.5, Foreground = Pal.B(Pal.Fore), TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) });
+                StackPanel chip = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 5 };
+                chip.Children.Add(new TextBlock { Text = t[1], FontWeight = FontWeight.Bold, FontSize = 13, Foreground = Pal.B(Pal.Azure) });
+                chip.Children.Add(new TextBlock { Text = t[2], FontSize = 13, Foreground = Pal.B(Pal.Fore) });
+                Border pill = new Border { Child = chip, Background = Pal.B(Pal.Panel3), CornerRadius = new CornerRadius(12), Padding = new Thickness(10, 3), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+                Grid.SetColumn(pill, 1); row.Children.Add(pill);
+                sp.Children.Add(new Border { BorderBrush = Pal.B(Pal.Border), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 6, 0, 0), Child = row });
+            }
+            return CardFrame(sp);
+        }
+
+        async void CopyText(string text)
+        {
+            try { var cb = TopLevel.GetTopLevel(this)?.Clipboard; if (cb != null) await cb.SetTextAsync(text); } catch { }
+        }
+
         void BuildCreditsTab()
         {
             DockPanel p = Page(Lang.T("Crediti"));
@@ -95,6 +169,19 @@ namespace YAMS
                 Background = Pal.B(Pal.Panel), BorderBrush = Pal.B(Pal.Border), BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(8), Padding = new Thickness(14, 10), Margin = new Thickness(5, 0, 5, 6), Child = head
             });
+
+            // contatti dell'autore e ringraziamenti (richiesta dell'autore, 1/12/2026, come in YAEC)
+            col.Children.Add(new TextBlock { Text = Lang.T("Contatti dell'autore e ringraziamenti"), FontSize = 16, FontWeight = FontWeight.Bold, Foreground = Pal.B(Pal.Fore), Margin = new Thickness(5, 4, 5, 0) });
+            UniformGrid cards = new UniformGrid { Columns = 2 };
+            cards.Children.Add(ContactCard("Q", Pal.Azure, Lang.T("Profilo QRZ.com"), new[] { "www.qrz.com/db/ic8tem" },
+                Lang.T("Scheda del nominativo, QSL e recapiti aggiornati."),
+                LinkButton(Lang.T("Apri nel browser") + " ↗", () => OpenUrl("https://www.qrz.com/db/ic8tem"))));
+            cards.Children.Add(ContactCard("✉", Pal.Red, Lang.T("Posta elettronica"), new[] { "ccerrotta@gmail.com", "ic8tem@gmail.com" },
+                Lang.T("Per segnalazioni, correzioni, traduzioni e nuovi dati."),
+                LinkButton(Lang.T("Scrivi una mail") + " ↗", () => OpenUrl("mailto:ccerrotta@gmail.com")),
+                LinkButton(Lang.T("Copia indirizzo"), () => CopyText("ccerrotta@gmail.com"))));
+            col.Children.Add(cards);
+            col.Children.Add(ThanksCard());
 
             col.Children.Add(new TextBlock { Text = Lang.T("Crediti e ringraziamenti"), FontSize = 16, FontWeight = FontWeight.Bold, Foreground = Pal.B(Pal.Fore), Margin = new Thickness(5, 4, 5, 0) });
             col.Children.Add(new TextBlock { Text = Lang.T("YA-MS esiste grazie al lavoro di colleghi radioamatori, ricercatori ed enti che rendono pubblici i loro dati e il loro codice. Un ringraziamento sentito a ciascuno di loro."), FontSize = 12.5, Foreground = Pal.B(Pal.Muted), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(5, 0, 5, 4) });
