@@ -147,6 +147,12 @@ namespace YAMS
             return CardFrame(sp);
         }
 
+        // apre un indirizzo (pagina web o mailto) con il programma predefinito; qui e non in Aggiornamenti, che E-LAYER ANALYZER non ha
+        static void OpenLink(string url)
+        {
+            try { Dialogs.OpenWithDefaultApp(url); } catch { }
+        }
+
         async void CopyText(string text)
         {
             try { var cb = TopLevel.GetTopLevel(this)?.Clipboard; if (cb != null) await cb.SetTextAsync(text); } catch { }
@@ -175,10 +181,10 @@ namespace YAMS
             UniformGrid cards = new UniformGrid { Columns = 2 };
             cards.Children.Add(ContactCard("Q", Pal.Azure, Lang.T("Profilo QRZ.com"), new[] { "www.qrz.com/db/ic8tem" },
                 Lang.T("Scheda del nominativo, QSL e recapiti aggiornati."),
-                LinkButton(Lang.T("Apri nel browser") + " ↗", () => OpenUrl("https://www.qrz.com/db/ic8tem"))));
+                LinkButton(Lang.T("Apri nel browser") + " ↗", () => OpenLink("https://www.qrz.com/db/ic8tem"))));
             cards.Children.Add(ContactCard("✉", Pal.Red, Lang.T("Posta elettronica"), new[] { "ccerrotta@gmail.com", "ic8tem@gmail.com" },
                 Lang.T("Per segnalazioni, correzioni, traduzioni e nuovi dati."),
-                LinkButton(Lang.T("Scrivi una mail") + " ↗", () => OpenUrl("mailto:ccerrotta@gmail.com")),
+                LinkButton(Lang.T("Scrivi una mail") + " ↗", () => OpenLink("mailto:ccerrotta@gmail.com")),
                 LinkButton(Lang.T("Copia indirizzo"), () => CopyText("ccerrotta@gmail.com"))));
             col.Children.Add(cards);
             col.Children.Add(ThanksCard());
