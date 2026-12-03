@@ -960,3 +960,29 @@ Spenta (prudente): efficienza zero quando il radiante è sotto l'orizzonte del p
 Spenta (prudente): ogni punto pesa con la potenza ricevuta.\nAccesa: pesa con l'energia dell'eco, potenza per durata. Secondo McKinley (1961) e l'ITU-R P.843 la durata cresce con sec²φ, quindi i punti radenti, lontani dal punto medio, contano di più.	Off (cautious): each point is weighted with the received power.\nOn: weighted with the echo energy, power times duration. According to McKinley (1961) and ITU-R P.843 the duration grows with sec²φ, so grazing points, far from the midpoint, count more.
 Spenta: ogni punto pesa con la potenza ricevuta (come un indice di massa s = 2).\nAccesa (prova): il numero di scie sopra la soglia di decodifica cresce come potenza^(s−1), con s = 1 + 2,5 log10 r dalla media degli indici di popolazione r degli sciami attivi pesata con lo ZHR. Con r alto (molte meteore deboli) i punti più forti contano un po' meno.	Off: each point is weighted with the received power (like a mass index s = 2).\nOn (trial): the number of trails above the decoding threshold grows as power^(s−1), with s = 1 + 2.5 log10 r from the ZHR-weighted mean of the population indices r of the active showers. With a high r (many faint meteors) the strongest points count a little less.
 Stile di previsione:	Forecast style:
+Applica	Apply
+Durata dei ping	Ping duration
+Durata: teorica λ² o misure HamSCI MSQP	Duration: theoretical λ² or HamSCI MSQP measurements
+Esponente k: 3 (SM6FHZ) o dagli indici r degli sciami attivi	Exponent k: 3 (SM6FHZ) or from the r indices of the active showers
+Ho conteggi RMOB della mia stazione	I have RMOB counts from my station
+Indice di popolazione r	Population index r
+La durata osservata e il premio ai punti radenti descrivono lo stesso effetto: scegli una sola logica.	The observed duration and the bonus for grazing points describe the same effect: choose one logic.
+Lavoro a 432 MHz	I work on 432 MHz
+Le tre scelte descrivono la stessa situazione: radiante vicino all'orizzonte e punti di riflessione lontani dal punto medio.	The three choices describe the same situation: radiant near the horizon and reflection points far from the midpoint.
+Misto coerente: ogni gruppo segue una sola logica.	Coherent mix: each group follows a single logic.
+Misto poco congruente: {0} gruppi con scelte opposte sullo stesso fenomeno. Puoi applicarlo, ma il resoconto del calcolo lo segnalerà.	Barely consistent mix: {0} groups with opposite choices on the same phenomenon. You can apply it, but the calculation report will flag it.
+Misto…	Mixed…
+Ogni scelta tiene bassa l'attesa	Every choice keeps expectations low
+Ogni scelta va verso il caso favorevole	Every choice goes toward the favourable case
+Perché vuoi un misto?	Why do you want a mix?
+Radiante basso	Low radiant
+Raggio iniziale: doppio dell'ITU (Stober 2021) o ITU-R P.843	Initial radius: twice the ITU value (Stober 2021) or ITU-R P.843
+Scegli tu, per gruppi	You choose, by groups
+Soglia di decodifica con l'indice di massa (in prova, fuori dal controllo)	Decoding threshold with the mass index (trial, outside the check)
+Stile di previsione	Forecast style
+Stile di previsione: {0}	Forecast style: {0}
+Stile misto: apre la finestra che aiuta a scegliere per gruppi di fenomeni e controlla la coerenza delle scelte. Si seleziona da sola anche quando cambi a mano una delle caselle dei due stili.	Mixed style: opens the window that helps you choose by groups of phenomena and checks that the choices are consistent. It is also selected automatically when you change by hand one of the boxes of the two styles.
+Stile puro: coerente.	Pure style: coherent.
+Tratta lunga, vicino al limite	Long path, close to the limit
+coerente	coherent
+poco congruente	barely consistent

@@ -52,6 +52,7 @@ namespace YAMS
         // Durata degli echi nel peso (McKinley 1961, ITU-R P.843 eq. 9): tau ~ lambda^2 sec^2(phi), quindi l'energia ricevuta
         // (potenza x durata) premia i punti radenti di un fattore 1/cos^2(phi). Stile aggressivo; spenta nello stile prudente.
         public static bool GrazingDuration = false;
+        public const double GrazingMaxPhiDeg = 80;
         // Radiante sotto l'orizzonte del punto medio: i punti di riflessione lontani (fino a 900 km oltre le stazioni) hanno
         // un'altra verticale, quindi un radiante a -5/-10 gradi dal punto medio e' gia' alto per loro. Acceso: la tabella delle
         // direzioni scende fino a -20 gradi e ogni punto usa la sua elevazione. Stile aggressivo; spento nello stile prudente.
@@ -258,7 +259,10 @@ namespace YAMS
                     s.W = gl * 1e9 / (Ra * Rb * (Ra + Rb) * cp * cp);
                     s.Wb = gl * 1e9 / (Ra * Rb * (Ra + Rb)); s.S2 = 1 - cp * cp;
                     s.A1 = a1k > 0 ? Math.Exp(-a1k * cp * cp) : 1;
-                    s.D = GrazingDuration ? 1 / (cp * cp) : 1;
+                    // premio limitato a phi = 80 gradi (x33, +15 dB): oltre, la durata e' limitata dalla lunghezza utile della scia
+                    // e dalla diffusione, e pochi punti quasi radenti non devono dominare la tabella
+                    double cd = Math.Max(cp, Math.Cos(GrazingMaxPhiDeg * Astro.D2R));
+                    s.D = GrazingDuration ? 1 / (cd * cd) : 1;
                     Vec3 pn = na.Cross(nb); double pl = pn.Length;
                     s.Pn = pl > 1e-12 ? pn * (1.0 / pl) : n;
                     s.Left = v < 0;

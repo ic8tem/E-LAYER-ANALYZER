@@ -127,14 +127,16 @@ LI|NEJLEPŠÍ DOBA DNE: hodina s nejvyšším indexem trasy a převládající s
 LI|NEJPŘÍZNIVĚJŠÍ ROJ: roj, který přispívá nejvíce, s hodinou, stranou a dvěma nejlepšími nasměrováními.
 LI|NYNÍ · ZA 1, 3, 6, 12 A 24 HOD.: pro každý horizont průměr hodiny, která tam začíná (čtyři vzorky): index trasy, převládající strana, roj s největším příspěvkem a, jsou-li radarová data, odrazy za hodinu z experimentální předpovědi. V NYNÍ se bez radarových dat zobrazí doporučený Hot. Aktualizuje se každou minutu.
 P|Když panel nemá hodnoty, uvádí proč: žádná společná zóna, žádný aktivní roj nebo nepříznivé radianty po celý den. Bublinová nápověda každého panelu vysvětluje, co zobrazuje. Pod panely je v případě potřeby upozornění ŽÁDNÁ SPOLEČNÁ ZÓNA a pruh s vysvětlením písmen A a B.
-H2|7.2 Nastavení výpočtu
-LI|Opatrné (výchozí): výška stop z radaru, normální stopy, úhel β zapnut. Dává nejnižší hodnoty.
-LI|Jako DJ5HG: pevná výška 102 km, delší stopy při nízkém radiantu, úhel β zapnut; napodobuje program QTFGUI.
-LI|Vlastní: vybere se samo, když ručně změníte některé zaškrtávací políčko nebo výšku.
+H2|7.2 Styl předpovědi
+LI|Opatrný (výchozí): výška stop z radaru, normální stopy, úhel β zapnut, refrakce vypnuta, radiant oříznut na obzoru středního bodu, teoretická délka λ², k = 3, počáteční poloměr dvojnásobný oproti ITU.
+LI|Agresivní: výška z radaru, dlouhé stopy při nízkém radiantu, úhel β zapnut, refrakce GFS, radiant až −20° pod obzorem středního bodu, pozorovaná délka (MSQP) a delší pingy v tečných bodech (až φ = 80°), k z indexů r aktivních rojů, počáteční poloměr ITU.
+LI|Smíšený…: otevře okno se čtyřmi skupinami jevů (nízký radiant, populační index r, délka pingů, počáteční poloměr). V každé skupině by volby měly jít stejným směrem; jinak se vedle stylu objeví ⚠ a zpráva na to upozorní. Tlačítka nápovědy nastaví celou skupinu. Vybere se samo i tehdy, když ručně změníš políčko.
+LI|Práh dekódování s hmotnostním indexem (zkouška, vypnuto): počet stop nad prahem roste jako výkon^(s−1), s s z indexů r aktivních rojů.
 LI|Delší stopy při nízkém radiantu (DJ5HG): při nízkém radiantu dopadá méně meteorů, ale stopy jsou delší a odrážejí častěji; nad přibližně 9° se oba jevy vyrovnávají.
 LI|Úhel β mezi stopou a trasou (úplný McKinley), v oranžovém rámečku s nápisem „volba s největší váhou“: zapnuto – stopy protínající rovinu trasy mají o 10-15 dB méně než stopy, které v ní leží, a převládají radianty rovnoběžné s trasou. Vypnuto – platí klasické pravidlo: nejlepší radiant je 15-70° vysoko a napříč trasou.
 LI|Klasický verdikt: přidá pod každý roj řádek „klasický“ s verdiktem radioamatérského pravidla ve středu trasy: ✗ radiant pod horizontem, ◐ okrajový (příliš nízko, příliš vysoko nebo téměř rovnoběžný s trasou), ● dobrý, ★ výborný (napříč trasou). Výpočet nemění.
 TAG|ATTENZIONE|Úhel β velmi mění hodnoty na dlouhých trasách: JN70CN - JO76QP (1791 km), Geminidy 14. 12. 2026, 98 % s vypnutým β a 13 % se zapnutým β. Obě teze mají různé zdroje a první srovnání s počty BRAMS je nerozliší: porovnejte oba případy se zkušeností z pásma. Procenta jsou relativní vůči nejlepší poloze radiantu pro danou trasu; pro srovnání různých tras se používá účinnost v dB.
+TAG|NOTA|Procenta jsou vztažena k nejlepšímu směru trasy ve zvoleném stylu: agresivní styl má více dB, ale na své vlastní stupnici nižší procenta. Mezi různými styly porovnávej dB.
 H2|7.3 Nakolik věřit číslům
 P|Nejlepší hodiny a strana jsou nejspolehlivější informace: s nastavením výpočtu se mění málo. Procenta naopak silně závisejí na zvolených možnostech, především na úhlu β. Srovnání se 181 767 skutečnými spoty MSK144 na 50 MHz (HamSCI, Perseidy 11.-12. srpna 2025) potvrzuje hodinový průběh indexu trasy, ale ukazuje také, že která dvojice stanic se v danou hodinu slyší, závisí hlavně na sporadických meteorech a na aktivitě na pásmu, které model nezahrnuje.
 TAG|NOTA|Používejte program k výběru hodiny a strany, kam natočit anténu; nečtěte procenta jako pravděpodobnost úspěchu spojení.

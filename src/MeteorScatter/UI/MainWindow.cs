@@ -891,14 +891,17 @@ namespace YAMS
             // stili di previsione: prudente (di partenza) o aggressivo; ogni casella resta modificabile (stile personalizzato)
             rbProfPrud = new RadioButton { Content = Lang.T("Prudente"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
             rbProfDj = new RadioButton { Content = Lang.T("Aggressiva"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
-            rbProfPers = new RadioButton { Content = Lang.T("Personalizzata"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
+            rbProfPers = new RadioButton { Content = Lang.T("Misto…"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
             ToolTip.SetTip(rbProfPrud, Lang.T("Previsione prudente, di partenza: ogni scelta tiene bassa l'attesa.\n" +
                 "Quota delle scie dal radar di Collm, scie normali, angolo β acceso, rifrazione spenta, radiante tagliato all'orizzonte del punto medio, " +
                 "durata teorica λ² senza premio ai punti radenti, esponente k = 3 (SM6FHZ), raggio iniziale doppio dell'ITU (Stober 2021)."));
             ToolTip.SetTip(rbProfDj, Lang.T("Previsione aggressiva: ogni scelta va verso il caso favorevole, sempre con fonti pubblicate.\n" +
                 "Quota delle scie dal radar di Collm, scie lunghe con il radiante basso (DJ5HG 2004), angolo β acceso, rifrazione dal modello GFS, radiante fino a −20° sotto l'orizzonte del punto medio, " +
                 "durata osservata (HamSCI MSQP) e ping più lunghi nei punti radenti (McKinley), esponente k dagli indici di popolazione degli sciami attivi, raggio iniziale dell'ITU-R P.843."));
-            ToolTip.SetTip(rbProfPers, Lang.T("Opzioni scelte a mano. Si seleziona da sola quando cambi una delle caselle dei due stili."));
+            ToolTip.SetTip(rbProfPers, Lang.T("Stile misto: apre la finestra che aiuta a scegliere per gruppi di fenomeni e controlla la coerenza delle scelte. Si seleziona da sola anche quando cambi a mano una delle caselle dei due stili."));
+            kFromR = cfg.GetB("k_da_r", false);
+            rbProfPers.Click += async (s, e) => await OpenStyleWindow();
+            lblCoherence = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0), FontWeight = FontWeight.SemiBold };
             WhenChanged(rbProfPrud, ToggleButton.IsCheckedProperty, () => { if (rbProfPrud.IsChecked == true) ApplyProfile(false); });
             WhenChanged(rbProfDj, ToggleButton.IsCheckedProperty, () => { if (rbProfDj.IsChecked == true) ApplyProfile(true); });
             WhenChanged(chkLayerRadar, ToggleButton.IsCheckedProperty, SyncProfile);
@@ -915,7 +918,7 @@ namespace YAMS
             });
             Border betaBox = OrangeBox(betaInner);
             ToolTip.SetTip(betaInner, ToolTip.GetTip(chkBeta));
-            DockTop(p2, Row(L(Lang.T("Stile di previsione:")), rbProfPrud, rbProfDj, rbProfPers, chkTrailLen, betaBox, chkClassic));
+            DockTop(p2, Row(L(Lang.T("Stile di previsione:")), rbProfPrud, rbProfDj, rbProfPers, lblCoherence, chkTrailLen, betaBox, chkClassic));
             DockTop(p2, Row(chkGrazing, chkBelow, chkMass));
             chart24 = new SimpleChart { Height = Chart24Height };
             DockTop(p2, chart24);
@@ -1622,11 +1625,7 @@ namespace YAMS
                 chkBelow.IsChecked = aggressive;
                 if (cmbDur != null) cmbDur.SelectedIndex = aggressive ? 1 : 0;
                 if (cmbR0 != null) cmbR0.SelectedIndex = aggressive ? 1 : 0;
-                double k = 3, r;
-                if (aggressive && PopIndexMean(DateTime.UtcNow, out k, out r)) k = Math.Max(1, Math.Min(4, Math.Round(k, 2)));
-                else k = 3;
-                if (numPrevK != null) numPrevK.Value = Dm(k);
-                if (numExp != null) numExp.Value = Dm(Math.Round(k, 1));
+                SetKFromR(aggressive);
                 PathModel.TrailLength = chkTrailLen.IsChecked == true;
                 PathModel.BetaFactor = true;
                 PathModel.GrazingDuration = aggressive;
@@ -1648,11 +1647,12 @@ namespace YAMS
                 bool radar = chkLayerRadar.IsChecked == true, trail = chkTrailLen.IsChecked == true, beta = chkBeta.IsChecked == true;
                 bool graz = chkGrazing.IsChecked == true, below = chkBelow.IsChecked == true, refr = chkRefr != null && chkRefr.IsChecked == true;
                 int dur = cmbDur != null ? cmbDur.SelectedIndex : 0, r0 = cmbR0 != null ? cmbR0.SelectedIndex : 0;
-                if (radar && beta && trail && graz && below && refr && dur == 1 && r0 == 1) rbProfDj.IsChecked = true;
-                else if (radar && beta && !trail && !graz && !below && !refr && dur == 0 && r0 == 0) rbProfPrud.IsChecked = true;
+                if (radar && beta && trail && graz && below && refr && dur == 1 && r0 == 1 && kFromR) rbProfDj.IsChecked = true;
+                else if (radar && beta && !trail && !graz && !below && !refr && dur == 0 && r0 == 0 && !kFromR) rbProfPrud.IsChecked = true;
                 else rbProfPers.IsChecked = true;
             }
             finally { applyingProfile = false; }
+            UpdateCoherenceLabel();
         }
 
         // media degli esponenti k = 3,75 log10 r (e degli indici r) degli sciami attivi, pesata con lo ZHR; r da GMN se c'e', altrimenti IMO
@@ -1890,6 +1890,12 @@ namespace YAMS
             Action<string> head = t => { heads.Add(t); sb.Append(t).Append('\n'); };
             Action<string> line = t => sb.Append(t).Append('\n');
             head(Lang.T("GEOMETRIA DELLA TRATTA (ellissoide WGS84)"));
+            {
+                int bad = IncoherentGroups();
+                string st = rbProfPrud != null && rbProfPrud.IsChecked == true ? Lang.T("Prudente") : rbProfDj != null && rbProfDj.IsChecked == true ? Lang.T("Aggressiva")
+                          : bad == 0 ? Lang.T("Misto coerente: ogni gruppo segue una sola logica.") : Lang.F("Misto poco congruente: {0} gruppi con scelte opposte sullo stesso fenomeno. Puoi applicarlo, ma il resoconto del calcolo lo segnalerà.", bad);
+                line(Lang.F("Stile di previsione: {0}", st));
+            }
             line(Lang.F("Stazione        {0}   quota {1:F0} m", Up(txtHome), V(numHomeAlt)));
             line(Lang.F("Corrispondente  {0}   quota {1:F0} m", Up(txtDx), V(numDxAlt)));
             line(Lang.F("Distanza        {0:F0} km   azimut {1:F1}°   (dal corrispondente {2:F1}°)", model.DistKm, model.BearingHomeToDx, model.BearingDxToHome));

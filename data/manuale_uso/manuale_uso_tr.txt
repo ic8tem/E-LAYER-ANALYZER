@@ -127,14 +127,16 @@ LI|GÜNÜN EN İYİ SAATİ: yol endeksinin en yüksek olduğu saat ve baskın ta
 LI|EN ELVERİŞLİ YAĞMUR: en çok katkı yapan yağmur; saati, tarafı ve iki en iyi yönlendirmesiyle.
 LI|ŞİMDİ · 1, 3, 6, 12 VE 24 SAAT SONRA: her ufuk için orada başlayan saatin ortalaması (dört örnek): hat indeksi, baskın taraf, en çok katkı yapan yağmur ve radar verisi varsa deneysel tahminin saatlik yansımaları. ŞİMDİ kutusunda radar verisi yoksa önerilen Hot gösterilir. Her dakika güncellenir.
 P|Bir kutuda değer yoksa nedenini söyler: ortak bölge yok, etkin yağmur yok ya da radyantlar bütün gün elverişsiz. Her kutunun ipucu balonu ne gösterdiğini açıklar. Kutuların altında, gerektiğinde ORTAK BÖLGE YOK uyarısı ve A ile B harflerini açıklayan bir şerit bulunur.
-H2|7.2 Hesap ayarı
-LI|Temkinli (başlangıç ayarı): iz yüksekliği radardan, normal izler, β açısı açık. En düşük değerleri verir.
-LI|DJ5HG gibi: sabit 102 km yükseklik, alçak radyantta daha uzun izler, β açısı açık; QTFGUI programını yansıtır.
-LI|Özel: onay kutularından birini veya yüksekliği elle değiştirdiğinizde kendiliğinden seçilir.
+H2|7.2 Tahmin stili
+LI|Temkinli (varsayılan): iz yüksekliği radardan, normal izler, β açısı açık, kırılma kapalı, radyant orta noktanın ufkunda kesilir, kuramsal süre λ², k = 3, başlangıç yarıçapı ITU değerinin iki katı.
+LI|Cesur: yükseklik radardan, alçak radyantta uzun izler, β açısı açık, GFS kırılması, radyant orta noktanın ufkunun −20° altına kadar, gözlenen süre (MSQP) ve sıyırma noktalarında daha uzun pingler (φ = 80°'ye kadar), etkin yağmurların r indekslerinden k, ITU başlangıç yarıçapı.
+LI|Karışık…: dört olgu grubu içeren bir pencere açar (alçak radyant, nüfus indeksi r, ping süresi, başlangıç yarıçapı). Her grupta seçimler aynı yöne gitmelidir; gitmezse stilin yanında ⚠ görünür ve rapor bunu belirtir. Yardım düğmeleri bir grubun tamamını ayarlar. Bir kutuyu elle değiştirdiğinde de kendiliğinden seçilir.
+LI|Kütle indeksiyle kod çözme eşiği (deneme, kapalı): eşiği aşan iz sayısı güç^(s−1) gibi artar; s etkin yağmurların r indekslerinden.
 LI|Alçak radyantta daha uzun izler (DJ5HG): radyant alçakken daha az meteor düşer, ancak izler daha uzundur ve daha sık yansıtır; yaklaşık 9°'nin üzerinde iki etki birbirini dengeler.
 LI|İz ile yol arasındaki β açısı (tam McKinley), "en çok etkileyen seçim" yazılı turuncu kutuda: açıkken yol düzlemini kesen izler, düzlemde yatanlardan 10-15 dB daha düşük değer alır ve yolla hizalı radyantlar öne çıkar. Kapalıyken klasik kural geçerlidir: en iyi radyant 15-70° yükseklikte ve yola çapraz olandır.
 LI|Klasik karar: her yağmurun altına, yolun orta noktasında radyoamatör kuralının hükmünü veren "klasik" satırını ekler: ✗ radyant ufkun altında, ◐ sınırda (çok alçak, çok yüksek veya yolla neredeyse hizalı), ● iyi, ★ mükemmel (yola çapraz). Hesabı değiştirmez.
 TAG|ATTENZIONE|β açısı, uzun yollarda değerleri çok değiştirir: JN70CN - JO76QP (1791 km), 14/12/2026 Geminidler, β kapalıyken %98, β açıkken %13. İki görüşün kaynakları farklıdır ve BRAMS sayımlarıyla yapılan ilk karşılaştırma bunları ayırt etmiyor: iki durumu banttaki deneyimle karşılaştırın. Yüzdeler, o yol için radyantın en iyi konumuna görelidir; farklı yolları karşılaştırmak için dB cinsinden verim kullanılır.
+TAG|NOTA|Yüzdeler, seçilen stilde yolun en iyi yönüne göredir: cesur stilin dB'si daha yüksektir ama kendi ölçeğinde yüzdeleri daha düşüktür. Farklı stiller arasında dB'yi karşılaştır.
 H2|7.3 Sayılara ne kadar güvenilmeli
 P|En iyi saatler ve taraf en sağlam bilgilerdir: hesap ayarlarıyla az değişirler. Yüzdeler ise seçimlere, özellikle β açısına çok bağlıdır. 50 MHz'deki 181 767 gerçek MSK144 spot'uyla (HamSCI, 11-12 Ağustos 2025 Perseidleri) yapılan karşılaştırma, yol endeksinin saatlik gidişini doğrular; ancak belirli bir saatte hangi istasyon çiftinin birbirini duyduğunun, modelin içermediği sporadik meteorlara ve havadaki etkinliğe bağlı olduğunu da gösterir.
 TAG|NOTA|Programı, saati ve anteni çevireceğiniz tarafı seçmek için kullanın; yüzdeleri bağlantının başarı olasılığı olarak okumayın.
