@@ -24,6 +24,7 @@ namespace YAMS
             WhenChanged(chkRefr, ToggleButton.IsCheckedProperty, () =>
             {
                 cfg.Set("rifrazione_gfs", chkRefr.IsChecked == true);
+                SyncProfile();
                 if (chkRefr.IsChecked == true) StartRefrFetch(true);
                 else { PathModel.RefrHomeProfile = null; PathModel.RefrDxProfile = null; refrNote = ""; Recalc(); }
             });

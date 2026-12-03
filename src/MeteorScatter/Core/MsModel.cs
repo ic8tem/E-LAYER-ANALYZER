@@ -3,7 +3,7 @@
 // Ipotesi di base (articolo Cerrotta-Sartori, vers. 7):
 //  - lo sciame provoca scie ionizzate nello strato E; la quota tipica e' quella piu' frequente misurata
 //    dal radar SKiYMET (circa 90 km);
-//  - Terra sferica di raggio 6372.7955 km;
+//  - ellissoide WGS84 per le posizioni (dalla 1.8.24); le formule sferiche dell'articolo usano il raggio medio 6371,0088 km;
 //  - Hot A / Hot B = incroci delle curve dove l'orizzonte (o il lobo elevato) di ciascuna stazione
 //    incontra lo strato E.
 // Efficienza: modello sperimentale a riflessione speculare (scia parallela alla direzione del radiante,
@@ -46,6 +46,20 @@ namespace YAMS
         // prevalgono su quelli perpendicolari.
         public static bool BetaFactor = true;
         public const double TrailDhKm = 15, TrailMaxKm = 100;
+
+        // Frequenza della banda scelta (MHz): serve per il raggio iniziale della scia nel peso dei punti.
+        public static double FreqMHz = 144;
+        // Durata degli echi nel peso (McKinley 1961, ITU-R P.843 eq. 9): tau ~ lambda^2 sec^2(phi), quindi l'energia ricevuta
+        // (potenza x durata) premia i punti radenti di un fattore 1/cos^2(phi). Stile aggressivo; spenta nello stile prudente.
+        public static bool GrazingDuration = false;
+        // Radiante sotto l'orizzonte del punto medio: i punti di riflessione lontani (fino a 900 km oltre le stazioni) hanno
+        // un'altra verticale, quindi un radiante a -5/-10 gradi dal punto medio e' gia' alto per loro. Acceso: la tabella delle
+        // direzioni scende fino a -20 gradi e ogni punto usa la sua elevazione. Stile aggressivo; spento nello stile prudente.
+        public static bool BelowHorizon = false;
+        public const double BelowHorizonDeg = -20;
+        // Soglia di decodifica con l'indice di massa s (opzione, spenta): il numero di scie sopra una soglia fissa cresce come
+        // potenza^(s-1), con s = 1 + 2,5 log10 r (r = indice di popolazione). Spenta = esponente 1 (cioe' s = 2, come prima).
+        public static double MassExponent = 1.0;
 
         // Scarto d'antenna degli hot spot dalla direzione diretta in funzione della distanza (J. Richardson, AMS,
         // "Some Notes and Equations for Forward Scatter", riportata da DJ5HG): 13 gradi a 1000 km, 11 a 1250, 10 a 1500
@@ -99,6 +113,7 @@ namespace YAMS
         // campo di efficienza in funzione della direzione del radiante (riferimento: punto medio)
         public const double AzStep = 5.0, ElStep = 2.5;
         public int NAz = 72, NEl = 37;
+        double elMin = 0;   // elevazione (al punto medio) della prima riga della tabella: 0, oppure -20 gradi con BelowHorizon
         double[,] effField, leftField;
         double fieldMax = 1;
         bool fieldBuilt;
@@ -108,7 +123,8 @@ namespace YAMS
         public double WeightSum;
         public double FieldMax { get { EnsureField(); return fieldMax; } }
 
-        struct Sample { public Vec3 Up, N, P, Pn; public LatLon Ll; public double W, Wb, S2; public bool Left; }
+        // W, Wb: pesi di distanza e angolo (con il lobo); A1: fattore del raggio iniziale; D: premio della durata (1/cos^2 phi o 1)
+        struct Sample { public Vec3 Up, N, P, Pn; public LatLon Ll; public double W, Wb, S2, A1, D; public bool Left; }
         List<Sample> samples = new List<Sample>();
 
         // Rifrazione troposferica (facoltativa): profili sopra le due stazioni; null = raggi diritti (di partenza, prudente)
@@ -201,6 +217,9 @@ namespace YAMS
             Vec3 ua = Astro.Vec(Home, 1), ub = Astro.Vec(Dx, 1);   // verticali locali (normali all'ellissoide)
             double bm = Astro.Bearing(Mid, Dx);
             double maxCross = Math.Min(1500, HotRadiusKm + 100);
+            // fattore del raggio iniziale a1 = exp(-8 pi^2 r0^2 cos^2 phi / lambda^2) (P.843 eq. 7), r0 alla quota degli echi della banda
+            double lam = 299.792458 / Math.Max(1, FreqMHz), r0 = MsGeometry.InitialRadiusM(MsGeometry.EchoHeightKm(FreqMHz));
+            double a1k = 8 * Math.PI * Math.PI * r0 * r0 / (lam * lam);
             for (double u = -DistKm / 2 - 900; u <= DistKm / 2 + 900; u += step)
             {
                 LatLon q = u >= 0 ? Astro.Destination(Mid, bm, u) : Astro.Destination(Mid, bm + 180, -u);
@@ -235,9 +254,11 @@ namespace YAMS
                     phi = Math.Min(phi, 85 * Astro.D2R);
                     double cp = Math.Cos(phi);
                     Sample s = new Sample();
-                    s.Up = P.Unit; s.N = n; s.P = P; s.Ll = p;
+                    s.Up = Astro.Vec(p, 1); s.N = n; s.P = P; s.Ll = p;   // verticale geodetica (normale all'ellissoide) nel punto
                     s.W = gl * 1e9 / (Ra * Rb * (Ra + Rb) * cp * cp);
                     s.Wb = gl * 1e9 / (Ra * Rb * (Ra + Rb)); s.S2 = 1 - cp * cp;
+                    s.A1 = a1k > 0 ? Math.Exp(-a1k * cp * cp) : 1;
+                    s.D = GrazingDuration ? 1 / (cp * cp) : 1;
                     Vec3 pn = na.Cross(nb); double pl = pn.Length;
                     s.Pn = pl > 1e-12 ? pn * (1.0 / pl) : n;
                     s.Left = v < 0;
@@ -245,7 +266,8 @@ namespace YAMS
                 }
             }
             SamplePoints = samples.Count;
-            double ws = 0; for (int i = 0; i < samples.Count; i++) ws += samples[i].W;
+            // limite superiore del massimo della tabella: Weight <= W, gaussiana <= 1, peso del radiante <= 1
+            double ws = 0; for (int i = 0; i < samples.Count; i++) ws += Power(samples[i].W * samples[i].A1) * samples[i].D;
             WeightSum = ws;
         }
 
@@ -258,9 +280,17 @@ namespace YAMS
             return sm.Wb / Math.Max(den, 1e-6);
         }
 
-        double Score(Vec3 s, out double left)
+        static double Power(double p) { return MassExponent == 1.0 ? p : Math.Pow(p, MassExponent); }
+
+        // contributo di un punto per una scia diretta come s (senza normalizzazione)
+        static double Contribution(Sample sm, Vec3 s, double sel, double k)
         {
             const double sig2 = 2 * 0.05 * 0.05;
+            return Power(Weight(sm, s) * sm.A1) * sm.D * Math.Exp(-k * k / sig2) * sel;
+        }
+
+        double Score(Vec3 s, out double left)
+        {
             double tot = 0; left = 0;
             for (int i = 0; i < samples.Count; i++)
             {
@@ -268,7 +298,7 @@ namespace YAMS
                 double sel = RadiantWeight(s.Dot(sm.Up));
                 if (sel <= 0) continue;
                 double k = s.Dot(sm.N);
-                double c = Weight(sm, s) * Math.Exp(-k * k / sig2) * sel;
+                double c = Contribution(sm, s, sel, k);
                 tot += c;
                 if (sm.Left) left += c;
             }
@@ -296,14 +326,13 @@ namespace YAMS
         {
             double[] c = new double[samples.Count];
             if (!Valid) return c;
-            const double sig2 = 2 * 0.05 * 0.05;
             for (int i = 0; i < samples.Count; i++)
             {
                 Sample sm = samples[i];
                 double sel = RadiantWeight(s.Dot(sm.Up));
                 if (sel <= 0) continue;
                 double k = s.Dot(sm.N);
-                c[i] = 100.0 * Weight(sm, s) * Math.Exp(-k * k / sig2) * sel / norm;
+                c[i] = 100.0 * Contribution(sm, s, sel, k) / norm;
             }
             return c;
         }
@@ -313,12 +342,14 @@ namespace YAMS
         void BuildField()
         {
             fieldBuilt = true;
+            elMin = BelowHorizon ? BelowHorizonDeg : 0;
+            NEl = (int)Math.Round((90 - elMin) / ElStep) + 1;
             effField = new double[NAz, NEl]; leftField = new double[NAz, NEl];
             fieldMax = 1e-30;
             for (int i = 0; i < NAz; i++)
                 for (int j = 0; j < NEl; j++)
                 {
-                    Vec3 s = Astro.FromAltAz(Mid, i * AzStep, j * ElStep);
+                    Vec3 s = Astro.FromAltAz(Mid, i * AzStep, elMin + j * ElStep);
                     double l;
                     double v = Score(s, out l);
                     effField[i, j] = v; leftField[i, j] = l;
@@ -334,8 +365,8 @@ namespace YAMS
             if (!Valid) return 0;
             EnsureField();
             double az, el; Astro.AltAz(Mid, s, out az, out el);
-            if (el <= 0) return 0;
-            double fi = az / AzStep, fj = el / ElStep;
+            if (el <= elMin) return 0;
+            double fi = az / AzStep, fj = (el - elMin) / ElStep;
             int i0 = (int)Math.Floor(fi), j0 = (int)Math.Floor(fj);
             double ti = fi - i0, tj = fj - j0;
             int i1 = (i0 + 1) % NAz; i0 = i0 % NAz;
@@ -360,10 +391,11 @@ namespace YAMS
         static double refRaw = double.NaN; static string refKey = "";
         double ReferenceRaw()
         {
-            string key = LayerKm.ToString("F2") + "|" + MinElevDeg.ToString("F2") + "|" + TrailLength + "|" + BetaFactor + "|" + LobePattern + "|" + VerticalHpbwDeg.ToString("F1");
+            string key = LayerKm.ToString("F2") + "|" + MinElevDeg.ToString("F2") + "|" + TrailLength + "|" + BetaFactor + "|" + LobePattern + "|" + VerticalHpbwDeg.ToString("F1")
+                + "|" + FreqMHz.ToString("F1") + "|" + GrazingDuration + "|" + MassExponent.ToString("F2") + "|" + MsGeometry.InitialRadiusFactor + "|" + MsGeometry.RadarHeightKm.ToString("F1");
             if (refKey == key && !double.IsNaN(refRaw)) return refRaw;
             PathModel r = new PathModel();
-            r.Home = new LatLon(-4.4966, 0); r.Dx = new LatLon(4.4966, 0); r.HomeAltKm = 0; r.DxAltKm = 0;
+            r.Home = Astro.Destination(new LatLon(0, 0), 180, 500); r.Dx = Astro.Destination(new LatLon(0, 0), 0, 500); r.HomeAltKm = 0; r.DxAltKm = 0;   // 1000 km sull'ellissoide
             r.LayerKm = LayerKm; r.MinElevDeg = MinElevDeg; r.DistKm = Astro.DistanceKm(r.Home, r.Dx);
             r.BearingHomeToDx = Astro.Bearing(r.Home, r.Dx); r.Mid = new LatLon(0, 0);
             r.HotRadiusKm = MsGeometry.LayerRangeKm(LayerKm, LobePattern ? 0 : MinElevDeg, 0);
@@ -473,7 +505,7 @@ namespace YAMS
             double lin = 16 * Math.PI * Math.PI * R1 * R2 * (R1 + R2) * (1 - cb * cb * sp * sp)
                          / (Math.Pow(lambda, 3) * qPerM * qPerM * ElectronRadius * ElectronRadius);
             double L = 10 * Math.Log10(lin);
-            if (initialRadius) L += InitialRadiusLossDb(ItuMeanHeightKm(freqMHz), freqMHz, phi / Astro.D2R);
+            if (initialRadius) L += InitialRadiusLossDb(EchoHeightKm(freqMHz), freqMHz, phi / Astro.D2R);
             return L;
         }
 
@@ -481,6 +513,15 @@ namespace YAMS
         // Il raggio iniziale si valuta a questa quota: e' li' che arrivano gli echi a quella frequenza (a 102 km fissi
         // il fattore a 432 MHz varrebbe decine di dB, cioe' nessun eco).
         public static double ItuMeanHeightKm(double freqMHz) { return 124 - 17 * Math.Log10(freqMHz); }
+
+        // Quota degli echi alla frequenza f: dal radar di Collm (misura del giorno, circa 36 MHz) riportata alla banda con la
+        // pendenza della P.843 (-17 km per decade di frequenza); senza la misura del radar, la quota media ITU.
+        public static double RadarHeightKm = double.NaN, RadarFreqMHz = 36.2;
+        public static double EchoHeightKm(double freqMHz)
+        {
+            if (double.IsNaN(RadarHeightKm) || RadarHeightKm <= 0) return ItuMeanHeightKm(freqMHz);
+            return RadarHeightKm - 17 * Math.Log10(Math.Max(1, freqMHz) / RadarFreqMHz);
+        }
 
         // ITU-R P.843 eq. 4: raggio iniziale della scia (m) dalla quota (km): log10 r0 = 0,035 h - 3,45
         public static double InitialRadiusItuM(double hKm) { return Math.Pow(10, 0.035 * hKm - 3.45); }

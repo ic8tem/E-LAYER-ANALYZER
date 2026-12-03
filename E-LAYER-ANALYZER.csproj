@@ -1,7 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- pacchetti per i Mac con macOS 11-13 e per FreeBSD: .NET 8 (dotnet publish -p:Net8=true) -->
+    <TargetFramework Condition="'$(Net8)' == 'true'">net8.0</TargetFramework>
     <!-- pacchetti per Windows 7 SP1, 8 e 8.1: .NET 6 (dotnet publish -p:Windows7=true), come YA-MS 1.8.19 -->
     <TargetFramework Condition="'$(Windows7)' == 'true'">net6.0</TargetFramework>
     <Nullable>disable</Nullable>
@@ -22,10 +24,10 @@
     <NoWarn>$(NoWarn);SYSLIB0014;CS0618;CS0168;CS0219;CS0414;CS0649;CS0169;CA1416</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
     <PackageReference Include="GeographicLib.NET" Version="2.3.2" />
   </ItemGroup>
   <ItemGroup>

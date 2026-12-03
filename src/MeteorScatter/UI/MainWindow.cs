@@ -777,7 +777,8 @@ namespace YAMS
             {
                 MsGeometry.InitialRadiusFactor = new double[] { 2, 1, 0 }[Math.Max(0, cmbR0.SelectedIndex)];
                 cfg.Set("raggio_iniziale", (double)Math.Max(0, cmbR0.SelectedIndex));
-                UpdateGeometry();
+                SyncProfile();
+                if (!applyingProfile && model != null) Recalc(); else UpdateGeometry();   // il raggio iniziale entra nel peso dei punti
             };
             cmbDur = new ComboBox
             {
@@ -794,6 +795,7 @@ namespace YAMS
             {
                 MsGeometry.DurationObserved = cmbDur.SelectedIndex == 1;
                 cfg.Set("durata_ping", (double)Math.Max(0, cmbDur.SelectedIndex));
+                SyncProfile();
                 UpdateGeometry();
                 UpdatePrevTab();
             };
@@ -863,15 +865,40 @@ namespace YAMS
                 "✗ radiante sotto l'orizzonte; ◐ marginale (radiante sotto 15° o sopra 70°, oppure a meno di 30° dalla direzione della tratta); ● buono; ★ migliore (radiante tra 15° e 70° e a più di 60° dalla direzione della tratta).\n" +
                 "Soglie come in meteor-mcp (qso-graph, 2026); stessa idea della formula di DH9GCD e delle regole di SM6FHZ. Non cambia il calcolo: serve a confrontare le due tesi sull'angolo β."));
             WhenChanged(chkClassic, ToggleButton.IsCheckedProperty, () => { cfg.Set("giudizio_classico", chkClassic.IsChecked == true); if (model != null) Recalc(); });
-            // impostazioni pronte del calcolo: prudente (quota dal radar, scie normali) o come DJ5HG (102 km, scie lunghe)
+            // nuove opzioni del calcolo (1.8.32): premio di durata ai punti radenti, radiante sotto l'orizzonte del punto medio, soglia con l'indice di massa
+            chkGrazing = C(Lang.T("Ping più lunghi nei punti radenti (sec²φ)"), cfg.GetB("durata_radente", false));
+            PathModel.GrazingDuration = chkGrazing.IsChecked == true;
+            ToolTip.SetTip(chkGrazing, Lang.T("Spenta (prudente): ogni punto pesa con la potenza ricevuta.\nAccesa: pesa con l'energia dell'eco, potenza per durata. Secondo McKinley (1961) e l'ITU-R P.843 la durata cresce con sec²φ, quindi i punti radenti, lontani dal punto medio, contano di più."));
+            chkBelow = C(Lang.T("Radiante fino a −20° sotto l'orizzonte del punto medio"), cfg.GetB("radiante_sotto_orizzonte", false));
+            PathModel.BelowHorizon = chkBelow.IsChecked == true;
+            ToolTip.SetTip(chkBelow, Lang.T("Spenta (prudente): efficienza zero quando il radiante è sotto l'orizzonte del punto medio.\nAccesa: i punti di riflessione lontani dal punto medio hanno un'altra verticale (circa 17° su una tratta di 2000 km), quindi un radiante appena tramontato al punto medio è ancora alto per loro. Ogni punto usa la sua elevazione, fino a −20° al punto medio."));
+            chkMass = C(Lang.T("Soglia di decodifica con l'indice di massa"), cfg.GetB("soglia_indice_massa", false));
+            ToolTip.SetTip(chkMass, Lang.T("Spenta: ogni punto pesa con la potenza ricevuta (come un indice di massa s = 2).\nAccesa (prova): il numero di scie sopra la soglia di decodifica cresce come potenza^(s−1), con s = 1 + 2,5 log10 r dalla media degli indici di popolazione r degli sciami attivi pesata con lo ZHR. Con r alto (molte meteore deboli) i punti più forti contano un po' meno."));
+            foreach (CheckBox cb in new CheckBox[] { chkGrazing, chkBelow, chkMass })
+            {
+                CheckBox c0 = cb;
+                WhenChanged(c0, ToggleButton.IsCheckedProperty, () =>
+                {
+                    PathModel.GrazingDuration = chkGrazing.IsChecked == true;
+                    PathModel.BelowHorizon = chkBelow.IsChecked == true;
+                    cfg.Set("durata_radente", chkGrazing.IsChecked == true);
+                    cfg.Set("radiante_sotto_orizzonte", chkBelow.IsChecked == true);
+                    cfg.Set("soglia_indice_massa", chkMass.IsChecked == true);
+                    SyncProfile();
+                    if (!applyingProfile && model != null) Recalc();
+                });
+            }
+            // stili di previsione: prudente (di partenza) o aggressivo; ogni casella resta modificabile (stile personalizzato)
             rbProfPrud = new RadioButton { Content = Lang.T("Prudente"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
-            rbProfDj = new RadioButton { Content = Lang.T("Come DJ5HG"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
+            rbProfDj = new RadioButton { Content = Lang.T("Aggressiva"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
             rbProfPers = new RadioButton { Content = Lang.T("Personalizzata"), GroupName = "profilo_calcolo", Margin = new Thickness(8, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center, Foreground = Pal.B(Pal.Fore) };
-            ToolTip.SetTip(rbProfPrud, Lang.T("Valori più prudenti, di partenza: quota delle scie misurata dal radar di Collm (casella \"dal radar\"), scie normali, angolo β acceso.\n" +
-                "Confronto con le curve di DJ5HG (Quadrantidi, tratte da Amburgo): in media 7 dB sotto, con lo stesso andamento orario (scarto di forma circa 3 dB)."));
-            ToolTip.SetTip(rbProfDj, Lang.T("Quota fissa di 102 km, scie più lunghe con il radiante basso e angolo β, come in \"Die Geometrie von Meteorscatterverbindungen\" di DJ5HG (2004).\n" +
-                "Confronto con le sue curve: in media 2 dB sotto, scarto tipico 5 dB; prevalgono i radianti allineati alla tratta."));
-            ToolTip.SetTip(rbProfPers, Lang.T("Quota delle scie e opzioni scelte a mano. Si seleziona da sola quando cambi la quota, la casella \"dal radar\", le scie lunghe o l'angolo β."));
+            ToolTip.SetTip(rbProfPrud, Lang.T("Previsione prudente, di partenza: ogni scelta tiene bassa l'attesa.\n" +
+                "Quota delle scie dal radar di Collm, scie normali, angolo β acceso, rifrazione spenta, radiante tagliato all'orizzonte del punto medio, " +
+                "durata teorica λ² senza premio ai punti radenti, esponente k = 3 (SM6FHZ), raggio iniziale doppio dell'ITU (Stober 2021)."));
+            ToolTip.SetTip(rbProfDj, Lang.T("Previsione aggressiva: ogni scelta va verso il caso favorevole, sempre con fonti pubblicate.\n" +
+                "Quota delle scie dal radar di Collm, scie lunghe con il radiante basso (DJ5HG 2004), angolo β acceso, rifrazione dal modello GFS, radiante fino a −20° sotto l'orizzonte del punto medio, " +
+                "durata osservata (HamSCI MSQP) e ping più lunghi nei punti radenti (McKinley), esponente k dagli indici di popolazione degli sciami attivi, raggio iniziale dell'ITU-R P.843."));
+            ToolTip.SetTip(rbProfPers, Lang.T("Opzioni scelte a mano. Si seleziona da sola quando cambi una delle caselle dei due stili."));
             WhenChanged(rbProfPrud, ToggleButton.IsCheckedProperty, () => { if (rbProfPrud.IsChecked == true) ApplyProfile(false); });
             WhenChanged(rbProfDj, ToggleButton.IsCheckedProperty, () => { if (rbProfDj.IsChecked == true) ApplyProfile(true); });
             WhenChanged(chkLayerRadar, ToggleButton.IsCheckedProperty, SyncProfile);
@@ -888,7 +915,8 @@ namespace YAMS
             });
             Border betaBox = OrangeBox(betaInner);
             ToolTip.SetTip(betaInner, ToolTip.GetTip(chkBeta));
-            DockTop(p2, Row(L(Lang.T("Impostazione del calcolo:")), rbProfPrud, rbProfDj, rbProfPers, chkTrailLen, betaBox, chkClassic));
+            DockTop(p2, Row(L(Lang.T("Stile di previsione:")), rbProfPrud, rbProfDj, rbProfPers, chkTrailLen, betaBox, chkClassic));
+            DockTop(p2, Row(chkGrazing, chkBelow, chkMass));
             chart24 = new SimpleChart { Height = Chart24Height };
             DockTop(p2, chart24);
             List<string> cols24 = new List<string> { Lang.T("Sigla"), Lang.T("Sciame"), "ZHR" };
@@ -1213,6 +1241,11 @@ namespace YAMS
             DateTime t0 = DateTime.Now;
             EnsureRefr();
             PathModel.VerticalHpbwDeg = MsGeometry.HpbwVerticalDeg(MsGeometry.YagiGainDbi(V(numBoom), BandMHz));   // lobo verticale dal boom
+            PathModel.FreqMHz = BandMHz;
+            MsGeometry.RadarHeightKm = collm != null && collm.HeightTotal > 0 ? collm.HeightMode : double.NaN;   // quota reale degli echi
+            double kk, rr;
+            PathModel.MassExponent = chkMass != null && chkMass.IsChecked == true && PopIndexMean(SelectedDayUtc.AddHours(12), out kk, out rr)
+                ? Math.Max(0.3, Math.Min(2, 2.5 * Math.Log10(rr))) : 1.0;   // s - 1 = 2,5 log10 r
             model = PathModel.Build(home, V(numHomeAlt) / 1000.0, dx, V(numDxAlt) / 1000.0, V(numLayer), V(numElev));
             if (PathModel.HotSpotAuto && model.Valid) numHotKm.Value = (decimal)Math.Round(Math.Max(30, Math.Min(400, model.HotOffsetKm)));   // mostra la distanza calcolata
             StartGravesModel();   // tratta GRAVES -> stazione, in un thread secondario
@@ -1569,52 +1602,76 @@ namespace YAMS
         Border boxHorizon; TextBlock lblHorizon;
         RadioButton rbProfPrud, rbProfDj, rbProfPers;
         ComboBox cmbR0, cmbDur;
-        CheckBox chkBeta, chkClassic, chkLobe;
+        CheckBox chkBeta, chkClassic, chkLobe, chkGrazing, chkBelow, chkMass;
         bool applyingProfile;
         public const double Dj5hgLayerKm = 102.0;
 
-        // impostazione pronta: prudente = quota dal radar e scie normali; DJ5HG = 102 km fissi e scie lunghe
-        void ApplyProfile(bool dj5hg)
+        // stile di previsione: prudente (ogni scelta tiene bassa l'attesa) o aggressivo (ogni scelta verso il caso favorevole);
+        // la quota delle scie viene dal radar in tutti e due
+        void ApplyProfile(bool aggressive)
         {
             if (applyingProfile) return;
             applyingProfile = true;
             try
             {
-                if (dj5hg)
-                {
-                    chkLayerRadar.IsChecked = false;
-                    numLayer.Value = Dm(Dj5hgLayerKm);
-                    chkTrailLen.IsChecked = true;
-                    chkBeta.IsChecked = true;
-                }
-                else
-                {
-                    chkLayerRadar.IsChecked = true;
-                    if (!ApplyRadarLayer() && V(numLayer) == Dj5hgLayerKm) numLayer.Value = Dm(cfg.GetD("quota_scie_km_prudente", 90));
-                    chkTrailLen.IsChecked = false;
-                    chkBeta.IsChecked = true;
-                }
+                chkLayerRadar.IsChecked = true;
+                if (!ApplyRadarLayer() && V(numLayer) == Dj5hgLayerKm) numLayer.Value = Dm(cfg.GetD("quota_scie_km_prudente", 90));
+                chkBeta.IsChecked = true;
+                chkTrailLen.IsChecked = aggressive;
+                chkGrazing.IsChecked = aggressive;
+                chkBelow.IsChecked = aggressive;
+                if (cmbDur != null) cmbDur.SelectedIndex = aggressive ? 1 : 0;
+                if (cmbR0 != null) cmbR0.SelectedIndex = aggressive ? 1 : 0;
+                double k = 3, r;
+                if (aggressive && PopIndexMean(DateTime.UtcNow, out k, out r)) k = Math.Max(1, Math.Min(4, Math.Round(k, 2)));
+                else k = 3;
+                if (numPrevK != null) numPrevK.Value = Dm(k);
+                if (numExp != null) numExp.Value = Dm(Math.Round(k, 1));
                 PathModel.TrailLength = chkTrailLen.IsChecked == true;
-                PathModel.BetaFactor = chkBeta.IsChecked == true;
+                PathModel.BetaFactor = true;
+                PathModel.GrazingDuration = aggressive;
+                PathModel.BelowHorizon = aggressive;
+                if (chkRefr != null && (chkRefr.IsChecked == true) != aggressive) chkRefr.IsChecked = aggressive;   // scarica il profilo GFS se serve
             }
             finally { applyingProfile = false; }
             SyncProfile();
             if (model != null) Recalc();
         }
 
-        // seleziona la casella che corrisponde alle impostazioni attuali
+        // seleziona lo stile che corrisponde alle caselle attuali (l'esponente k non conta: nello stile aggressivo cambia con gli sciami)
         void SyncProfile()
         {
-            if (applyingProfile || rbProfPrud == null || chkLayerRadar == null || chkTrailLen == null || chkBeta == null) return;
+            if (applyingProfile || rbProfPrud == null || chkLayerRadar == null || chkTrailLen == null || chkBeta == null || chkGrazing == null) return;
             applyingProfile = true;
             try
             {
                 bool radar = chkLayerRadar.IsChecked == true, trail = chkTrailLen.IsChecked == true, beta = chkBeta.IsChecked == true;
-                if (!radar && trail && beta && Math.Abs(V(numLayer) - Dj5hgLayerKm) < 0.01) rbProfDj.IsChecked = true;
-                else if (radar && !trail && beta) rbProfPrud.IsChecked = true;
+                bool graz = chkGrazing.IsChecked == true, below = chkBelow.IsChecked == true, refr = chkRefr != null && chkRefr.IsChecked == true;
+                int dur = cmbDur != null ? cmbDur.SelectedIndex : 0, r0 = cmbR0 != null ? cmbR0.SelectedIndex : 0;
+                if (radar && beta && trail && graz && below && refr && dur == 1 && r0 == 1) rbProfDj.IsChecked = true;
+                else if (radar && beta && !trail && !graz && !below && !refr && dur == 0 && r0 == 0) rbProfPrud.IsChecked = true;
                 else rbProfPers.IsChecked = true;
             }
             finally { applyingProfile = false; }
+        }
+
+        // media degli esponenti k = 3,75 log10 r (e degli indici r) degli sciami attivi, pesata con lo ZHR; r da GMN se c'e', altrimenti IMO
+        bool PopIndexMean(DateTime now, out double kMean, out double rMean)
+        {
+            kMean = 3; rMean = 2.5;
+            double lam = Astro.SolarLongitude(Astro.JulianDay(now)), sw = 0, sk = 0, sr = 0;
+            foreach (Shower sh in Catalog.Showers)
+            {
+                if (!sh.IsActive(now)) continue;
+                double z = sh.ZhrAt(lam, now), r;
+                if (!GmnPopIndex.R.TryGetValue(sh.Code, out r)) r = sh.PopIndex;
+                double k = MsGeometry.KFromPopIndex(r);
+                if (z < 0.5 || double.IsNaN(k)) continue;
+                sw += z; sk += z * k; sr += z * r;
+            }
+            if (sw <= 0) return false;
+            kMean = sk / sw; rMean = sr / sw;
+            return true;
         }
 
         // Formula della migliore direzione di DH9GCD (DF5HC, "Meteorscatter auf UKW", DARC 2018):
@@ -1898,7 +1955,7 @@ namespace YAMS
             double lossMid = MsGeometry.PathLossDb(model.Home, model.HomeAltKm, model.Dx, model.DxAltKm, model.Mid, model.LayerKm, f, q, 90, true);
             double loss0 = MsGeometry.PathLossDb(model.Home, model.HomeAltKm, model.Dx, model.DxAltKm, model.Mid, model.LayerKm, f, q, 0, true);
             double phiMid = model.HalfScatterAngleDeg(model.Mid);
-            double hItu = MsGeometry.ItuMeanHeightKm(f);
+            double hItu = MsGeometry.EchoHeightKm(f);   // quota degli echi: radar di Collm riportato alla banda, oppure media ITU
             double lossR0 = MsGeometry.InitialRadiusLossDb(hItu, f, phiMid);
             double gain = V(numGain), sens = V(numSens), power = V(numPower);
             double pdbm = 10 * Math.Log10(power * 1000.0);
@@ -1909,8 +1966,11 @@ namespace YAMS
             line(Lang.F("Potenza {0:F0} W = {1:F1} dBm, EIRP = {2:F1} dBm (guadagno in dBi)", power, pdbm, eirp));
             line(Lang.F("Attenuazione {0:F1} dB -> segnale in antenna {1:F1} dBm, minimo ricevibile {2:F0} dBm, margine {3:+0.0;-0.0} dB",
                 lossMid, rx, sens, rx - sens));
-            line(Lang.F("Nell'attenuazione (β = 90°, prudente): raggio iniziale della scia {0:F1} dB (r0 = {1:F2} m alla quota media ITU di {2:F1} km per {3:F0} MHz). Con la scia nel piano della tratta (β = 0°, caso migliore) l'attenuazione scende a {4:F1} dB ({5:F1} dB) e il margine sale a {6:+0.0;-0.0} dB",
+            line(Lang.F("Nell'attenuazione (β = 90°, prudente): raggio iniziale della scia {0:F1} dB (r0 = {1:F2} m alla quota degli echi di {2:F1} km per {3:F0} MHz). Con la scia nel piano della tratta (β = 0°, caso migliore) l'attenuazione scende a {4:F1} dB ({5:F1} dB) e il margine sale a {6:+0.0;-0.0} dB",
                 lossR0, MsGeometry.InitialRadiusM(hItu), hItu, f, loss0, loss0 - lossMid, eirp - loss0 + gain - sens));
+            line(double.IsNaN(MsGeometry.RadarHeightKm)
+                ? Lang.F("Quota degli echi: media ITU-R P.843 per {0:F0} MHz (124 − 17 log f), senza la misura del radar di Collm", f)
+                : Lang.F("Quota degli echi: radar di Collm {0:F1} km a {1:F1} MHz, riportata a {2:F0} MHz con −17 km per decade (ITU-R P.843): {3:F1} km", MsGeometry.RadarHeightKm, MsGeometry.RadarFreqMHz, f, hItu));
             if (MsGeometry.InitialRadiusFactor != 1)
             {
                 double rItu = MsGeometry.InitialRadiusItuM(hItu), lItu = 10 * Math.Log10(Math.E) * 8 * Math.PI * Math.PI * rItu * rItu * Math.Pow(Math.Cos(Math.Min(phiMid, 85) * Astro.D2R), 2) / Math.Pow(299.792458 / f, 2);

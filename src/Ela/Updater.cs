@@ -114,7 +114,12 @@ namespace ELA
             if (OperatingSystem.IsWindows() && Environment.OSVersion.Version < new Version(10, 0))
                 return a == Architecture.X86 ? "-win7-x86-portatile.zip" : "-win7-x64-portatile.zip";
             if (OperatingSystem.IsWindows()) return a == Architecture.X86 ? "-win-x86-portatile.zip" : a == Architecture.Arm64 ? "-win-arm64-portatile.zip" : "-win-x64-portatile.zip";
-            if (OperatingSystem.IsMacOS()) return a == Architecture.Arm64 ? "-osx-arm64-app.zip" : "-osx-x64-app.zip";
+            if (OperatingSystem.IsMacOS())
+            {
+                // macOS 11-13: pacchetto "legacy" compilato con .NET 8 (.NET 10 e' supportato da macOS 14 in su)
+                string leg = Environment.OSVersion.Version.Major < 14 ? "-legacy" : "";
+                return a == Architecture.Arm64 ? "-osx-arm64" + leg + "-app.zip" : "-osx-x64" + leg + "-app.zip";
+            }
             if (OperatingSystem.IsFreeBSD()) return "-freebsd-amd64-sperimentale.tar.gz";
             // Alpine e altri Linux con musl: il programma e' compilato per linux-musl-*
             if (RuntimeInformation.RuntimeIdentifier.Contains("musl")) return a == Architecture.Arm64 ? "-alpine-arm64-portatile.tar.gz" : "-alpine-x64-portatile.tar.gz";

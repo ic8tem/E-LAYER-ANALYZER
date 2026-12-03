@@ -54,7 +54,7 @@ jobs:
         with:
           dotnet-version: |
             6.0.x
-            8.0.x
+            10.0.x
       - name: Versione
         shell: bash
         run: |
@@ -98,7 +98,7 @@ jobs:
         with:
           dotnet-version: |
             6.0.x
-            8.0.x
+            10.0.x
       - name: Versione
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$(tr -d ' \r\n' < VERSION)"; fi
@@ -230,7 +230,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Versione
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$(tr -d ' \r\n' < VERSION)"; fi
@@ -272,7 +274,7 @@ jobs:
               # SPERIMENTALE, NON VERIFICATO (scelta dell'autore, 12/11/2026): Microsoft non distribuisce .NET per FreeBSD,
               # quindi si pubblica il programma "portabile" (senza runtime) da avviare con il .NET 8 della comunita'
               # (pkg install dotnet) e con le librerie native SkiaSharp e HarfBuzzSharp per FreeBSD, che Avalonia non fornisce.
-              dotnet publish E-LAYER-ANALYZER.csproj -c Release --self-contained false -p:UseAppHost=false -p:Version=$VER -p:DebugType=none -o publish/freebsd 2>&1 | tail -3
+              dotnet publish E-LAYER-ANALYZER.csproj -c Release --self-contained false -p:UseAppHost=false -p:Net8=true -p:Version=$VER -p:DebugType=none -o publish/freebsd 2>&1 | tail -3
               printf '%s\n' '#!/bin/sh' '# E-LAYER ANALYZER su FreeBSD (sperimentale, non verificato): serve .NET 8 (pkg install dotnet)' \
                 'cd "$(dirname "$0")" && exec dotnet E-LAYER-ANALYZER.dll "$@"' > publish/freebsd/E-LAYER-ANALYZER
               chmod +x publish/freebsd/E-LAYER-ANALYZER
@@ -296,11 +298,14 @@ jobs:
     strategy:
       matrix:
         rid: [ osx-arm64, osx-x64 ]
+        legacy: [ false, true ]   # true: .NET 8 per macOS 11-13
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Versione
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$(tr -d ' \r\n' < VERSION)"; fi
@@ -317,7 +322,7 @@ jobs:
             if curl -fsSL -m 60 -o "$f.tmp" "$u" && [ "$(grep -c '^"' "$f.tmp")" -gt 50 ]; then mv "$f.tmp" "$f"; echo "IAU MDC: $u"; break; fi
           done; rm -f "$f.tmp"
       - name: Compila
-        run: dotnet publish E-LAYER-ANALYZER.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:Version=$VER -p:DebugType=none -o publish/${{ matrix.rid }}
+        run: dotnet publish E-LAYER-ANALYZER.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:Net8=${{ matrix.legacy }} -p:Version=$VER -p:DebugType=none -o publish/${{ matrix.rid }}
       - name: Pacchetto YA-MS.app e immagine disco
         run: |
           APP=pkg/E-LAYER-ANALYZER/E-LAYER-ANALYZER.app
@@ -331,11 +336,12 @@ jobs:
           cp "installer/macos-install.command" "pkg/E-LAYER-ANALYZER/Installa E-LAYER-ANALYZER.command"
           chmod +x "pkg/E-LAYER-ANALYZER/Installa E-LAYER-ANALYZER.command"
           cp LEGGIMI.txt pkg/E-LAYER-ANALYZER/
-          hdiutil create -volname "E-LAYER ANALYZER" -srcfolder pkg/E-LAYER-ANALYZER -ov -format UDZO "dist/E-LAYER-ANALYZER-$VER-${{ matrix.rid }}.dmg"
-          ditto -c -k --keepParent "$APP" "dist/E-LAYER-ANALYZER-$VER-${{ matrix.rid }}-app.zip"
+          N="${{ matrix.rid }}"; if [ "${{ matrix.legacy }}" = "true" ]; then N="$N-legacy"; fi
+          hdiutil create -volname "E-LAYER ANALYZER" -srcfolder pkg/E-LAYER-ANALYZER -ov -format UDZO "dist/E-LAYER-ANALYZER-$VER-$N.dmg"
+          ditto -c -k --keepParent "$APP" "dist/E-LAYER-ANALYZER-$VER-$N-app.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: macos-${{ matrix.rid }}
+          name: macos-${{ matrix.rid }}${{ matrix.legacy && '-legacy' || '' }}
           path: dist/*
 
   flatpak:
@@ -346,7 +352,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            8.0.x
+            10.0.x
       - name: Versione
         run: echo "VER=$(tr -d ' \r\n' < VERSION)" >> $GITHUB_ENV
       - name: Compila (Linux x64)
@@ -420,6 +428,8 @@ jobs:
             | Windows 7 SP1, 8, 8.1 - 32 bit | [E-LAYER-ANALYZER-${{ env.VER }}-win7-x86-setup.exe](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-win7-x86-setup.exe) | [E-LAYER-ANALYZER-${{ env.VER }}-win7-x86-portatile.zip](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-win7-x86-portatile.zip) |
             | macOS Apple Silicon (M1-M4) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64.dmg](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64.dmg) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-app.zip](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-app.zip) |
             | macOS Intel | [E-LAYER-ANALYZER-${{ env.VER }}-osx-x64.dmg](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-x64.dmg) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-app.zip](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-app.zip) |
+            | macOS 11-13 Intel (.NET 8) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-legacy.dmg](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-legacy.dmg) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-legacy-app.zip](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-x64-legacy-app.zip) |
+            | macOS 11-13 Apple Silicon (.NET 8) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-legacy.dmg](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-legacy.dmg) | [E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-legacy-app.zip](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-osx-arm64-legacy-app.zip) |
             | Debian, Ubuntu, Mint (x86_64) | [e-layer-analyzer_${{ env.VER }}_amd64.deb](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/e-layer-analyzer_${{ env.VER }}_amd64.deb) | [E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz) |
             | Fedora, openSUSE (x86_64) | [e-layer-analyzer-${{ env.VER }}.x86_64.rpm](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/e-layer-analyzer-${{ env.VER }}.x86_64.rpm) | [E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz) |
             | Arch, Manjaro, EndeavourOS (x86_64) | [e-layer-analyzer-${{ env.VER }}-1-x86_64.pkg.tar.zst](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/e-layer-analyzer-${{ env.VER }}-1-x86_64.pkg.tar.zst) | [E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz](https://github.com/ic8tem/E-LAYER-ANALYZER/releases/download/v${{ env.VER }}/E-LAYER-ANALYZER-${{ env.VER }}-linux-x64-portatile.tar.gz) |
@@ -464,5 +474,5 @@ jobs:
             - Non disponibili: Linux i686 (PC a 32 bit) e OpenBSD, perché .NET non esiste per quei sistemi.
             - Aggiornamento automatico: con l'installatore o lo zip di Windows, l'app del Mac, i portatili tar.gz e l'AppImage il programma si aggiorna da solo dalle Release. Con i pacchetti di sistema (.deb, .rpm, Arch, Slackware) no: si aggiorna installando il pacchetto nuovo.
             - Nessun dato in AppData: tutto sta nella cartella data accanto al programma.
-            - Mac: E-LAYER-ANALYZER-...-osx-arm64.dmg (Apple Silicon M1-M4) o ...-osx-x64.dmg (Intel); aprire il .dmg, clic destro su "Installa E-LAYER-ANALYZER.command" > Apri. In alternativa ...-osx-arm64-app.zip / ...-osx-x64-app.zip con la sola applicazione.
+            - Mac: E-LAYER-ANALYZER-...-osx-arm64.dmg (Apple Silicon M1-M4) o ...-osx-x64.dmg (Intel); aprire il .dmg, clic destro su "Installa E-LAYER-ANALYZER.command" > Apri. In alternativa ...-osx-arm64-app.zip / ...-osx-x64-app.zip con la sola applicazione. Con macOS 11, 12 e 13: pacchetti ...-legacy (.NET 8).
           files: dist/*
