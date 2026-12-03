@@ -24,7 +24,7 @@ namespace ELA
         readonly SelectableTextBlock txtDet;
         readonly TextBlock lblStatus, lblAlert;
         readonly ComboBox cmbBand;
-        readonly CheckBox chkMeteo, chkTrEs, chkProb;
+        readonly CheckBox chkMeteo, chkTrEs, chkProb, chkLog;
         readonly ComboBox cmbLead;
         List<NowcastCell> prob = new List<NowcastCell>();
         readonly NumericUpDown numH;
@@ -47,6 +47,13 @@ namespace ELA
             ToolTip.SetTip(chkProb, Lang.T("Modello addestrato su cinque estati di decodifiche FT8 (2022-2026) e provato su ogni estate esclusa; usa le decodifiche della tua stazione via UDP, le ionosonde GIRO, il Kp e il vento a 250 hPa. Non modifica il calcolo delle nubi e delle ipotesi."));
             chkProb.IsCheckedChanged += (s, e) => { cf.Set("prev_prob", chkProb.IsChecked == true); Refresh(); };
             cmbLead.SelectionChanged += (s, e) => { cf.Set("prev_prob_anticipo", Math.Max(0, cmbLead.SelectedIndex)); Refresh(); };
+            // registro locale delle previsioni e degli esiti, per la verifica e il riaddestramento (richiesta dell'autore, 3/12/2026)
+            chkLog = Ui.C(Lang.T("Registra previsioni ed esiti"), cf.GetB("prev_registro", true));
+            ToolTip.SetTip(chkLog, Lang.T("Scrive ogni quarto d'ora, solo sul tuo computer (cartella data/previsione_registro), le probabilità previste e l'Es poi osservato dalle tue decodifiche: serve a verificare il modello dal vivo e a riaddestrarlo a fine estate. Nessun dato viene inviato in rete."));
+            EsNowcast.LogEnabled = chkLog.IsChecked == true;
+            chkLog.IsCheckedChanged += (s, e) => { cf.Set("prev_registro", chkLog.IsChecked == true); EsNowcast.LogEnabled = chkLog.IsChecked == true; Refresh(); };
+            Button bLog = Ui.B(Lang.T("Apri il registro"));
+            bLog.Click += (s, e) => { try { System.IO.Directory.CreateDirectory(EsNowcast.LogDir); YAMS.Dialogs.OpenWithDefaultApp(EsNowcast.LogDir); } catch { } };
             TropoDuct.Enabled = chkMeteo.IsChecked == true;
             EsForecast.UseTrEs = chkTrEs.IsChecked == true;
             Button bNow = Ui.B(Lang.T("Aggiorna adesso"), true);
@@ -78,7 +85,7 @@ namespace ELA
             Grid right = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,1.3*,5,*,5,1.4*,Auto"), Background = Pal.B(Pal.Back) };
             Control r0 = Ui.Row(Ui.L(Lang.T("Banda")), cmbBand, Ui.L(Lang.T("Quota Es km")), numH, bNow);
             Control r1 = Ui.Row(chkMeteo, chkTrEs);
-            Control r1b = Ui.Row(chkProb, cmbLead);
+            Control r1b = Ui.Row(chkProb, cmbLead, chkLog, bLog);
             Border hypBox = Ui.Box(Lang.T("Ipotesi dalla mia stazione"), Pal.Orange, tHyp);
             Border clBox = Ui.Box(Lang.T("Nubi Es degli ultimi 30 minuti"), Pal.Yellow, tCl);
             Border detBox = Ui.Box(Lang.T("Dettagli dell'ipotesi"), Pal.Azure, svDet);
@@ -111,6 +118,8 @@ namespace ELA
                 ticks++;
                 // profili in coda (anche quelli chiesti da REAL-TIME): una richiesta al minuto al massimo
                 if (ticks % 2 == 0 && TropoDuct.Pending > 0) _ = TropoDuct.FetchPendingAsync();
+                // registro: un quarto d'ora alla volta, anche con la linguetta nascosta
+                if (chkProb.IsChecked == true && chkLog.IsChecked == true) { EsNowcast.LogSlot(DateTime.UtcNow); EsNowcast.VerifyAsync(); }
                 if (dirty && Root.IsVisible) Refresh();
             };
             timer.Start();
@@ -154,7 +163,8 @@ namespace ELA
             lblStatus.Text = Lang.F("Nubi: {0}, di cui {1} in formazione. Ipotesi in {2}: {3}.", clouds.Count, clouds.Count(c => c.Trend > 0), BandLabel, hyps.Count)
                 + (waiting > 0 && TropoDuct.Enabled ? " " + Lang.F("Profili verticali in attesa: {0}.", TropoDuct.Pending) : "")
                 + (TropoDuct.Status.Length > 0 ? " " + TropoDuct.Status : "")
-                + (chkProb.IsChecked == true && cmbBand.SelectedIndex == 0 && EsNowcast.Status.Length > 0 ? "\n" + EsNowcast.Status : "");
+                + (chkProb.IsChecked == true && cmbBand.SelectedIndex == 0 && EsNowcast.Status.Length > 0 ? "\n" + EsNowcast.Status : "")
+                + (chkProb.IsChecked == true && cmbBand.SelectedIndex == 0 && chkLog.IsChecked == true && EsNowcast.VerifyText.Length > 0 ? "\n" + EsNowcast.VerifyText : "");
             FillTables(); Draw(); Details();
         }
 

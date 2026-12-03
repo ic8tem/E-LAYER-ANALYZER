@@ -201,6 +201,9 @@ namespace ELA
         public static string Status = "";
         public static DateTime IssueUtc = DateTime.MinValue;
 
+        // ingressi del quarto d'ora t0 per tutti i quadrati candidati; le colonne hs/hc (ora del bersaglio) si mettono per anticipo
+        sealed class Snapshot { public DateTime T0; public List<NowcastCell> Cells = new List<NowcastCell>(); public List<double[]> X = new List<double[]>(); }
+
         // celle candidate con la probabilita' all'anticipo richiesto (vuoto se il modello o la stazione mancano)
         public static List<NowcastCell> Compute(int leadMin, DateTime nowUtc)
         {
@@ -208,17 +211,46 @@ namespace ELA
             Load();
             Model m;
             if (!models.TryGetValue(leadMin, out m)) { Status = Lang.T("Modello di previsione non disponibile") + (LoadError.Length > 0 ? ": " + LoadError : "."); return res; }
-            if (!Station.Valid) { Status = Lang.T("Imposta il locator della stazione per la probabilità di Es."); return res; }
+            string err;
+            Snapshot sn = Build(nowUtc, out err);
+            if (sn == null) { Status = err; return res; }
+            IssueUtc = sn.T0;
+            DateTime tgt = sn.T0.AddMinutes(leadMin);
+            for (int j = 0; j < sn.Cells.Count; j++)
+            {
+                NowcastCell c = sn.Cells[j];
+                res.Add(new NowcastCell { Sq = c.Sq, Lat = c.Lat, Lon = c.Lon, Es = c.Es, P = Predict(m, WithHour(sn.X[j], tgt)) });
+            }
+            Status = Lang.F("Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2} quadrati sopra la soglia di {3:F0}%.",
+                tgt, sn.T0.AddMinutes(15), res.Count(c => c.P >= m.Threshold), 100 * m.Threshold);
+            return res;
+        }
+
+        static double[] WithHour(double[] x0, DateTime tgt)
+        {
+            double[] x = (double[])x0.Clone();
+            double hT = tgt.Hour + tgt.Minute / 60.0;
+            int a = Array.IndexOf(feat, "hs"), b = Array.IndexOf(feat, "hc");
+            if (a >= 0) x[a] = Math.Sin(hT / 24 * 2 * Math.PI);
+            if (b >= 0) x[b] = Math.Cos(hT / 24 * 2 * Math.PI);
+            return x;
+        }
+
+        static Snapshot Build(DateTime nowUtc, out string err)
+        {
+            err = "";
+            if (!Station.Valid) { err = Lang.T("Imposta il locator della stazione per la probabilità di Es."); return null; }
+            Snapshot sn = new Snapshot();
             double RLa = Station.Lat, RLo = Station.Lon;
             DateTime t0 = new DateTime(nowUtc.Year, nowUtc.Month, nowUtc.Day, nowUtc.Hour, nowUtc.Minute / 15 * 15, 0, DateTimeKind.Utc).AddMinutes(-15);   // ultimo quarto d'ora completo
-            IssueUtc = t0;
+            sn.T0 = t0;
             string me = (WsjtxUdp.DeCall ?? "").Trim().ToUpperInvariant(), call = (Station.Call ?? "").Trim().ToUpperInvariant();
             List<Spot> own = SpotStore.Recent((nowUtc - t0).TotalMinutes + 75, s => s.Source == 3 && (s.Spotter == me || s.Spotter == call) && s.Utc < t0.AddMinutes(15));
             int act = own.Count(s => s.FreqKHz >= 50000 && s.FreqKHz < 50500 && s.Utc >= t0);
             if (act < 5)
             {
-                Status = Lang.F("Probabilità di Es: servono almeno 5 decodifiche in 50 MHz della tua stazione nell'ultimo quarto d'ora (via UDP da WSJT-X, JTDX o MSHV); ora {0}.", act);
-                return res;
+                err = Lang.F("Probabilità di Es: servono almeno 5 decodifiche in 50 MHz della tua stazione nell'ultimo quarto d'ora (via UDP da WSJT-X, JTDX o MSHV); ora {0}.", act);
+                return null;
             }
             // tratte con le regole dello studio
             var paths = new List<(DateTime U, string Tx, string Sq, int Kind)>();   // Kind 0 = salto singolo 50, 1 = multi-salto 50, 2 = 144 MHz, 3 = 50 MHz lunga (2400-3100 km)
@@ -257,7 +289,7 @@ namespace ELA
                     if (d < DMin || d > DMax || sqs.Contains(q)) continue;
                     sqs.Add(q); geo.Add(new[] { cla, clo, d, Azi(RLa, RLo, cla, clo) });
                 }
-            if (sqs.Count == 0) { Status = ""; return res; }
+            if (sqs.Count == 0) return sn;
             Dictionary<string, int> ix = new Dictionary<string, int>(); for (int i = 0; i < sqs.Count; i++) ix[sqs[i]] = i;
             // Y[k][j]: Es nel quadrato j nel quarto d'ora t0 - 15k; N = stazioni distinte (al massimo 5)
             int[][] Y = new int[5][]; int[][] N = new int[5][];
@@ -278,8 +310,6 @@ namespace ELA
             double fr0 = Y[0].Sum() / (double)sqs.Count, fr4 = Y[4].Sum() / (double)sqs.Count;
             int multi = Math.Min(3, conf.Count(p => p.Kind == 1 && p.U >= t0));
             int two0 = conf.Any(p => p.Kind == 2 && p.U >= t0) ? 1 : 0;
-            DateTime tgt = t0.AddMinutes(leadMin);
-            double hT = tgt.Hour + tgt.Minute / 60.0;
             // ionosonde
             List<GiroStation> gs = Giro.Stations.ToList();
             double fmax = double.NaN;
@@ -300,7 +330,7 @@ namespace ELA
                 Action<string, double> set = (n, v) => { int i = fi(n); if (i >= 0) x[i] = v; };
                 set("p0", Y[0][j]); set("p1", Y[1][j]); set("p2", Y[2][j]); set("p3", Y[3][j]); set("n0", N[0][j]);
                 set("nb0", nbs(0, j)); set("nb1", nbs(1, j)); set("fr0", fr0); set("fr4", fr4); set("multi0", multi); set("two0", two0);
-                set("hs", Math.Sin(hT / 24 * 2 * Math.PI)); set("hc", Math.Cos(hT / 24 * 2 * Math.PI)); set("doy", t0.DayOfYear);
+                set("doy", t0.DayOfYear);
                 set("lat", geo[j][0]); set("dist", geo[j][2]); set("azs", Math.Sin(geo[j][3])); set("azc", Math.Cos(geo[j][3]));
                 GiroStation near = null; double nk = double.MaxValue;
                 foreach (GiroStation st in gs) { double d = Hav(geo[j][0], geo[j][1], st.Lat, st.Lon); if (d < nk) { nk = d; near = st; } }
@@ -312,11 +342,144 @@ namespace ELA
                 set("foes_max", fmax); set("kp", kp);
                 double ga, gb; string gk = GridKey(geo[j][0], geo[j][1], out ga, out gb); double wv;
                 lock (jet) if (jetHour == hour && jet.TryGetValue(gk, out wv)) set("jet", wv);
-                res.Add(new NowcastCell { Sq = sqs[j], Lat = geo[j][0], Lon = geo[j][1], P = Predict(m, x), Es = Y[0][j] == 1 });
+                sn.Cells.Add(new NowcastCell { Sq = sqs[j], Lat = geo[j][0], Lon = geo[j][1], Es = Y[0][j] == 1 });
+                sn.X.Add(x);
             }
-            Status = Lang.F("Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2} quadrati sopra la soglia di {3:F0}%.",
-                tgt, t0.AddMinutes(15), res.Count(c => c.P >= m.Threshold), 100 * m.Threshold);
-            return res;
+            return sn;
+        }
+            // ---------------- registro locale delle previsioni e degli esiti (richiesta dell'autore, 3/12/2026)
+        // Un file al mese in data/previsione_registro (registro_AAAA-MM.csv), solo sul computer dell'utente: nessun invio in rete.
+        // Riga di quarto d'ora: t0;*;quadrati;;;decodifiche 50 MHz. Riga di quadrato: t0;quadrato;p30;p60;p120;es
+        // (es = Es confermato nel quarto d'ora t0 dalle proprie decodifiche, con le regole dell'addestramento). I quadrati con
+        // probabilita' sotto il 2% in tutti gli anticipi e senza Es non si scrivono: nella verifica valgono 1% e "niente Es".
+        // L'esito di una previsione fatta in t0 per l'anticipo L e' la colonna es della riga del quarto d'ora t0 + L, se quel
+        // quarto d'ora e' stato registrato (programma aperto e stazione attiva in 50 MHz).
+        public static bool LogEnabled = true;
+        static DateTime lastLogged = DateTime.MinValue;
+        public static string LogDir { get { return Path.Combine(AppPaths.DataDir, "previsione_registro"); } }
+
+        public static void LogSlot(DateTime nowUtc)
+        {
+            try
+            {
+                if (!LogEnabled) return;
+                Load();
+                if (LeadsMin.Any(l => !models.ContainsKey(l))) return;
+                DateTime t0 = new DateTime(nowUtc.Year, nowUtc.Month, nowUtc.Day, nowUtc.Hour, nowUtc.Minute / 15 * 15, 0, DateTimeKind.Utc).AddMinutes(-15);
+                string file = Path.Combine(LogDir, "registro_" + t0.ToString("yyyy-MM", CultureInfo.InvariantCulture) + ".csv");
+                if (lastLogged == DateTime.MinValue && File.Exists(file))
+                {
+                    string last = File.ReadLines(file).LastOrDefault(l => l.Contains(";*;"));
+                    DateTime d;
+                    if (last != null && DateTime.TryParseExact(last.Split(';')[0], "yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture,
+                        DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out d)) lastLogged = d;
+                }
+                if (t0 <= lastLogged) return;
+                string err;
+                Snapshot sn = Build(nowUtc, out err);
+                if (sn == null || sn.Cells.Count == 0) return;
+                lastLogged = t0;
+                Directory.CreateDirectory(LogDir);
+                var sb = new System.Text.StringBuilder();
+                bool fresh = !File.Exists(file);
+                if (fresh) sb.Append("t0_utc;quadrato;p30;p60;p120;es\n");
+                string ts = t0.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
+                sb.Append(ts).Append(";*;").Append(sn.Cells.Count).Append(";;;\n");
+                for (int j = 0; j < sn.Cells.Count; j++)
+                {
+                    double[] p = LeadsMin.Select(l => Predict(models[l], WithHour(sn.X[j], t0.AddMinutes(l)))).ToArray();
+                    if (!sn.Cells[j].Es && p.All(v => v < 0.02)) continue;
+                    sb.Append(ts).Append(';').Append(sn.Cells[j].Sq);
+                    foreach (double v in p) sb.Append(';').Append(v.ToString("F3", CultureInfo.InvariantCulture));
+                    sb.Append(';').Append(sn.Cells[j].Es ? 1 : 0).Append('\n');
+                }
+                File.AppendAllText(file, sb.ToString());
+            }
+            catch (Exception) { }
+        }
+
+        // verifica dal registro (tutti i mesi registrati): per ogni anticipo coppie previsione-esito, CSI alla soglia del modello,
+        // CSI della persistenza (Es adesso = Es fra L minuti) e AUC
+        public static string VerifyText = "";
+        static DateTime verifiedAt = DateTime.MinValue;
+        static bool verifying;
+
+        public static void VerifyAsync()
+        {
+            if (verifying || (DateTime.UtcNow - verifiedAt).TotalMinutes < 15) return;
+            verifying = true; verifiedAt = DateTime.UtcNow;
+            Task.Run(() => { try { VerifyText = Verify(); } catch (Exception) { } finally { verifying = false; } });
+        }
+
+        public static string Verify()
+        {
+            if (!Directory.Exists(LogDir)) return Lang.T("Registro delle previsioni: ancora vuoto.");
+            var slots = new Dictionary<DateTime, int>();   // quarto d'ora -> quadrati candidati
+            var rows = new Dictionary<(DateTime, string), double[]>();   // p30, p60, p120, es
+            foreach (string f in Directory.GetFiles(LogDir, "registro_*.csv").OrderBy(x => x))
+                foreach (string l in File.ReadLines(f))
+                {
+                    string[] a = l.Split(';');
+                    DateTime t;
+                    if (a.Length < 6 || !DateTime.TryParseExact(a[0], "yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture,
+                        DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out t)) continue;
+                    if (a[1] == "*") { int n; slots[t] = int.TryParse(a[2], out n) ? n : 0; continue; }
+                    double[] v = new double[4];
+                    bool ok = true;
+                    for (int i = 0; i < 4; i++) ok &= double.TryParse(a[2 + i], NumberStyles.Float, CultureInfo.InvariantCulture, out v[i]);
+                    if (ok) rows[(t, a[1])] = v;
+                }
+            if (slots.Count == 0) return Lang.T("Registro delle previsioni: ancora vuoto.");
+            var bySlot = rows.Keys.GroupBy(k => k.Item1).ToDictionary(g => g.Key, g => g.Select(k => k.Item2).ToList());
+            var parts = new List<string>();
+            for (int li = 0; li < LeadsMin.Length; li++)
+            {
+                int L = LeadsMin[li];
+                double thr = Threshold(L);
+                var pairs = new List<(double P, int Y, int Pers)>();
+                foreach (DateTime t in slots.Keys)
+                {
+                    DateTime u = t.AddMinutes(L);
+                    if (!slots.ContainsKey(u)) continue;
+                    var sqs = new HashSet<string>();
+                    List<string> a, b;
+                    if (bySlot.TryGetValue(t, out a)) sqs.UnionWith(a);
+                    if (bySlot.TryGetValue(u, out b)) sqs.UnionWith(b);
+                    foreach (string q in sqs)
+                    {
+                        double[] r0, r1;
+                        double p = rows.TryGetValue((t, q), out r0) ? r0[li] : 0.01;
+                        int now = r0 != null && r0[3] > 0.5 ? 1 : 0;
+                        int y = rows.TryGetValue((u, q), out r1) && r1[3] > 0.5 ? 1 : 0;
+                        pairs.Add((p, y, now));
+                    }
+                    // quadrati non scritti in nessuno dei due quarti d'ora: probabilita' sotto il 2% e niente Es
+                    for (int i = sqs.Count; i < slots[t]; i++) pairs.Add((0.01, 0, 0));
+                }
+                int pos = pairs.Count(x => x.Y == 1);
+                string lab = L == 30 ? Lang.T("fra 30 minuti") : L == 60 ? Lang.T("fra 1 ora") : Lang.T("fra 2 ore");
+                if (pos < 20) { parts.Add(Lang.F("{0}: ancora pochi casi ({1} con Es)", lab, pos)); continue; }
+                Func<Func<(double P, int Y, int Pers), bool>, double> csi = pred =>
+                {
+                    int h = pairs.Count(x => pred(x) && x.Y == 1), fa = pairs.Count(x => pred(x) && x.Y == 0), mi = pos - h;
+                    return h + fa + mi == 0 ? 0 : (double)h / (h + fa + mi);
+                };
+                double cm = csi(x => x.P >= thr), cp = csi(x => x.Pers == 1);
+                // AUC con i ranghi (pari merito alla media)
+                var sorted = pairs.Select((x, i) => (x.P, x.Y)).OrderBy(x => x.P).ToList();
+                double rankSum = 0; int k = 0;
+                while (k < sorted.Count)
+                {
+                    int e = k; while (e + 1 < sorted.Count && sorted[e + 1].P == sorted[k].P) e++;
+                    double avg = (k + e) / 2.0 + 1;
+                    for (int i = k; i <= e; i++) if (sorted[i].Y == 1) rankSum += avg;
+                    k = e + 1;
+                }
+                long neg = sorted.Count - pos;
+                double auc = neg == 0 ? double.NaN : (rankSum - pos * (pos + 1) / 2.0) / ((double)pos * neg);
+                parts.Add(Lang.F("{0}: CSI {1:F2} (persistenza {2:F2}), AUC {3:F2}, {4} casi con Es", lab, cm, cp, auc, pos));
+            }
+            return Lang.F("Verifica dal registro ({0} quarti d'ora): {1}.", slots.Count, string.Join("; ", parts));
         }
     }
 }

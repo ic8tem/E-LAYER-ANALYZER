@@ -1125,3 +1125,10 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: Es 확률 {1:F0}% {2}
 Es adesso	지금 Es
 probabilità di Es {0} (sperimentale)	Es 확률 {0} (실험적)
+Registra previsioni ed esiti	예보와 결과 기록
+Scrive ogni quarto d'ora, solo sul tuo computer (cartella data/previsione_registro), le probabilità previste e l'Es poi osservato dalle tue decodifiche: serve a verificare il modello dal vivo e a riaddestrarlo a fine estate. Nessun dato viene inviato in rete.	15분마다 사용자의 컴퓨터에만(폴더 data/previsione_registro) 예보한 확률과 이후 디코드에서 관측된 Es를 기록합니다. 모델을 실시간으로 검증하고 여름이 끝날 때 다시 학습시키는 데 쓰입니다. 네트워크로 전송되는 데이터는 없습니다.
+Apri il registro	기록 열기
+Registro delle previsioni: ancora vuoto.	예보 기록: 아직 비어 있음.
+{0}: ancora pochi casi ({1} con Es)	{0}: 아직 사례가 적음 (Es {1}건)
+{0}: CSI {1:F2} (persistenza {2:F2}), AUC {3:F2}, {4} casi con Es	{0}: CSI {1:F2} (지속 예보 {2:F2}), AUC {3:F2}, Es 사례 {4}건
+Verifica dal registro ({0} quarti d'ora): {1}.	기록에서 검증 (15분 구간 {0}개): {1}.
