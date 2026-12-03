@@ -1113,3 +1113,15 @@ Priorità: il doppio salto Es viene prima del tropo + Es (fonte [88]); il tropo 
 144 MHz oltre il singolo salto: {0} spot TR+ES (nube ricollocata, condotto dall'altra estremità).	単一ホップを超える 144 MHz：TR+ES spot {0} 件（雲を再配置、反対側の端からダクト）。
 TR+ES: salto Es (arancio) con la nube ricollocata e tratta in condotto (tratteggio azzurro)	TR+ES：再配置した雲を伴う Es ホップ（オレンジ）とダクト区間（水色の破線）
 PREVISIONE	予報
+Probabilità di Es (sperimentale, 50 MHz)	Es の確率（実験的、50 MHz）
+fra 30 minuti	30 分後
+fra 1 ora	1 時間後
+fra 2 ore	2 時間後
+Modello addestrato su cinque estati di decodifiche FT8 (2022-2026) e provato su ogni estate esclusa; usa le decodifiche della tua stazione via UDP, le ionosonde GIRO, il Kp e il vento a 250 hPa. Non modifica il calcolo delle nubi e delle ipotesi.	5 回の夏（2022-2026）の FT8 デコードで学習し、除外した各夏で検証したモデルです。UDP で受けた自局のデコード、GIRO のイオノゾンデ、Kp、250 hPa の風を使います。雲と仮説の計算は変えません。
+Modello di previsione non disponibile	予測モデルがありません
+Imposta il locator della stazione per la probabilità di Es.	Es の確率には局のロケーターを設定してください。
+Probabilità di Es: servono almeno 5 decodifiche in 50 MHz della tua stazione nell'ultimo quarto d'ora (via UDP da WSJT-X, JTDX o MSHV); ora {0}.	Es の確率：直近 15 分間に自局の 50 MHz デコードが 5 件以上必要です（WSJT-X、JTDX、MSHV から UDP）。現在 {0} 件。
+Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2} quadrati sopra la soglia di {3:F0}%.	{0:HH:mm} UTC の 50 MHz Es 確率（{1:HH:mm} までのデータ）：しきい値 {3:F0}% を超えるグリッド {2} 個。
+{0}: probabilità di Es {1:F0}% {2}	{0}: Es の確率 {1:F0}% {2}
+Es adesso	現在 Es あり
+probabilità di Es {0} (sperimentale)	Es の確率 {0}（実験的）

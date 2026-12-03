@@ -1113,3 +1113,15 @@ Priorità: il doppio salto Es viene prima del tropo + Es (fonte [88]); il tropo 
 144 MHz oltre il singolo salto: {0} spot TR+ES (nube ricollocata, condotto dall'altra estremità).	144 MHz beyond the single hop: {0} TR+ES spots (relocated cloud, duct from the other end).
 TR+ES: salto Es (arancio) con la nube ricollocata e tratta in condotto (tratteggio azzurro)	TR+ES: Es hop (orange) with the relocated cloud and duct leg (dashed light blue)
 PREVISIONE	FORECAST
+Probabilità di Es (sperimentale, 50 MHz)	Es probability (experimental, 50 MHz)
+fra 30 minuti	in 30 minutes
+fra 1 ora	in 1 hour
+fra 2 ore	in 2 hours
+Modello addestrato su cinque estati di decodifiche FT8 (2022-2026) e provato su ogni estate esclusa; usa le decodifiche della tua stazione via UDP, le ionosonde GIRO, il Kp e il vento a 250 hPa. Non modifica il calcolo delle nubi e delle ipotesi.	Model trained on five summers of FT8 decodes (2022-2026) and tested on each summer left out; it uses your station's decodes via UDP, the GIRO ionosondes, Kp and the 250 hPa wind. It does not change the calculation of clouds and hypotheses.
+Modello di previsione non disponibile	Forecast model not available
+Imposta il locator della stazione per la probabilità di Es.	Set the station locator for the Es probability.
+Probabilità di Es: servono almeno 5 decodifiche in 50 MHz della tua stazione nell'ultimo quarto d'ora (via UDP da WSJT-X, JTDX o MSHV); ora {0}.	Es probability: at least 5 decodes on 50 MHz from your station in the last quarter hour are needed (via UDP from WSJT-X, JTDX or MSHV); now {0}.
+Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2} quadrati sopra la soglia di {3:F0}%.	50 MHz Es probability for {0:HH:mm} UTC (data up to {1:HH:mm}): {2} squares above the {3:F0}% threshold.
+{0}: probabilità di Es {1:F0}% {2}	{0}: Es probability {1:F0}% {2}
+Es adesso	Es now
+probabilità di Es {0} (sperimentale)	Es probability {0} (experimental)
