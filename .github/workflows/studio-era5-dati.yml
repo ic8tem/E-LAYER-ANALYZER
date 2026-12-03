@@ -1,0 +1,25 @@
+# Provvisorio, solo sul ramo studio-es: copia gli indici ERA5 gia' calcolati (artefatti della corsa 47056443497)
+# sul ramo studio-es-dati, perche' la sessione di analisi legge i rami git ma non gli artefatti. Solo dati meteo pubblici.
+name: studio-era5-dati
+on:
+  push:
+    branches: [studio-es]
+    paths: ['.github/workflows/studio-era5-dati.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dati, pattern: 'era5-*', merge-multiple: true, run-id: 47056443497, github-token: '${{ github.token }}' }
+      - name: Ramo studio-es-dati
+        run: |
+          ls -la dati
+          cd dati
+          git init -q -b studio-es-dati
+          git config user.name "github-actions[bot]"; git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          printf 'Indici di convezione ERA5 (Copernicus C3S/ECMWF, archivio pubblico ARCO di Google Cloud, CC BY 4.0),\nper quadrato Maidenhead e ora. Dati provvisori dello studio di fattibilita'"'"' della previsione Es di E-LAYER ANALYZER.\n' > LEGGIMI.txt
+          git add -A && git commit -qm "Indici di convezione ERA5 per lo studio Es (dati pubblici)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" studio-es-dati
