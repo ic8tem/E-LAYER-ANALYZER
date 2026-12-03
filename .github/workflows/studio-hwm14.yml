@@ -1,0 +1,34 @@
+# Solo sul ramo studio-es: calcola i venti di marea HWM14 (NRL, Drob et al. 2015) su una griglia europea e li mette
+# sul ramo studio-es-dati, per lo studio di fattibilita' della previsione Es. Nessun dato dei log: solo il modello.
+name: studio-hwm14
+on:
+  push:
+    branches: [studio-es]
+    paths: ['.github/workflows/studio-hwm14.yml', 'studio/hwm14/**']
+permissions:
+  contents: write
+jobs:
+  hwm14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: HWM14 e griglia
+        run: |
+          git clone -q --depth 1 https://github.com/jacobwilliams/HWM14 hwm
+          cd hwm/src
+          gfortran -O2 -c hwm14_utilities.f90 alf.f90 hwm.f90 qwm.f90 dwm.f90 gd2qdc.f90 hwm14.f90
+          gfortran -O2 -o ../griglia ../../studio/hwm14/griglia.f90 *.o
+          cd ..
+          time ./griglia | tail -3
+          pip install -q numpy
+          python3 ../studio/hwm14/converti.py
+          ls -la hwm14_europa.npz
+      - name: Ramo studio-es-dati (aggiunge il file, tiene gli altri)
+        run: |
+          git clone -q --branch studio-es-dati "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dati
+          cp hwm/hwm14_europa.npz dati/
+          cd dati
+          git config user.name "github-actions[bot]"; git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          printf '\nhwm14_europa.npz: venti quieti HWM14 (NRL, Drob et al. 2015, Earth and Space Science) 95-125 km, quadrati 1x2 gradi lat 30-62 lon -20/44, giorni 121-261 ogni 5, UT ogni 30 min (u verso est, v verso nord, m/s).\n' >> LEGGIMI.txt
+          git add -A && git commit -qm "Venti HWM14 per lo studio Es (modello pubblico)" && git push -q origin studio-es-dati
