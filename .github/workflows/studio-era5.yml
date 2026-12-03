@@ -1,0 +1,36 @@
+# Provvisorio, solo sul ramo studio-es: indici di convezione ERA5 (archivio pubblico ARCO) per lo studio di fattibilita'
+# della previsione dell'E-sporadico. Nessun dato di log: solo dati meteo pubblici, consegnati come artefatto.
+name: studio-era5
+on:
+  push:
+    branches: [studio-es]
+    paths: ['.github/workflows/studio-era5.yml', 'tools/studio/era5_convezione.py']
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/studio }
+      - run: pip install -q gcsfs xarray zarr numpy
+      - run: python3 tools/studio/era5_convezione.py sonda
+  mese:
+    needs: sonda
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        mese: ['2022-06', '2023-05', '2023-06', '2023-07', '2023-08', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09',
+               '2025-05', '2025-06', '2025-07', '2025-08', '2026-05', '2026-06', '2026-07']
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools/studio }
+      - run: pip install -q gcsfs xarray zarr numpy
+      - run: mkdir -p out && python3 tools/studio/era5_convezione.py ${{ matrix.mese }} out/era5_${{ matrix.mese }}.npz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'era5-${{ matrix.mese }}', path: out, retention-days: 14 }
