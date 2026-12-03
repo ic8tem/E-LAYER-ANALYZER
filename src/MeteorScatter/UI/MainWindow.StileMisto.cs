@@ -214,7 +214,16 @@ namespace YAMS
             root.Children.Add(buttons);
             w.Content = new Border { Padding = new Thickness(16), Child = new ScrollViewer { MaxHeight = 760, Content = root } };
             w.Opened += (s, e) => UiScale.Apply(w);
-            await w.ShowDialog(this);
+            // finestra principale (in E-LAYER ANALYZER questo pannello e' un UserControl dentro la finestra)
+            Window owner = TopLevel.GetTopLevel((Visual)this) as Window;
+            if (owner != null) await w.ShowDialog(owner);
+            else
+            {
+                TaskCompletionSource<bool> tcs = new TaskCompletionSource<bool>();
+                w.Closed += (s2, e2) => tcs.TrySetResult(true);
+                w.Show();
+                await tcs.Task;
+            }
             if (apply)
             {
                 applyingProfile = true;
