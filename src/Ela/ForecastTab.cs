@@ -24,7 +24,9 @@ namespace ELA
         readonly SelectableTextBlock txtDet;
         readonly TextBlock lblStatus, lblAlert;
         readonly ComboBox cmbBand;
-        readonly CheckBox chkMeteo, chkTrEs;
+        readonly CheckBox chkMeteo, chkTrEs, chkProb;
+        readonly ComboBox cmbLead;
+        List<NowcastCell> prob = new List<NowcastCell>();
         readonly NumericUpDown numH;
         List<EsCloud> clouds = new List<EsCloud>();
         List<EsHypothesis> hyps = new List<EsHypothesis>();
@@ -39,6 +41,12 @@ namespace ELA
             chkMeteo = Ui.C(Lang.T("Profili verticali da Open-Meteo (condotti previsti)"), cf.GetB("prev_open_meteo", true));
             chkTrEs = Ui.C(Lang.T("TR+ES anche in REAL-TIME"), cf.GetB("prev_tres_realtime", true));
             numH = Ui.N(90, 130, Ui.Dm(cf.GetD("prev_quota_km", EsModel.DefaultH)), 0, 1, 45);
+            // livello sperimentale: probabilita' di Es in 50 MHz da 30 minuti a 2 ore (EsNowcast, dal 3/12/2026)
+            chkProb = Ui.C(Lang.T("Probabilità di Es (sperimentale, 50 MHz)"), cf.GetB("prev_prob", true));
+            cmbLead = Ui.Combo(new[] { Lang.T("fra 30 minuti"), Lang.T("fra 1 ora"), Lang.T("fra 2 ore") }, Math.Max(0, Math.Min(2, (int)cf.GetD("prev_prob_anticipo", 0))), 110);
+            ToolTip.SetTip(chkProb, Lang.T("Modello addestrato su cinque estati di decodifiche FT8 (2022-2026) e provato su ogni estate esclusa; usa le decodifiche della tua stazione via UDP, le ionosonde GIRO, il Kp e il vento a 250 hPa. Non modifica il calcolo delle nubi e delle ipotesi."));
+            chkProb.IsCheckedChanged += (s, e) => { cf.Set("prev_prob", chkProb.IsChecked == true); Refresh(); };
+            cmbLead.SelectionChanged += (s, e) => { cf.Set("prev_prob_anticipo", Math.Max(0, cmbLead.SelectedIndex)); Refresh(); };
             TropoDuct.Enabled = chkMeteo.IsChecked == true;
             EsForecast.UseTrEs = chkTrEs.IsChecked == true;
             Button bNow = Ui.B(Lang.T("Aggiorna adesso"), true);
@@ -67,17 +75,18 @@ namespace ELA
                 Foreground = Pal.B(Pal.Muted), FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 2)
             };
 
-            Grid right = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,1.3*,5,*,5,1.4*,Auto"), Background = Pal.B(Pal.Back) };
+            Grid right = new Grid { RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto,Auto,1.3*,5,*,5,1.4*,Auto"), Background = Pal.B(Pal.Back) };
             Control r0 = Ui.Row(Ui.L(Lang.T("Banda")), cmbBand, Ui.L(Lang.T("Quota Es km")), numH, bNow);
             Control r1 = Ui.Row(chkMeteo, chkTrEs);
+            Control r1b = Ui.Row(chkProb, cmbLead);
             Border hypBox = Ui.Box(Lang.T("Ipotesi dalla mia stazione"), Pal.Orange, tHyp);
             Border clBox = Ui.Box(Lang.T("Nubi Es degli ultimi 30 minuti"), Pal.Yellow, tCl);
             Border detBox = Ui.Box(Lang.T("Dettagli dell'ipotesi"), Pal.Azure, svDet);
             GridSplitter sp1 = new GridSplitter { Background = Pal.B(Pal.Track), ResizeDirection = GridResizeDirection.Rows };
             GridSplitter sp2 = new GridSplitter { Background = Pal.B(Pal.Track), ResizeDirection = GridResizeDirection.Rows };
-            Grid.SetRow(r0, 0); Grid.SetRow(r1, 1); Grid.SetRow(lblAlert, 2); Grid.SetRow(lblStatus, 3);
-            Grid.SetRow(hypBox, 4); Grid.SetRow(sp1, 5); Grid.SetRow(clBox, 6); Grid.SetRow(sp2, 7); Grid.SetRow(detBox, 8); Grid.SetRow(credit, 9);
-            foreach (Control c in new Control[] { r0, r1, lblAlert, lblStatus, hypBox, sp1, clBox, sp2, detBox, credit }) right.Children.Add(c);
+            Grid.SetRow(r0, 0); Grid.SetRow(r1, 1); Grid.SetRow(r1b, 2); Grid.SetRow(lblAlert, 3); Grid.SetRow(lblStatus, 4);
+            Grid.SetRow(hypBox, 5); Grid.SetRow(sp1, 6); Grid.SetRow(clBox, 7); Grid.SetRow(sp2, 8); Grid.SetRow(detBox, 9); Grid.SetRow(credit, 10);
+            foreach (Control c in new Control[] { r0, r1, r1b, lblAlert, lblStatus, hypBox, sp1, clBox, sp2, detBox, credit }) right.Children.Add(c);
 
             Continents.Apply(map);
             Continents.Changed += () => { Continents.Apply(map); map.InvalidateVisual(); };
@@ -110,6 +119,12 @@ namespace ELA
 
         double F { get { return EsForecast.BandsMHz[Math.Max(0, Math.Min(1, cmbBand.SelectedIndex))]; } }
         string BandLabel { get { return cmbBand.SelectedIndex == 0 ? "50 MHz" : "144 MHz"; } }
+        int LeadMin { get { return EsNowcast.LeadsMin[Math.Max(0, Math.Min(2, cmbLead.SelectedIndex))]; } }
+        // colore della probabilita' (classi fisse: 10-20, 20-40, 40-60, oltre 60 %)
+        static Color ProbColor(double p)
+        {
+            return p >= 0.6 ? Pal.A(170, Pal.Red) : p >= 0.4 ? Pal.A(150, Pal.Orange) : p >= 0.2 ? Pal.A(120, Pal.Yellow) : Pal.A(80, Pal.Azure);
+        }
 
         public void OnShow() { Refresh(); if (TropoDuct.Pending > 0) _ = TropoDuct.FetchPendingAsync(); }
 
@@ -120,6 +135,7 @@ namespace ELA
             clouds = EsForecast.Clouds(H, DateTime.UtcNow, SpotStore.Recent(EsForecast.WindowMin, x => x.HasBoth), true);
             List<Spot> trs = TropoDuct.TropoSpots(60);
             hyps = Station.Valid ? EsForecast.Hypotheses(Station.Lat, Station.Lon, F, H, clouds, trs, out waiting) : new List<EsHypothesis>();
+            prob = chkProb.IsChecked == true && cmbBand.SelectedIndex == 0 ? EsNowcast.Compute(LeadMin, DateTime.UtcNow) : new List<NowcastCell>();
             if (sel != null && !hyps.Contains(sel)) sel = hyps.FirstOrDefault(x => x.Kind == sel.Kind && x.Cloud.Loc == sel.Cloud.Loc);
             if (sel == null) sel = hyps.FirstOrDefault();
             // allerta: la prima ipotesi (priorita' piu' alta) con una nube in formazione o stabile
@@ -137,7 +153,8 @@ namespace ELA
             }
             lblStatus.Text = Lang.F("Nubi: {0}, di cui {1} in formazione. Ipotesi in {2}: {3}.", clouds.Count, clouds.Count(c => c.Trend > 0), BandLabel, hyps.Count)
                 + (waiting > 0 && TropoDuct.Enabled ? " " + Lang.F("Profili verticali in attesa: {0}.", TropoDuct.Pending) : "")
-                + (TropoDuct.Status.Length > 0 ? " " + TropoDuct.Status : "");
+                + (TropoDuct.Status.Length > 0 ? " " + TropoDuct.Status : "")
+                + (chkProb.IsChecked == true && cmbBand.SelectedIndex == 0 && EsNowcast.Status.Length > 0 ? "\n" + EsNowcast.Status : "");
             FillTables(); Draw(); Details();
         }
 
@@ -183,6 +200,10 @@ namespace ELA
             map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear();
             map.Caption = Lang.F("PREVISIONE Es - {0}: nubi in formazione e ipotesi dalla mia stazione", BandLabel);
             map.LegendTitle = Lang.T("foEs della nube");
+            foreach (NowcastCell pc in prob)
+                if (pc.P >= 0.1)
+                    map.Cells.Add(new MapCell { Lat0 = pc.Lat - 0.5, Lon0 = pc.Lon - 1, DLat = 1, DLon = 2, Fill = ProbColor(pc.P),
+                        Tip = Lang.F("{0}: probabilità di Es {1:F0}% {2}", pc.Sq, 100 * pc.P, cmbLead.SelectedItem) + (pc.Es ? " (" + Lang.T("Es adesso") + ")" : "") });
             foreach (EsCloud c in clouds)
             {
                 Color fill = Opaque(EsTab.FoEsColor(c.BestFoEs));
@@ -216,6 +237,14 @@ namespace ELA
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("verde: primo salto utile; viola: doppio salto Es"), Pal.Violet));
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("tratteggio azzurro: tratta in condotto (tropo + Es)"), Pal.Azure));
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("giallo: arrivo sulla terra; anello grigio: arrivo in mare"), Pal.Yellow));
+            if (prob.Count > 0)
+            {
+                map.Legend.Add(new KeyValuePair<string, Color>(Lang.F("probabilità di Es {0} (sperimentale)", cmbLead.SelectedItem), Pal.Fore));
+                map.Legend.Add(new KeyValuePair<string, Color>("10-20 %", ProbColor(0.15)));
+                map.Legend.Add(new KeyValuePair<string, Color>("20-40 %", ProbColor(0.3)));
+                map.Legend.Add(new KeyValuePair<string, Color>("40-60 %", ProbColor(0.5)));
+                map.Legend.Add(new KeyValuePair<string, Color>("≥ 60 %", ProbColor(0.7)));
+            }
             map.InvalidateVisual();
         }
 

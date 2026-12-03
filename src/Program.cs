@@ -29,6 +29,9 @@ namespace ELA
                     if (p.Length == 2 && int.TryParse(p[0], out w) && int.TryParse(p[1], out h)) { ShotW = w; ShotH = h; }
                 }
             }
+            // prova del modello di previsione dell'Es (solo CI): vettori di ingressi sintetici -> probabilita'
+            int pm = Array.IndexOf(args, "--prova-modello");
+            if (pm >= 0 && pm + 2 < args.Length) { ELA.EsNowcast.TestVectors(args[pm + 1], args[pm + 2]); return; }
             try
             {
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
