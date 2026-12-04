@@ -14,11 +14,14 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 8
       matrix:
-        # seconda passata: i mesi interrotti al limite dei 340 minuti, divisi in due meta'
-        periodo: ['2024-08-01 2024-08-16', '2024-08-16 2024-09-01', '2025-05-01 2025-05-16', '2025-05-16 2025-06-01',
-                  '2025-07-01 2025-07-16', '2025-07-16 2025-08-01']
+        # terza passata: i mesi interrotti al limite dei 340 minuti, divisi in terzi
+        periodo: ['2025-08-01 2025-08-11', '2025-08-11 2025-08-21', '2025-08-21 2025-09-01',
+                  '2025-09-01 2025-09-11', '2025-09-11 2025-09-21', '2025-09-21 2025-10-01',
+                  '2026-06-01 2026-06-11', '2026-06-11 2026-06-21', '2026-06-21 2026-07-01',
+                  '2026-07-01 2026-07-11', '2026-07-11 2026-07-21', '2026-07-21 2026-08-01',
+                  '2026-08-01 2026-08-11', '2026-08-11 2026-08-21', '2026-08-21 2026-09-01']
     steps:
       - uses: actions/checkout@v4
       - name: Scarico e riassunto
@@ -58,5 +61,5 @@ jobs:
           git clone -q --branch studio-es-dati "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dati
           cp mtg_li_mese_*.npz dati/ && cd dati
           git config user.name "github-actions[bot]"; git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "Fulmini MTG LI, seconda passata (conteggi aggregati)"
+          git add -A && git commit -qm "Fulmini MTG LI, terza passata (conteggi aggregati)"
           for i in 1 2 3; do git pull -q --rebase origin studio-es-dati && git push -q origin studio-es-dati && break; sleep 10; done
