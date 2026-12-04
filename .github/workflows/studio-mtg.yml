@@ -16,7 +16,9 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        mese: [2024-05, 2024-06, 2024-07, 2024-08, 2024-09, 2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2026-05, 2026-06, 2026-07, 2026-08]
+        # seconda passata: i mesi interrotti al limite dei 340 minuti, divisi in due meta'
+        periodo: ['2024-08-01 2024-08-16', '2024-08-16 2024-09-01', '2025-05-01 2025-05-16', '2025-05-16 2025-06-01',
+                  '2025-07-01 2025-07-16', '2025-07-16 2025-08-01']
     steps:
       - uses: actions/checkout@v4
       - name: Scarico e riassunto
@@ -25,10 +27,10 @@ jobs:
           EUMDAC_PW: ${{ secrets.EUMDAC_PW }}
         run: |
           pip install -q "eumdac>=4,<5" netCDF4 numpy
-          ./studio/mtg/mese.sh ${{ matrix.mese }}
+          ./studio/mtg/periodo.sh ${{ matrix.periodo }}
       - uses: actions/upload-artifact@v4
         with:
-          name: mtg-${{ matrix.mese }}
+          name: mtg-${{ strategy.job-index }}
           path: uscita/
   raccolta:
     needs: mese
@@ -39,22 +41,22 @@ jobs:
         with:
           path: giorni
           merge-multiple: true
-      - name: Un file per anno sul ramo studio-es-dati
+      - name: Un file per mese sul ramo studio-es-dati (non tocca i file per anno della prima passata)
         run: |
           pip install -q numpy
           python3 - <<'PY'
           import glob, numpy as np
           fs = sorted(glob.glob('giorni/mtg_li_*.npz'))
-          for anno in sorted({f.split('_')[-1][:4] for f in fs}):
-              g = [f for f in fs if f.split('_')[-1].startswith(anno)]
+          for mese in sorted({f.split('_')[-1][:7] for f in fs}):
+              g = [f for f in fs if f.split('_')[-1].startswith(mese)]
               giorni = [f.split('_')[-1][:10] for f in g]
               n = np.stack([np.load(f)['n'] for f in g]); c = np.stack([np.load(f)['coperti'] for f in g])
-              np.savez_compressed(f'mtg_li_{anno}.npz', n=n, coperti=c, giorni=np.array(giorni),
+              np.savez_compressed(f'mtg_li_mese_{mese}.npz', n=n, coperti=c, giorni=np.array(giorni),
                                   lat0=30.0, lon0=-20.0, dlat=1.0, dlon=2.0)
-              print(anno, len(g), 'giorni', int(n.sum()), 'fulmini', int(c.sum()), 'finestre coperte su', c.size)
+              print(mese, len(g), 'giorni', int(n.sum()), 'fulmini', int(c.sum()), 'finestre coperte su', c.size)
           PY
           git clone -q --branch studio-es-dati "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dati
-          cp mtg_li_*.npz dati/ && cd dati
+          cp mtg_li_mese_*.npz dati/ && cd dati
           git config user.name "github-actions[bot]"; git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          printf '\nmtg_li_AAAA.npz: fulmini osservati da MTG Lightning Imager (EUMETSAT, LI-2-LFL), conteggio per quarto d ora (96 al giorno) e quadrato 1x2 gradi da lat 30 e lon -20; coperti = finestre da 10 minuti presenti.\n' >> LEGGIMI.txt
-          git add -A && git commit -qm "Fulmini MTG LI per lo studio Es (conteggi aggregati)" && git push -q origin studio-es-dati
+          git add -A && git commit -qm "Fulmini MTG LI, seconda passata (conteggi aggregati)"
+          for i in 1 2 3; do git pull -q --rebase origin studio-es-dati && git push -q origin studio-es-dati && break; sleep 10; done
