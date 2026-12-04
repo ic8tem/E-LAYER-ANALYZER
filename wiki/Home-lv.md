@@ -35,7 +35,7 @@
 - G. Cerrotta IC8FAX, C. Cerrotta IC8TEM, *IL F.A.I., quello strano fenomeno del dopo E-sporadico*, Capri, 2011.
 - G. Cerrotta IC8FAX, [Field Aligned Irregularities](https://qsl.net/ic8fax/page4.html).
 - F. Egano IK3XTV, sporādiskā E attālumu tabula ([qsl.net/ik3xtv](https://www.qsl.net/ik3xtv/)).
-- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER* (YA-MS avots).
+- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER*, Radio Rivista 12/2026 (YA-MS avots).
 
 Pilnais saraksts ir programmas cilnē AVOTI.
 

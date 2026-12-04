@@ -35,7 +35,7 @@ Ang **E-LAYER ANALYZER** ay isang libreng programa para sa mga radio amateur na 
 - G. Cerrotta IC8FAX, C. Cerrotta IC8TEM, *IL F.A.I., quello strano fenomeno del dopo E-sporadico*, Capri, 2011.
 - G. Cerrotta IC8FAX, [Field Aligned Irregularities](https://qsl.net/ic8fax/page4.html).
 - F. Egano IK3XTV, talahanayan ng distansiya ng sporadic-E ([qsl.net/ik3xtv](https://www.qsl.net/ik3xtv/)).
-- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER* (sanggunian ng YA-MS).
+- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER*, Radio Rivista 12/2026 (sanggunian ng YA-MS).
 
 Nasa tab na MGA SANGGUNIAN ng programa ang buong listahan.
 

@@ -137,7 +137,7 @@ li("Le derive del radiante e i coefficienti B del profilo di attività sono valo
 li("Le percentuali vanno confrontate con MCG_MS, MS-Soft e con le osservazioni in banda.")
 
 SOURCES = [
- "C. Cerrotta IC8TEM, G. Sartori IV3GTH - \"METEOR-SCATTER. Ovvero come collegare l'Europa in VHF tutto l'anno senza tante pretese\", articolo, versione 7 (fonte principale).",
+ "C. Cerrotta IC8TEM, G. Sartori IV3GTH - \"METEOR-SCATTER. Ovvero come collegare l'Europa in VHF tutto l'anno senza tante pretese\", Radio Rivista 12/2026 (fonte principale).",
  "I. Yrjölä OH5IY - MS-Soft, www.kolumbus.fi/oh5iy (sito storico).",
  "W. Rauh DL5MCG - MCG_MS, MS Efficiency Calculator v1.61, qsl.net/dl5mcg.",
  "SM6FHZ - \"432 MHz Meteorscatter, Challenges and Techniques\", 45th Nordic VUSHF, maggio 2025.",

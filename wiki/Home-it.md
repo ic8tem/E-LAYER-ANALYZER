@@ -35,7 +35,7 @@
 - G. Cerrotta IC8FAX, C. Cerrotta IC8TEM, *IL F.A.I., quello strano fenomeno del dopo E-sporadico*, Capri, 2011.
 - G. Cerrotta IC8FAX, [Field Aligned Irregularities](https://qsl.net/ic8fax/page4.html).
 - F. Egano IK3XTV, tabella delle distanze dell'E-sporadico ([qsl.net/ik3xtv](https://www.qsl.net/ik3xtv/)).
-- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER* (fonte di YA-MS).
+- C. Cerrotta IC8TEM, G. Sartori IV3GTH, *METEOR-SCATTER*, Radio Rivista 12/2026 (fonte di YA-MS).
 
 L'elenco completo è nella linguetta FONTI del programma.
 
