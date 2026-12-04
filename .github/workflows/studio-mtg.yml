@@ -1,0 +1,22 @@
+# Solo sul ramo studio-es: fulmini osservati MTG Lightning Imager (EUMETSAT Data Store, EUMDAC 4) per lo studio Es.
+# Le credenziali stanno nei segreti EUMDAC_USER / EUMDAC_PW e non vengono mai stampate (i log del repository sono pubblici).
+name: studio-mtg
+on:
+  push:
+    branches: [studio-es]
+    paths: ['.github/workflows/studio-mtg.yml', 'studio/mtg/**']
+permissions:
+  contents: write
+jobs:
+  mtg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ricognizione
+        env:
+          EUMDAC_USER: ${{ secrets.EUMDAC_USER }}
+          EUMDAC_PW: ${{ secrets.EUMDAC_PW }}
+        run: |
+          test -n "$EUMDAC_USER" && test -n "$EUMDAC_PW" && echo "segreti presenti" || { echo "::error::segreti EUMDAC mancanti"; exit 1; }
+          ./studio/mtg/ricognizione.sh
