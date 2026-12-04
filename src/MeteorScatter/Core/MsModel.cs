@@ -1,6 +1,6 @@
 // YA-MS - geometria del meteor scatter, Hot A/B, attenuazione, efficienza dello sciame
 //
-// Ipotesi di base (articolo Cerrotta-Sartori, vers. 7):
+// Ipotesi di base (articolo Cerrotta-Sartori, Radio Rivista 12/2026):
 //  - lo sciame provoca scie ionizzate nello strato E; la quota tipica e' quella piu' frequente misurata
 //    dal radar SKiYMET (circa 90 km);
 //  - ellissoide WGS84 per le posizioni (dalla 1.8.24); le formule sferiche dell'articolo usano il raggio medio 6371,0088 km;
