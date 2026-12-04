@@ -1,5 +1,6 @@
-# Solo sul ramo studio-es: fulmini osservati MTG Lightning Imager (EUMETSAT Data Store, EUMDAC 4) per lo studio Es.
+# Solo sul ramo studio-es: fulmini osservati MTG Lightning Imager (EUMETSAT Data Store, EUMDAC 4, LI-2-LFL) per lo studio Es.
 # Le credenziali stanno nei segreti EUMDAC_USER / EUMDAC_PW e non vengono mai stampate (i log del repository sono pubblici).
+# Sul ramo studio-es-dati vanno solo i conteggi per quadrato e quarto d'ora, non i file EUMETSAT.
 name: studio-mtg
 on:
   push:
@@ -8,15 +9,52 @@ on:
 permissions:
   contents: write
 jobs:
-  mtg:
+  mese:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        mese: [2024-05, 2024-06, 2024-07, 2024-08, 2024-09, 2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2026-05, 2026-06, 2026-07, 2026-08]
     steps:
       - uses: actions/checkout@v4
-      - name: Ricognizione
+      - name: Scarico e riassunto
         env:
           EUMDAC_USER: ${{ secrets.EUMDAC_USER }}
           EUMDAC_PW: ${{ secrets.EUMDAC_PW }}
         run: |
-          test -n "$EUMDAC_USER" && test -n "$EUMDAC_PW" && echo "segreti presenti" || { echo "::error::segreti EUMDAC mancanti"; exit 1; }
-          ./studio/mtg/ricognizione.sh
+          pip install -q "eumdac>=4,<5" netCDF4 numpy
+          ./studio/mtg/mese.sh ${{ matrix.mese }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mtg-${{ matrix.mese }}
+          path: uscita/
+  raccolta:
+    needs: mese
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: giorni
+          merge-multiple: true
+      - name: Un file per anno sul ramo studio-es-dati
+        run: |
+          pip install -q numpy
+          python3 - <<'PY'
+          import glob, numpy as np
+          fs = sorted(glob.glob('giorni/mtg_li_*.npz'))
+          for anno in sorted({f.split('_')[-1][:4] for f in fs}):
+              g = [f for f in fs if f.split('_')[-1].startswith(anno)]
+              giorni = [f.split('_')[-1][:10] for f in g]
+              n = np.stack([np.load(f)['n'] for f in g]); c = np.stack([np.load(f)['coperti'] for f in g])
+              np.savez_compressed(f'mtg_li_{anno}.npz', n=n, coperti=c, giorni=np.array(giorni),
+                                  lat0=30.0, lon0=-20.0, dlat=1.0, dlon=2.0)
+              print(anno, len(g), 'giorni', int(n.sum()), 'fulmini', int(c.sum()), 'finestre coperte su', c.size)
+          PY
+          git clone -q --branch studio-es-dati "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dati
+          cp mtg_li_*.npz dati/ && cd dati
+          git config user.name "github-actions[bot]"; git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          printf '\nmtg_li_AAAA.npz: fulmini osservati da MTG Lightning Imager (EUMETSAT, LI-2-LFL), conteggio per quarto d ora (96 al giorno) e quadrato 1x2 gradi da lat 30 e lon -20; coperti = finestre da 10 minuti presenti.\n' >> LEGGIMI.txt
+          git add -A && git commit -qm "Fulmini MTG LI per lo studio Es (conteggi aggregati)" && git push -q origin studio-es-dati
