@@ -486,14 +486,29 @@ namespace YAMS
             });
             btnCalc = B(Lang.T("Calcola")); btnCalc.Classes.Add("accent");
             btnCalc.Click += (s, e) => Recalc();
-            cmbBand.SelectionChanged += (s, e) => { if (model != null) { if (PathModel.LobePattern) Recalc(); else { ApplyAntenna(); UpdateSky(); UpdateFluxTab(); UpdateGeometry(); } } };
+            cmbBand.SelectionChanged += (s, e) =>
+            {
+                // ogni banda ricorda la sua antenna: al cambio di banda si richiama il boom salvato per quella banda
+                if (numBoom != null)
+                {
+                    settingBoom = true;
+                    try { numBoom.Value = Dm(BoomForBand()); }
+                    finally { settingBoom = false; }
+                }
+                if (model != null) { if (PathModel.LobePattern) Recalc(); else { ApplyAntenna(); UpdateSky(); UpdateFluxTab(); UpdateGeometry(); } }
+            };
 
             // l'antenna e' sempre puntata verso il corrispondente (azimut della tratta)
             Color wheat = Pal.Ink(Pal.Rgb(245, 222, 179));   // color grano: scurito negli schemi chiari
             lblAntAz = L(Lang.T("Antenna az: -")); lblAntAz.Foreground = Pal.B(wheat);
-            numBoom = N(0.5m, 30, Dm(cfg.GetD("boom_m", 4.6)), 2, 0.1m, 60);
+            numBoom = N(0.5m, 30, Dm(BoomForBand()), 2, 0.1m, 60);
             lblAnt = L(""); lblAnt.Foreground = Pal.B(wheat);
-            numBoom.ValueChanged += (s, e) => { if (model != null) { if (PathModel.LobePattern) Recalc(); else { ApplyAntenna(); UpdateSky(); UpdateGeometry(); } } };
+            numBoom.ValueChanged += (s, e) =>
+            {
+                if (settingBoom) return;
+                cfg.Set(BoomKey(), V(numBoom));   // boom memorizzato per la banda scelta
+                cfg.Set("boom_m", V(numBoom));
+                if (model != null) { if (PathModel.LobePattern) Recalc(); else { ApplyAntenna(); UpdateSky(); UpdateGeometry(); } } };
             numHotKm = N(30, 400, Dm(cfg.GetD("hot_spot_km", 150)), 0, 10, 55);
             PathModel.HotSpotOffsetKm = V(numHotKm);
             numHotKm.ValueChanged += (s, e) => { if (!PathModel.HotSpotAuto) { PathModel.HotSpotOffsetKm = V(numHotKm); if (model != null) Recalc(); } };
@@ -1041,6 +1056,11 @@ namespace YAMS
         }
 
         // ------------------------------------------------------------ calcoli
+        // lunghezza del boom per ogni banda della tendina (chiave boom_m_<MHz>); senza un valore salvato vale l'ultimo boom usato
+        bool settingBoom;
+        string BoomKey() { return "boom_m_" + ((cmbBand?.SelectedItem as string) ?? "144"); }
+        double BoomForBand() { return cfg.GetD(BoomKey(), cfg.GetD("boom_m", 4.6)); }
+
         double BandMHz
         {
             get
@@ -2323,6 +2343,7 @@ namespace YAMS
             cfg.Set("mostra_mappa", chkMap.IsChecked == true);
             cfg.Set("vista_alto", chkTopView.IsChecked == true);
             cfg.Set("boom_m", V(numBoom));
+            cfg.Set(BoomKey(), V(numBoom));
             cfg.Set("hot_spot_km", V(numHotKm));
             cfg.Set("hot_spot_auto", chkHotAuto.IsChecked == true);
             if (chkTrailLen != null) cfg.Set("lunghezza_scie", chkTrailLen.IsChecked == true);
