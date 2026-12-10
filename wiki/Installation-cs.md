@@ -22,7 +22,7 @@ Stáhněte si správný soubor ze stránky **[Releases](https://github.com/ic8te
 | Raspberry Pi (32 bitů) | `e-layer-analyzer_x.y.z_armhf.deb` nebo `...-linux-arm-portatile.tar.gz` | Pi 2, 3 nebo 4 s **32bitovým Raspberry Pi OS**. Balíček .deb jako výše; přenosnou verzi rozbalte a spusťte `./E-LAYER-ANALYZER` nebo `./installa.sh`. |
 | Raspberry Pi se Slackware ARM64 | `e-layer-analyzer-x.y.z-aarch64-1_ic8tem.txz` nebo `...-linux-arm64-portatile.tar.gz` | Jako Slackware výše. Přenosnou verzi jako pro Linux. |
 | Linux armv7l (jiné 32bitové desky ARM) | `...-linux-armv7l-portatile.tar.gz` | Jako přenosná verze pro Linux. |
-| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Experimentální, neověřeno.** Vyžaduje komunitní .NET 8 (`pkg install dotnet`) a nativní knihovny SkiaSharp a HarfBuzzSharp zkompilované pro FreeBSD, které Avalonia nedodává: bez nich se program nespustí. Viz `LEGGIMI-FREEBSD.txt` v balíčku. |
+| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Experimentální, neověřeno.** Vyžaduje komunitní .NET 10 (`pkg install dotnet`) a nativní knihovny SkiaSharp a HarfBuzzSharp zkompilované pro FreeBSD, které Avalonia nedodává: bez nich se program nespustí. Viz `LEGGIMI-FREEBSD.txt` v balíčku. |
 | Mac | `...-osx-arm64.dmg` (Apple Silicon M1-M4) nebo `...-osx-x64.dmg` (Intel) | Otevřete .dmg, pravým tlačítkem na **Installa E-LAYER-ANALYZER.command** > Otevřít. Instaluje se do `~/E-LAYER-ANALYZER`. |
 | Mac, jen aplikace | `...-osx-arm64-app.zip` / `...-osx-x64-app.zip` | Rozbalte **E-LAYER-ANALYZER.app** do vlastní složky (například `~/E-LAYER-ANALYZER`, ne do Aplikací): složka `data` se vytvoří vedle aplikace. Při prvním spuštění pravé tlačítko > Otevřít. |
 

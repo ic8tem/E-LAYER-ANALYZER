@@ -22,7 +22,7 @@ Download the right file from the **[Releases](https://github.com/ic8tem/E-LAYER-
 | Raspberry Pi (32 bit) | `e-layer-analyzer_x.y.z_armhf.deb` or `...-linux-arm-portatile.tar.gz` | Pi 2, 3 or 4 with **32-bit Raspberry Pi OS**. The .deb as above; the portable: extract and run `./E-LAYER-ANALYZER` or `./installa.sh`. |
 | Raspberry Pi with Slackware ARM64 | `e-layer-analyzer-x.y.z-aarch64-1_ic8tem.txz` or `...-linux-arm64-portatile.tar.gz` | As Slackware above. The portable as for Linux. |
 | Linux armv7l (other 32-bit ARM boards) | `...-linux-armv7l-portatile.tar.gz` | As the Linux portable. |
-| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Experimental, not verified.** Needs the community .NET 8 (`pkg install dotnet`) and the SkiaSharp and HarfBuzzSharp native libraries built for FreeBSD, which Avalonia does not provide: without them the program does not start. See `LEGGIMI-FREEBSD.txt` in the package. |
+| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Experimental, not verified.** Needs the community .NET 10 (`pkg install dotnet`) and the SkiaSharp and HarfBuzzSharp native libraries built for FreeBSD, which Avalonia does not provide: without them the program does not start. See `LEGGIMI-FREEBSD.txt` in the package. |
 | Mac | `...-osx-arm64.dmg` (Apple Silicon M1-M4) or `...-osx-x64.dmg` (Intel) | Open the .dmg, right-click **Installa E-LAYER-ANALYZER.command** > Open. Installs to `~/E-LAYER-ANALYZER`. |
 | Mac, application only | `...-osx-arm64-app.zip` / `...-osx-x64-app.zip` | Extract **E-LAYER-ANALYZER.app** into a folder of your own (for example `~/E-LAYER-ANALYZER`, not Applications): the `data` folder is created next to the app. On first start right-click > Open. |
 

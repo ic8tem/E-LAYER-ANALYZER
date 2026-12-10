@@ -12,7 +12,7 @@ LI|Slackware（x86_64 和 ARM64）：以 root 身份用 installpkg e-layer-analy
 LI|Fedora 和 openSUSE：sudo dnf install ./e-layer-analyzer-....x86_64.rpm（或 zypper install；另有 .aarch64.rpm 和 .armv7hl.rpm）。Arch、Manjaro、EndeavourOS 和 Arch Linux ARM：sudo pacman -U e-layer-analyzer-...-x86_64.pkg.tar.zst（或 -aarch64）。使用这些软件包时，程序同样会在首次启动时复制到 ~/E-LAYER-ANALYZER。
 LI|AppImage（x86_64 和 aarch64）：一个文件适用于几乎所有 Linux 发行版；设为可执行后启动。首次启动时会把程序复制到 ~/E-LAYER-ANALYZER，并从那里启动。
 LI|Alpine Linux 及其他使用 musl 的 Linux：-alpine-x64- 或 -alpine-arm64-portatile.tar.gz 压缩包；需要 icu-libs 和 fontconfig 软件包（apk add icu-libs fontconfig）。
-LI|FreeBSD amd64：试验性、未经验证的软件包（-freebsd-amd64-sperimentale.tar.gz）。需要社区版 .NET 8（pkg install dotnet），以及为 FreeBSD 编译的 SkiaSharp 和 HarfBuzzSharp 库，而 Avalonia 不提供这些库：没有它们程序无法启动。说明见 LEGGIMI-FREEBSD.txt 文件。
+LI|FreeBSD amd64：试验性、未经验证的软件包（-freebsd-amd64-sperimentale.tar.gz）。需要社区版 .NET 10（pkg install dotnet），以及为 FreeBSD 编译的 SkiaSharp 和 HarfBuzzSharp 库，而 Avalonia 不提供这些库：没有它们程序无法启动。说明见 LEGGIMI-FREEBSD.txt 文件。
 LI|Mac：打开 .dmg 文件（arm64 用于 Apple Silicon M1-M4，x64 用于 Intel），右键点击 «Installa E-LAYER-ANALYZER.command» 并选择“打开”；另外，-app.zip 文件只包含应用程序本身。
 LI|程序的所有数据都存放在程序旁边的 data 文件夹中：设置（config.ini）、CALL3 数据库、磁场系数、日志、下载的 NOAA 数据、收集的 spot。不会向 AppData 或其他系统文件夹写入任何内容。
 LI|要将程序移到另一台计算机，只需复制其文件夹；要恢复初始设置，只需删除 data/config.ini。

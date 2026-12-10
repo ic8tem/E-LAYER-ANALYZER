@@ -22,7 +22,7 @@ Lejupielādē piemēroto failu no lapas **[Releases](https://github.com/ic8tem/E
 | Raspberry Pi (32 biti) | `e-layer-analyzer_x.y.z_armhf.deb` vai `...-linux-arm-portatile.tar.gz` | Pi 2, 3 vai 4 ar **32 bitu Raspberry Pi OS**. .deb kā iepriekš; portatīvā versija: atarhivē un palaid `./E-LAYER-ANALYZER` vai `./installa.sh`. |
 | Raspberry Pi ar Slackware ARM64 | `e-layer-analyzer-x.y.z-aarch64-1_ic8tem.txz` vai `...-linux-arm64-portatile.tar.gz` | Kā Slackware iepriekš. Portatīvā versija kā Linux. |
 | Linux armv7l (citas 32 bitu ARM plates) | `...-linux-armv7l-portatile.tar.gz` | Kā Linux portatīvā versija. |
-| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Eksperimentāla, nepārbaudīta.** Vajadzīgs kopienas .NET 8 (`pkg install dotnet`) un FreeBSD kompilētas vietējās bibliotēkas SkiaSharp un HarfBuzzSharp, ko Avalonia nenodrošina: bez tām programma nestartē. Sk. `LEGGIMI-FREEBSD.txt` pakotnē. |
+| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **Eksperimentāla, nepārbaudīta.** Vajadzīgs kopienas .NET 10 (`pkg install dotnet`) un FreeBSD kompilētas vietējās bibliotēkas SkiaSharp un HarfBuzzSharp, ko Avalonia nenodrošina: bez tām programma nestartē. Sk. `LEGGIMI-FREEBSD.txt` pakotnē. |
 | Mac | `...-osx-arm64.dmg` (Apple Silicon M1-M4) vai `...-osx-x64.dmg` (Intel) | Atver .dmg, labais klikšķis uz **Installa E-LAYER-ANALYZER.command** > Open. Instalē mapē `~/E-LAYER-ANALYZER`. |
 | Mac, tikai lietotne | `...-osx-arm64-app.zip` / `...-osx-x64-app.zip` | Atarhivē **E-LAYER-ANALYZER.app** savā mapē (piemēram, `~/E-LAYER-ANALYZER`, nevis Applications): mape `data` tiek izveidota blakus lietotnei. Pirmajā palaišanā labais klikšķis > Open. |
 

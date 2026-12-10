@@ -12,7 +12,7 @@ LI|Slackware(x86_64와 ARM64): root로 installpkg e-layer-analyzer-...-x86_64-1_
 LI|Fedora와 openSUSE: sudo dnf install ./e-layer-analyzer-....x86_64.rpm(또는 zypper install; .aarch64.rpm과 .armv7hl.rpm도 있음). Arch, Manjaro, EndeavourOS, Arch Linux ARM: sudo pacman -U e-layer-analyzer-...-x86_64.pkg.tar.zst(또는 -aarch64). 이 패키지들에서도 프로그램은 처음 실행할 때 ~/E-LAYER-ANALYZER로 복사됩니다.
 LI|AppImage(x86_64와 aarch64): 거의 모든 Linux 배포판에서 쓰는 파일 하나입니다. 실행 가능하게 만든 뒤 실행합니다. 처음 실행할 때 프로그램을 ~/E-LAYER-ANALYZER로 복사하고 거기서 실행합니다.
 LI|Alpine Linux와 musl을 쓰는 다른 Linux: -alpine-x64- 또는 -alpine-arm64-portatile.tar.gz 아카이브; icu-libs와 fontconfig 패키지가 필요합니다(apk add icu-libs fontconfig).
-LI|FreeBSD amd64: 실험적이며 검증되지 않은 패키지(-freebsd-amd64-sperimentale.tar.gz)입니다. 커뮤니티의 .NET 8(pkg install dotnet)과, Avalonia가 제공하지 않는 FreeBSD용으로 컴파일한 SkiaSharp와 HarfBuzzSharp 라이브러리가 필요합니다: 이것들이 없으면 프로그램이 시작되지 않습니다. 설명은 LEGGIMI-FREEBSD.txt 파일에 있습니다.
+LI|FreeBSD amd64: 실험적이며 검증되지 않은 패키지(-freebsd-amd64-sperimentale.tar.gz)입니다. 커뮤니티의 .NET 10(pkg install dotnet)과, Avalonia가 제공하지 않는 FreeBSD용으로 컴파일한 SkiaSharp와 HarfBuzzSharp 라이브러리가 필요합니다: 이것들이 없으면 프로그램이 시작되지 않습니다. 설명은 LEGGIMI-FREEBSD.txt 파일에 있습니다.
 LI|Mac: .dmg 파일(Apple Silicon M1-M4용은 arm64, Intel용은 x64)을 열고 «Installa E-LAYER-ANALYZER.command»를 오른쪽 클릭하여 "열기"를 선택합니다. 또는 -app.zip 파일에는 애플리케이션만 들어 있습니다.
 LI|프로그램의 모든 데이터는 프로그램 옆의 data 폴더에 있습니다: 설정(config.ini), CALL3 데이터베이스, 자기장 계수, 로그, 내려받은 NOAA 데이터, 수집한 스폿. AppData나 다른 시스템 폴더에는 아무것도 기록하지 않습니다.
 LI|프로그램을 다른 컴퓨터로 옮기려면 폴더를 복사하기만 하면 되고, 초기 설정으로 되돌리려면 data/config.ini를 삭제하기만 하면 됩니다.

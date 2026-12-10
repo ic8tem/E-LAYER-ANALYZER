@@ -22,7 +22,7 @@
 | Raspberry Pi (32비트) | `e-layer-analyzer_x.y.z_armhf.deb` 또는 `...-linux-arm-portatile.tar.gz` | **32비트 Raspberry Pi OS**가 있는 Pi 2, 3 또는 4. .deb는 위와 같고, 포터블은 압축 해제 후 `./E-LAYER-ANALYZER` 또는 `./installa.sh` 실행. |
 | Slackware ARM64를 쓰는 Raspberry Pi | `e-layer-analyzer-x.y.z-aarch64-1_ic8tem.txz` 또는 `...-linux-arm64-portatile.tar.gz` | 위의 Slackware와 같음. 포터블은 Linux와 같습니다. |
 | Linux armv7l (기타 32비트 ARM 보드) | `...-linux-armv7l-portatile.tar.gz` | Linux 포터블과 같음. |
-| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **실험적, 검증되지 않음.** 커뮤니티의 .NET 8(`pkg install dotnet`)과, Avalonia가 제공하지 않는 FreeBSD용으로 빌드한 SkiaSharp와 HarfBuzzSharp 네이티브 라이브러리가 필요합니다: 이것들이 없으면 프로그램이 시작되지 않습니다. 패키지 안의 `LEGGIMI-FREEBSD.txt`를 참조하세요. |
+| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **실험적, 검증되지 않음.** 커뮤니티의 .NET 10(`pkg install dotnet`)과, Avalonia가 제공하지 않는 FreeBSD용으로 빌드한 SkiaSharp와 HarfBuzzSharp 네이티브 라이브러리가 필요합니다: 이것들이 없으면 프로그램이 시작되지 않습니다. 패키지 안의 `LEGGIMI-FREEBSD.txt`를 참조하세요. |
 | Mac | `...-osx-arm64.dmg`(Apple Silicon M1-M4) 또는 `...-osx-x64.dmg`(Intel) | .dmg를 열고 **Installa E-LAYER-ANALYZER.command**를 오른쪽 클릭 > Open. `~/E-LAYER-ANALYZER`에 설치. |
 | Mac, 애플리케이션만 | `...-osx-arm64-app.zip` / `...-osx-x64-app.zip` | **E-LAYER-ANALYZER.app**을 사용자의 폴더에 압축 해제(예: `~/E-LAYER-ANALYZER`, Applications가 아님): `data` 폴더는 앱 옆에 만들어집니다. 첫 실행 시 오른쪽 클릭 > Open. |
 

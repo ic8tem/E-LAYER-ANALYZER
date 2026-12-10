@@ -272,15 +272,15 @@ jobs:
               portable publish/$R "${{ matrix.what }}-portatile" ;;
             freebsd)
               # SPERIMENTALE, NON VERIFICATO (scelta dell'autore, 12/11/2026): Microsoft non distribuisce .NET per FreeBSD,
-              # quindi si pubblica il programma "portabile" (senza runtime) da avviare con il .NET 8 della comunita'
+              # quindi si pubblica il programma "portabile" (senza runtime) da avviare con il .NET 10 della comunita' (Claude, 10/12/2026: prima .NET 8, che con il pkg dotnet 10.x di FreeBSD non partiva)
               # (pkg install dotnet) e con le librerie native SkiaSharp e HarfBuzzSharp per FreeBSD, che Avalonia non fornisce.
-              dotnet publish E-LAYER-ANALYZER.csproj -c Release --self-contained false -p:UseAppHost=false -p:Net8=true -p:Version=$VER -p:DebugType=none -o publish/freebsd 2>&1 | tail -3
-              printf '%s\n' '#!/bin/sh' '# E-LAYER ANALYZER su FreeBSD (sperimentale, non verificato): serve .NET 8 (pkg install dotnet)' \
+              dotnet publish E-LAYER-ANALYZER.csproj -c Release --self-contained false -p:UseAppHost=false -p:Version=$VER -p:DebugType=none -o publish/freebsd 2>&1 | tail -3
+              printf '%s\n' '#!/bin/sh' '# E-LAYER ANALYZER su FreeBSD (sperimentale, non verificato): serve .NET 10 (pkg install dotnet)' \
                 'cd "$(dirname "$0")" && exec dotnet E-LAYER-ANALYZER.dll "$@"' > publish/freebsd/E-LAYER-ANALYZER
               chmod +x publish/freebsd/E-LAYER-ANALYZER
               printf '%s\n' "E-LAYER ANALYZER $VER per FreeBSD amd64 - PACCHETTO SPERIMENTALE, NON VERIFICATO" "" \
                 "Microsoft non distribuisce .NET per FreeBSD e la grafica Avalonia non ha le librerie native per FreeBSD." \
-                "Serve il .NET 8 della comunita': pkg install dotnet" \
+                "Serve il .NET 10 (o successivo) della comunita': pkg install dotnet" \
                 "Servono le librerie native di SkiaSharp e HarfBuzzSharp compilate per FreeBSD (libSkiaSharp.so, libHarfBuzzSharp.so)," \
                 "da mettere accanto al programma: senza di loro il programma non parte." \
                 "Avvio: ./E-LAYER-ANALYZER (script che esegue: dotnet E-LAYER-ANALYZER.dll)" > publish/freebsd/LEGGIMI-FREEBSD.txt
@@ -471,7 +471,7 @@ jobs:
             - Altri Linux ARM (schede armv7l): ...-linux-armv7l-portatile.tar.gz.
             - Portatili Linux: estrarre e avviare ./E-LAYER-ANALYZER, oppure ./installa.sh per installare in ~/E-LAYER-ANALYZER con l'icona nel menu.
             - Con i pacchetti di sistema (.deb, .rpm, Arch, Slackware) e con l'AppImage il programma si avvia dal menu e al primo avvio si copia in ~/E-LAYER-ANALYZER, con la cartella data accanto.
-            - FreeBSD amd64: ...-freebsd-amd64-sperimentale.tar.gz, PACCHETTO SPERIMENTALE E NON VERIFICATO: serve il .NET 8 della comunità (pkg install dotnet) e servono le librerie SkiaSharp e HarfBuzzSharp per FreeBSD (vedi LEGGIMI-FREEBSD.txt).
+            - FreeBSD amd64: ...-freebsd-amd64-sperimentale.tar.gz, PACCHETTO SPERIMENTALE E NON VERIFICATO: serve il .NET 10 della comunità (pkg install dotnet) e servono le librerie SkiaSharp e HarfBuzzSharp per FreeBSD (vedi LEGGIMI-FREEBSD.txt).
             - Non disponibili: Linux i686 (PC a 32 bit) e OpenBSD, perché .NET non esiste per quei sistemi.
             - Aggiornamento automatico: con l'installatore o lo zip di Windows, l'app del Mac, i portatili tar.gz e l'AppImage il programma si aggiorna da solo dalle Release. Con i pacchetti di sistema (.deb, .rpm, Arch, Slackware) no: si aggiorna installando il pacchetto nuovo.
             - Nessun dato in AppData: tutto sta nella cartella data accanto al programma.

@@ -22,7 +22,7 @@
 | Raspberry Pi ‏(32 ביט) | `e-layer-analyzer_x.y.z_armhf.deb` או `...-linux-arm-portatile.tar.gz` | Pi 2, 3 או 4 עם **Raspberry Pi OS ‏32 ביט**. ה-‎.deb כמו למעלה; הגרסה הניידת: חלצו והריצו `./E-LAYER-ANALYZER` או `./installa.sh`. |
 | Raspberry Pi עם Slackware ARM64 | `e-layer-analyzer-x.y.z-aarch64-1_ic8tem.txz` או `...-linux-arm64-portatile.tar.gz` | כמו Slackware למעלה. הגרסה הניידת כמו ב-Linux. |
 | Linux armv7l ‏(לוחות ARM אחרים של 32 ביט) | `...-linux-armv7l-portatile.tar.gz` | כמו הגרסה הניידת ל-Linux. |
-| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **ניסיוני, לא מאומת.** דורש את ה-‎.NET 8 של הקהילה (`pkg install dotnet`) ואת הספריות המקוריות SkiaSharp ו-HarfBuzzSharp שנבנו עבור FreeBSD, ש-Avalonia אינה מספקת: בלעדיהן התוכנה אינה עולה. ראו `LEGGIMI-FREEBSD.txt` בחבילה. |
+| FreeBSD amd64 | `...-freebsd-amd64-sperimentale.tar.gz` | **ניסיוני, לא מאומת.** דורש את ה-‎.NET 10 של הקהילה (`pkg install dotnet`) ואת הספריות המקוריות SkiaSharp ו-HarfBuzzSharp שנבנו עבור FreeBSD, ש-Avalonia אינה מספקת: בלעדיהן התוכנה אינה עולה. ראו `LEGGIMI-FREEBSD.txt` בחבילה. |
 | Mac | `...-osx-arm64.dmg` (Apple Silicon M1-M4) או `...-osx-x64.dmg` (Intel) | פתחו את ה-‎.dmg, לחצו לחיצה ימנית על **Installa E-LAYER-ANALYZER.command** > Open. מותקן ב-`~/E-LAYER-ANALYZER`. |
 | Mac, אפליקציה בלבד | `...-osx-arm64-app.zip` / `...-osx-x64-app.zip` | חלצו את **E-LAYER-ANALYZER.app** לתיקייה משלכם (למשל `~/E-LAYER-ANALYZER`, לא Applications): תיקיית ה-`data` נוצרת ליד האפליקציה. בהפעלה הראשונה לחיצה ימנית > Open. |
 
