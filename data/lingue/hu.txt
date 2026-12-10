@@ -26,7 +26,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Most
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Minden forrás automatikus frissítése 5 percenként
 Aggiungi	Hozzáadás
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	A pontatlan lokátorokat (csak 4 karakter) is a CALL3-ból veszi, ha a CALL3-ban 6 karakteres lokátor van.
 Andromedidi	Andromedidák
 Angolo β tra scia e tratta (McKinley completo)	β szög a nyom és az útvonal között (teljes McKinley)
 Antenna	Antenna
@@ -985,3 +984,8 @@ Stile puro: coerente.	Tiszta stílus: következetes.
 Tratta lunga, vicino al limite	Hosszú útvonal, közel a határhoz
 coerente	következetes
 poco congruente	kevéssé következetes
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	A pontatlan lokátorokat (csak 4 karakter) is a CALL3-ból veszi, ha a CALL3-ban a 6 karakteres lokátor ugyanabban a négyzetben van; különben a spot négyzetének közepe marad.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	A pingek hasznos hossza a tartalékból: t = τ·ln(P/Pküszöb) = τ × tartalék / 4,34 dB, ahol τ = λ² sec²φ / (32 π² D) a teljesítmény lecsengési időállandója (McKinley), D = {0:F1} m²/s {1:F1} km magasságban (Greenhow és Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Óvatos stílus (sec²φ nélkül, β = 90°): τ = {0:F1} ms, tartalék {1:+0.0;-0.0} dB -> {2:F0} ms.  Merész stílus (sec²φ, φ = {3:F0}°, β = 0°): τ = {4:F0} ms, tartalék {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

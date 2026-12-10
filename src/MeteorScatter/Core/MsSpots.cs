@@ -631,8 +631,9 @@ namespace YAMS
 
         // Regola dell'autore (IC8TEM): i locator non precisi si prendono da CALL3.
         // - locator mancante: quello di CALL3;
-        // - locator a 4 caratteri (solo il quadrato, ~100 x 200 km): se CALL3 ha un locator a 6 caratteri si usa sempre
-        //   quello (~5 x 2,5 km), anche se indica un altro quadrato (scelta dell'autore, 7/11/2026);
+        // - locator a 4 caratteri (solo il quadrato, ~100 x 200 km): se CALL3 ha un locator a 6 caratteri nello stesso
+        //   quadrato si usa quello (~5 x 2,5 km); se indica un altro quadrato si tiene il centro del quadrato dello spot
+        //   (scelta dell'autore, 10/12/2026; prima, dal 7/11/2026, prevaleva sempre CALL3);
         // - locator a 6 caratteri: si tiene quello dello spot.
         public static string Refine(string loc, string call) { return CallDb.Refine(loc, call); }
 

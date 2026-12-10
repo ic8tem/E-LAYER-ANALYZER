@@ -575,7 +575,8 @@ namespace YAMS
         }
 
         // regola unica per i locatori ricevuti: meno di 6 caratteri, o centro del quadrato (LL/MM) -> quello a 6 del
-        // database; la voce a mano vale sopra anche al locatore che la stazione manda
+        // database, ma solo se cade nello stesso quadrato dello spot; altrimenti resta il locatore dello spot (centro del suo
+        // quadrato) (scelta dell'autore, 10/12/2026); la voce a mano vale sopra anche al locatore che la stazione manda
         public static string Refine(string loc, string call)
         {
             loc = (loc ?? "").Trim().ToUpperInvariant();
@@ -584,7 +585,7 @@ namespace YAMS
             if (Precise(loc)) Learn(key, loc);
             string db = Lookup(call, loc);
             if (loc.Length == 0) return db ?? "";
-            if (!Precise(loc) && db != null && db.Length == 6) return db;
+            if (!Precise(loc) && db != null && db.Length == 6 && (loc.Length < 4 || db.StartsWith(loc.Substring(0, 4), StringComparison.Ordinal))) return db;
             return loc;
         }
 

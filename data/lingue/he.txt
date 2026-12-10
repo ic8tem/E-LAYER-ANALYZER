@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	עכשיו
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	עדכון אוטומטי של כל המקורות כל 5 דקות
 Aggiungi	הוסף
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	גם לוקייטורים לא מדויקים (4 תווים בלבד) נלקחים מ-CALL3, כאשר ב-CALL3 יש לוקייטור בן 6 תווים.
 Andromedidi	אנדרומדידים
 Angolo β tra scia e tratta (McKinley completo)	הזווית β בין השובל לנתיב (McKinley מלא)
 Antenna	אנטנה
@@ -984,3 +983,8 @@ Stile puro: coerente.	סגנון טהור: עקבי.
 Tratta lunga, vicino al limite	מסלול ארוך, קרוב לגבול
 coerente	עקבי
 poco congruente	לא ממש עקבי
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	גם לוקטורים לא מדויקים (4 תווים בלבד) נלקחים מ-CALL3 כאשר ל-CALL3 יש לוקטור בן 6 תווים באותו ריבוע; אחרת נשאר מרכז הריבוע של הספוט.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	משך שימושי של פינגים לפי המרווח: t = τ·ln(P/Pסף) = τ × מרווח / 4,34 dB, כאשר τ = λ² sec²φ / (32 π² D) הוא קבוע הזמן של דעיכת ההספק (McKinley) ו-D = {0:F1} m²/s בגובה {1:F1} km (Greenhow ו-Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	סגנון זהיר (ללא sec²φ, β = 90°): τ = {0:F1} ms, מרווח {1:+0.0;-0.0} dB -> {2:F0} ms.  סגנון נועז (sec²φ עם φ = {3:F0}°, β = 0°): τ = {4:F0} ms, מרווח {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Зараз
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Автоматичне оновлення всіх джерел кожні 5 хвилин
 Aggiungi	Додати
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Неточні локатори (лише 4 символи) також беруться з CALL3, якщо в CALL3 є 6-символьний локатор.
 Andromedidi	Андромедиди
 Angolo β tra scia e tratta (McKinley completo)	Кут β між слідом і трасою (повна формула McKinley)
 Antenna	Антена
@@ -984,3 +983,8 @@ Stile puro: coerente.	Чистий стиль: узгоджений.
 Tratta lunga, vicino al limite	Довга траса, близько до межі
 coerente	узгоджено
 poco congruente	малоузгоджено
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Неточні локатори (лише 4 символи) теж беруться з CALL3, якщо в CALL3 є 6-символьний локатор у тому самому квадраті; інакше залишається центр квадрата спота.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Корисна тривалість пінгів за запасом: t = τ·ln(P/Pпоріг) = τ × запас / 4,34 дБ, де τ = λ² sec²φ / (32 π² D) — стала часу спаду потужності (McKinley), D = {0:F1} м²/с на {1:F1} км (Greenhow і Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Обережний стиль (без sec²φ, β = 90°): τ = {0:F1} мс, запас {1:+0.0;-0.0} дБ -> {2:F0} мс.  Агресивний стиль (sec²φ при φ = {3:F0}°, β = 0°): τ = {4:F0} мс, запас {5:+0.0;-0.0} дБ -> {6:F0} мс
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

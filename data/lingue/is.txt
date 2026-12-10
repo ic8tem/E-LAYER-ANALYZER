@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Núna
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Sjálfvirk uppfærsla allra gagnalinda á 5 mínútna fresti
 Aggiungi	Bæta við
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Ónákvæmir locatorar (aðeins 4 stafir) eru líka sóttir í CALL3 þegar CALL3 hefur 6 stafa locatorinn.
 Andromedidi	Andrómedítar
 Angolo β tra scia e tratta (McKinley completo)	Horn β milli slóðar og leiðar (fullur McKinley)
 Antenna	Loftnet
@@ -984,3 +983,8 @@ Stile puro: coerente.	Hreinn stíll: samræmdur.
 Tratta lunga, vicino al limite	Löng leið, nálægt mörkunum
 coerente	samræmt
 poco congruente	lítt samræmt
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Ónákvæmir staðsetningarkóðar (aðeins 4 stafir) eru líka teknir úr CALL3 þegar CALL3 hefur 6 stafa kóðann í sama reit; annars helst miðja reits tilkynningarinnar.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Nýtanleg lengd pinga út frá vikmörkum: t = τ·ln(P/Pþröskuldur) = τ × vikmörk / 4,34 dB, þar sem τ = λ² sec²φ / (32 π² D) er tímafasti dvínunar aflsins (McKinley) og D = {0:F1} m²/s í {1:F1} km (Greenhow og Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Varfærinn stíll (án sec²φ, β = 90°): τ = {0:F1} ms, vikmörk {1:+0.0;-0.0} dB -> {2:F0} ms.  Djarfur stíll (sec²φ með φ = {3:F0}°, β = 0°): τ = {4:F0} ms, vikmörk {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

@@ -26,7 +26,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Τώρα
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Αυτόματη ενημέρωση όλων των πηγών κάθε 5 λεπτά
 Aggiungi	Προσθήκη
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Και οι ανακριβείς locator (μόνο 4 χαρακτήρες) λαμβάνονται από το CALL3, όταν το CALL3 έχει locator 6 χαρακτήρων.
 Andromedidi	Ανδρομεδίδες
 Angolo β tra scia e tratta (McKinley completo)	Γωνία β μεταξύ ίχνους και διαδρομής (πλήρης McKinley)
 Antenna	Κεραία
@@ -985,3 +984,8 @@ Stile puro: coerente.	Καθαρό στυλ: συνεπές.
 Tratta lunga, vicino al limite	Μεγάλη διαδρομή, κοντά στο όριο
 coerente	συνεπές
 poco congruente	λίγο συνεπές
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Και οι ανακριβείς locator (μόνο 4 χαρακτήρες) λαμβάνονται από το CALL3, όταν το CALL3 έχει τον locator 6 χαρακτήρων στο ίδιο τετράγωνο· διαφορετικά μένει το κέντρο του τετραγώνου του spot.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Ωφέλιμη διάρκεια των ping από το περιθώριο: t = τ·ln(P/Pκατωφλίου) = τ × περιθώριο / 4,34 dB, με τ = λ² sec²φ / (32 π² D) τη σταθερά χρόνου εξασθένησης της ισχύος (McKinley) και D = {0:F1} m²/s στα {1:F1} km (Greenhow και Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Συντηρητικό στυλ (χωρίς sec²φ, β = 90°): τ = {0:F1} ms, περιθώριο {1:+0.0;-0.0} dB -> {2:F0} ms.  Επιθετικό στυλ (sec²φ με φ = {3:F0}°, β = 0°): τ = {4:F0} ms, περιθώριο {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

@@ -27,7 +27,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	現在
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	每 5 分鐘自動更新所有來源
 Aggiungi	新增
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	當 CALL3 有 6 字元 locator 時，不精確的 locator（僅 4 字元）也會從 CALL3 取得。
 Andromedidi	仙女座流星雨
 Angolo β tra scia e tratta (McKinley completo)	餘跡與路徑間的 β 角（完整 McKinley）
 Antenna	天線
@@ -986,3 +985,8 @@ Stile puro: coerente.	純粹風格：一致。
 Tratta lunga, vicino al limite	長路徑，接近極限
 coerente	一致
 poco congruente	不太一致
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	不精確的網格座標（只有 4 位）在 CALL3 有同一方格內的 6 位座標時也取自 CALL3；否則保留 spot 所在方格的中心。
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	由餘量得到的 ping 有效時長：t = τ·ln(P/P門檻) = τ × 餘量 / 4,34 dB，其中 τ = λ² sec²φ / (32 π² D) 為功率衰減時間常數（McKinley），D = {0:F1} m²/s（高度 {1:F1} km，Greenhow 與 Neufeld）
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	謹慎風格（無 sec²φ，β = 90°）：τ = {0:F1} ms，餘量 {1:+0.0;-0.0} dB -> {2:F0} ms。  積極風格（sec²φ，φ = {3:F0}°，β = 0°）：τ = {4:F0} ms，餘量 {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

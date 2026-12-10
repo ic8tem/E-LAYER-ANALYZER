@@ -540,7 +540,6 @@ righe {0}, spot letti {1}, MS {2}	строк {0}, спотов {1}, MS {2}
 {0} spot MS in memoria	спотов MS в памяти: {0}
 righe sotto 27990 kHz scartate: {0}	отброшено строк ниже 27990 кГц: {0}
 Scarta subito le righe del cluster sotto 27990,0 kHz (non compaiono nella console e non si memorizzano)	Сразу отбрасывать строки кластера ниже 27990,0 кГц (не показываются в консоли и не сохраняются)
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Неточные локаторы (только 4 символа) тоже берутся из CALL3, если в CALL3 есть 6-символьный локатор.
 1° criterio: frequenze tipiche degli spot meteor scatter (kHz)	1-й критерий: типичные частоты спотов метеорного рассеяния (кГц)
 2° criterio: modi digitali MS e <MS>	2-й критерий: цифровые режимы MS и <MS>
 La riga non è uno spot "DX de ..." valido.	Строка не является правильным спотом «DX de ...».
@@ -986,3 +985,8 @@ Stile puro: coerente.	Чистый стиль: согласованный.
 Tratta lunga, vicino al limite	Длинная трасса, близко к пределу
 coerente	согласовано
 poco congruente	малосогласовано
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Неточные локаторы (только 4 символа) тоже берутся из CALL3, если в CALL3 есть 6-символьный локатор в том же квадрате; иначе остаётся центр квадрата спота.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Полезная длительность пингов по запасу: t = τ·ln(P/Pпорог) = τ × запас / 4,34 дБ, где τ = λ² sec²φ / (32 π² D) — постоянная времени спада мощности (McKinley), D = {0:F1} м²/с на {1:F1} км (Greenhow и Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Осторожный стиль (без sec²φ, β = 90°): τ = {0:F1} мс, запас {1:+0.0;-0.0} дБ -> {2:F0} мс.  Агрессивный стиль (sec²φ при φ = {3:F0}°, β = 0°): τ = {4:F0} мс, запас {5:+0.0;-0.0} дБ -> {6:F0} мс
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	الآن
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	تحديث تلقائي لجميع المصادر كل 5 دقائق
 Aggiungi	إضافة
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	تؤخذ محددات المواقع غير الدقيقة (4 خانات فقط) أيضاً من CALL3، عندما يحوي CALL3 محدد الموقع ذا 6 خانات.
 Andromedidi	الأندروميديات
 Angolo β tra scia e tratta (McKinley completo)	الزاوية β بين الأثر والمسار (صيغة McKinley الكاملة)
 Antenna	الهوائي
@@ -984,3 +983,8 @@ Stile puro: coerente.	نمط خالص: متّسق.
 Tratta lunga, vicino al limite	مسار طويل، قريب من الحد
 coerente	متّسق
 poco congruente	قليل الاتساق
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	تؤخذ محددات المواقع غير الدقيقة (4 خانات فقط) أيضاً من CALL3، عندما يحوي CALL3 محدد الموقع ذا 6 خانات في المربع نفسه؛ وإلا يبقى مركز مربع البلاغ.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	المدة المفيدة للنبضات من الهامش: t = τ·ln(P/Pالعتبة) = τ × الهامش / 4,34 dB، حيث τ = λ² sec²φ / (32 π² D) ثابت زمن اضمحلال القدرة (McKinley) و D = {0:F1} m²/s عند {1:F1} km (Greenhow و Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	الأسلوب الحذر (بدون sec²φ، β = 90°): τ = {0:F1} ms، الهامش {1:+0.0;-0.0} dB -> {2:F0} ms.  الأسلوب الجريء (sec²φ مع φ = {3:F0}°، β = 0°): τ = {4:F0} ms، الهامش {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

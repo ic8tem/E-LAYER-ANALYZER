@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	지금
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	모든 소스를 5분마다 자동 업데이트
 Aggiungi	추가
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	부정확한 로케이터(4자리만)도 CALL3에 6자리 로케이터가 있으면 CALL3에서 가져옵니다.
 Andromedidi	안드로메다자리 유성우
 Angolo β tra scia e tratta (McKinley completo)	흔적과 경로 사이의 각 β (McKinley 완전식)
 Antenna	안테나
@@ -984,3 +983,8 @@ Stile puro: coerente.	순수 스타일: 일관됨.
 Tratta lunga, vicino al limite	긴 경로, 한계에 가까움
 coerente	일관됨
 poco congruente	일관성 낮음
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	부정확한 로케이터(4자리만)도 CALL3에 같은 사각형 안의 6자리 로케이터가 있으면 CALL3에서 가져옵니다. 그렇지 않으면 스폿 사각형의 중심이 유지됩니다.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	마진으로 구한 핑의 유효 지속 시간: t = τ·ln(P/P임계) = τ × 마진 / 4,34 dB, τ = λ² sec²φ / (32 π² D)는 전력 감쇠 시상수(McKinley), D = {0:F1} m²/s (고도 {1:F1} km, Greenhow와 Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	신중한 스타일(sec²φ 없음, β = 90°): τ = {0:F1} ms, 마진 {1:+0.0;-0.0} dB -> {2:F0} ms.  공격적 스타일(sec²φ, φ = {3:F0}°, β = 0°): τ = {4:F0} ms, 마진 {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

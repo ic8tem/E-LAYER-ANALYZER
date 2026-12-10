@@ -540,7 +540,6 @@ righe {0}, spot letti {1}, MS {2}	Zeilen {0}, Spots {1}, MS {2}
 {0} spot MS in memoria	{0} MS-Spots im Speicher
 righe sotto 27990 kHz scartate: {0}	verworfene Zeilen unter 27990 kHz: {0}
 Scarta subito le righe del cluster sotto 27990,0 kHz (non compaiono nella console e non si memorizzano)	Cluster-Zeilen unter 27990,0 kHz sofort verwerfen (erscheinen nicht in der Konsole und werden nicht gespeichert)
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Auch ungenaue Locator (nur 4 Zeichen) werden aus CALL3 übernommen, wenn CALL3 den 6-stelligen Locator hat.
 1° criterio: frequenze tipiche degli spot meteor scatter (kHz)	1. Kriterium: typische Frequenzen der Meteorscatter-Spots (kHz)
 2° criterio: modi digitali MS e <MS>	2. Kriterium: digitale MS-Modi und <MS>
 La riga non è uno spot "DX de ..." valido.	Die Zeile ist kein gültiger „DX de ..."-Spot.
@@ -986,3 +985,8 @@ Stile puro: coerente.	Reiner Stil: stimmig.
 Tratta lunga, vicino al limite	Lange Strecke, nahe an der Grenze
 coerente	stimmig
 poco congruente	wenig stimmig
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Auch ungenaue Locator (nur 4 Zeichen) werden aus CALL3 übernommen, wenn CALL3 den 6-stelligen Locator im selben Großfeld hat; sonst bleibt die Mitte des Großfelds des Spots.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Nutzbare Ping-Dauer aus der Reserve: t = τ·ln(P/PSchwelle) = τ × Reserve / 4,34 dB, mit τ = λ² sec²φ / (32 π² D) Abklingzeitkonstante der Leistung (McKinley) und D = {0:F1} m²/s in {1:F1} km (Greenhow und Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Vorsichtiger Stil (ohne sec²φ, β = 90°): τ = {0:F1} ms, Reserve {1:+0.0;-0.0} dB -> {2:F0} ms.  Aggressiver Stil (sec²φ mit φ = {3:F0}°, β = 0°): τ = {4:F0} ms, Reserve {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

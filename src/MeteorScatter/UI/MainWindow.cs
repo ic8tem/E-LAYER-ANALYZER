@@ -2003,6 +2003,14 @@ namespace YAMS
                 line(Lang.F("Raggio iniziale: con il valore medio ITU-R P.843 (r0 = {0:F2} m) il fattore varrebbe {1:F1} dB; scelta attuale {2}. Misure CMOR: r0 di 0,5-2 m tra 85 e 95 km, dispersione di un fattore due (Stober et al. 2021)",
                     rItu, lItu, MsGeometry.InitialRadiusFactor == 2 ? Lang.T("doppio dell'ITU (Stober 2021, prudente)") : Lang.T("escluso")));
             }
+            {
+                // durata utile dei ping dal margine, nei due stili (approvato dall'autore il 10/12/2026)
+                double marP = rx - sens, marA = eirp - loss0 + gain - sens, dif = MsGeometry.DiffusionM2s(hItu);
+                double tauP = MsGeometry.PowerDecayMs(f, 0, hItu), tauA = MsGeometry.PowerDecayMs(f, phiMid, hItu);
+                line(Lang.F("Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)", dif, hItu));
+                line(Lang.F("Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms",
+                    tauP, marP, MsGeometry.UsefulPingMs(tauP, marP), Math.Min(phiMid, 80), tauA, marA, MsGeometry.UsefulPingMs(tauA, marA)));
+            }
             line(Lang.F("Con l'attenuazione media di OH5IY (200 dB a 144 MHz, scalata con λ³: {0:F1} dB a {1:F0} MHz) il margine sarebbe {2:+0.0;-0.0} dB",
                 200 + 30 * Math.Log10(f / 144.0), f, eirp - (200 + 30 * Math.Log10(f / 144.0)) + gain - sens));
             sb.Append("\n");

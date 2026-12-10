@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Praegu
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Kõigi allikate automaatne uuendus iga 5 minuti järel
 Aggiungi	Lisa
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Ka ebatäpsed lokaatorid (ainult 4 märki) võetakse CALL3-st, kui CALL3-s on 6-märgiline lokaator.
 Andromedidi	Andromediidid
 Angolo β tra scia e tratta (McKinley completo)	Nurk β jälje ja trassi vahel (täielik McKinley)
 Antenna	Antenn
@@ -984,3 +983,8 @@ Stile puro: coerente.	Puhas stiil: sidus.
 Tratta lunga, vicino al limite	Pikk teekond, piiri lähedal
 coerente	sidus
 poco congruente	vähe sidus
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Ka ebatäpsed lokaatorid (ainult 4 märki) võetakse CALL3-st, kui CALL3-l on 6-märgiline lokaator samas ruudus; muidu jääb spoti ruudu keskpunkt.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Pingi kasulik kestus varu järgi: t = τ·ln(P/Plävi) = τ × varu / 4,34 dB, kus τ = λ² sec²φ / (32 π² D) on võimsuse sumbumise ajakonstant (McKinley) ja D = {0:F1} m²/s kõrgusel {1:F1} km (Greenhow ja Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Ettevaatlik stiil (ilma sec²φ-ta, β = 90°): τ = {0:F1} ms, varu {1:+0.0;-0.0} dB -> {2:F0} ms.  Agressiivne stiil (sec²φ, φ = {3:F0}°, β = 0°): τ = {4:F0} ms, varu {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

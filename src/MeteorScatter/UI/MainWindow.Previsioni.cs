@@ -226,7 +226,7 @@ namespace YAMS
                     Lang.F("Fonte: {0}. Conteggio automatico di HROFFT ogni 10 minuti, un po' più alto di quello a mano: valore relativo, da tarare con i file mensili RMOJ (pulsante Giappone).",
                            HroOgaki.Stations[PrevSrcIndex - 1].Status.Length > 0 ? srcName + " - " + HroOgaki.Stations[PrevSrcIndex - 1].Status : srcName);
             chartPrev48.Series.Clear(); chartPrev24.Series.Clear();
-            gridPrev.Columns = new List<string> { Lang.T("Ora UTC"), Lang.T("Collm stessa ora").Replace("Collm", srcName), Lang.F("Traslato {0}", f.ToString("F0")), Lang.T("Indice sciami tratta"), Lang.F("Previsione {0} /ora", f.ToString("F0")), Lang.T("Giudizio") };
+            gridPrev.Columns = new List<string> { Lang.T("Ora UTC"), Lang.T("Collm stessa ora").Replace("Collm", srcName), Lang.F("Traslato {0}", f.ToString("F0")), Lang.T("Indice sciami tratta"), Lang.F("Previsione {0} /ora", f.ToString("F0")), Lang.T("± √N"), Lang.T("Giudizio") };
             gridPrev.Rows = new List<TableRow>();
             if (collm == null)
             {
@@ -303,7 +303,7 @@ namespace YAMS
                     Cells = new[] {
                         t.ToString("dd/MM HH:00", CultureInfo.InvariantCulture),
                         past < 0 ? "-" : past.ToString("F0"), past < 0 ? "-" : Translate(past).ToString("F1"),
-                        idx[i].ToString("F1"), fc[i] < 0 ? "-" : fc[i].ToString("F1"), giud }
+                        idx[i].ToString("F1"), fc[i] < 0 ? "-" : fc[i].ToString("F1"), fc[i] < 0 ? "-" : Math.Sqrt(fc[i]).ToString("F1"), giud }
                 };
                 if (gq == 2) row.Fore = Pal.Yellow;
                 else if (gq == 0) row.Fore = Pal.Rgb(128, 128, 128);
@@ -314,6 +314,12 @@ namespace YAMS
             ChartSeries pf = new ChartSeries(); pf.Name = Lang.F("previsione {0} MHz /ora", f.ToString("F0")); pf.Color = Pal.Ink(Pal.Rgb(255, 170, 40)); pf.Values = fc; pf.Bars = true;
             ChartSeries pi = new ChartSeries(); pi.Name = Lang.T("indice sciami tratta (scala a destra)"); pi.Color = Pal.Ink(Pal.Rgb(240, 110, 230)); pi.Values = idx; pi.RightAxis = true;
             chartPrev24.Series.Add(pf); chartPrev24.Series.Add(pi);
+            // fascia N ± √N (conteggi di Poisson; approvato dall'autore il 10/12/2026)
+            double[] up = new double[24], lo = new double[24];
+            for (int i = 0; i < 24; i++) { up[i] = fc[i] < 0 ? -1 : fc[i] + Math.Sqrt(fc[i]); lo[i] = fc[i] < 0 ? -1 : Math.Max(0, fc[i] - Math.Sqrt(fc[i])); }
+            ChartSeries pu = new ChartSeries(); pu.Name = Lang.T("N ± √N (Poisson)"); pu.Color = Pal.Ink(Pal.Rgb(255, 220, 150)); pu.Values = up; pu.Dotted = true; pu.LineWidth = 1.5;
+            ChartSeries pl = new ChartSeries(); pl.Name = ""; pl.Color = pu.Color; pl.Values = lo; pl.Dotted = true; pl.LineWidth = 1.5;
+            chartPrev24.Series.Add(pu); chartPrev24.Series.Add(pl);
             chartPrev24.XLabels = xf; chartPrev24.XLabelEvery = 2;
             SetLocalRow(chartPrev24, h0, 24);
             chartPrev24.Title = Lang.F("Previsione sperimentale delle prossime 24 ore a {0} MHz per {1}", f.ToString("F0"), PathLabel());

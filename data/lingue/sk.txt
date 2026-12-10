@@ -47,7 +47,6 @@ Aggiungi	Pridať
 Aggiungi un file...	Pridať súbor...
 Alcune modifiche si vedono solo dopo aver riavviato il programma.	Niektoré zmeny sa prejavia až po reštarte programu.
 Anche con il lobo a 0° non basta: servono scie ad almeno {0:F0} km.	Ani s lalokom na 0° to nestačí: sú potrebné stopy vo výške aspoň {0:F0} km.
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Aj nepresné lokátory (len 4 znaky) sa berú z CALL3, ak má CALL3 lokátor so 6 znakmi.
 Anche i monitor attivi della mappa di PSKReporter, pure senza spot ricevuti (triangoli vuoti, aggiornati ogni 5 minuti)	Aj aktívne monitory z mapy PSKReporter, aj bez prijatých spotov (prázdne trojuholníky, obnovované každých 5 minút)
 Andromedidi	Andromedidy
 Angolo β tra scia e tratta (McKinley completo)	Uhol β medzi stopou a trasou (úplný McKinley)
@@ -961,3 +960,8 @@ Stile puro: coerente.	Čistý štýl: súdržný.
 Tratta lunga, vicino al limite	Dlhá trasa, blízko limitu
 coerente	súdržný
 poco congruente	málo súdržný
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Aj nepresné lokátory (len 4 znaky) sa berú z CALL3, ak má CALL3 šesťznakový lokátor v rovnakom štvorci; inak zostáva stred štvorca spotu.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Užitočná dĺžka pingu z rezervy: t = τ·ln(P/Pprah) = τ × rezerva / 4,34 dB, kde τ = λ² sec²φ / (32 π² D) je časová konštanta poklesu výkonu (McKinley) a D = {0:F1} m²/s vo výške {1:F1} km (Greenhow a Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Opatrný štýl (bez sec²φ, β = 90°): τ = {0:F1} ms, rezerva {1:+0.0;-0.0} dB -> {2:F0} ms.  Agresívny štýl (sec²φ s φ = {3:F0}°, β = 0°): τ = {4:F0} ms, rezerva {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

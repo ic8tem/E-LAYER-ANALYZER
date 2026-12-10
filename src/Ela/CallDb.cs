@@ -82,7 +82,8 @@ namespace ELA
 
         public static string Lookup(string call) { return YAMS.CallDb.Lookup(call); }
 
-        // stessa regola di YA-MS: locatore non preciso (meno di 6 caratteri o centro LL/MM) -> quello a 6 del database
+        // stessa regola di YA-MS: locatore non preciso (meno di 6 caratteri o centro LL/MM) -> quello a 6 del database,
+        // solo se nello stesso quadrato (scelta dell'autore, 10/12/2026)
         public static string Refine(string call, string loc)
         {
             if (loc == null) return null;

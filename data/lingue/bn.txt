@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	এখন
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	প্রতি 5 মিনিটে সব উৎসের স্বয়ংক্রিয় হালনাগাদ
 Aggiungi	যোগ করুন
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	অসম্পূর্ণ লোকেটরও (কেবল 4 অক্ষর) CALL3 থেকে নেওয়া হয়, যখন CALL3-এ 6 অক্ষরের লোকেটর থাকে।
 Andromedidi	অ্যান্ড্রোমিডিড
 Angolo β tra scia e tratta (McKinley completo)	উল্কা-রেখা ও পথের মধ্যে কোণ β (পূর্ণ McKinley)
 Antenna	অ্যান্টেনা
@@ -984,3 +983,8 @@ Stile puro: coerente.	বিশুদ্ধ শৈলী: সঙ্গত।
 Tratta lunga, vicino al limite	দীর্ঘ পথ, সীমার কাছে
 coerente	সঙ্গত
 poco congruente	কম সঙ্গত
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	অসম্পূর্ণ লোকেটরও (মাত্র ৪ অক্ষর) CALL3 থেকে নেওয়া হয় যখন CALL3-এ একই বর্গে ৬ অক্ষরের লোকেটর থাকে; নইলে স্পটের বর্গের কেন্দ্র থাকে।
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	মার্জিন থেকে পিংয়ের উপযোগী সময়কাল: t = τ·ln(P/Pসীমা) = τ × মার্জিন / 4,34 dB, যেখানে τ = λ² sec²φ / (32 π² D) শক্তি হ্রাসের সময় ধ্রুবক (McKinley) এবং D = {0:F1} m²/s, {1:F1} km উচ্চতায় (Greenhow ও Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	সতর্ক শৈলী (sec²φ ছাড়া, β = 90°): τ = {0:F1} ms, মার্জিন {1:+0.0;-0.0} dB -> {2:F0} ms।  আক্রমণাত্মক শৈলী (sec²φ, φ = {3:F0}°, β = 0°): τ = {4:F0} ms, মার্জিন {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

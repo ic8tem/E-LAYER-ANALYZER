@@ -664,6 +664,28 @@ namespace YAMS
             return Math.Pow(fromMHz / toMHz, 2.0);
         }
 
+        // Durata utile dei ping in funzione del margine (approvato dall'autore il 10/12/2026).
+        // Coefficiente di diffusione ambipolare alla quota h (Greenhow e Neufeld 1955): log10 D = 0,067 h - 5,6 (h in km, D in m^2/s)
+        public static double DiffusionM2s(double hKm)
+        {
+            return Math.Pow(10, 0.067 * hKm - 5.6);
+        }
+
+        // costante di decadimento della potenza di un eco sottodenso (McKinley 1961; ITU-R P.843):
+        // ampiezza ~ exp(-t/T), T = lambda^2 sec^2(phi) / (16 pi^2 D); potenza ~ exp(-t/tau), tau = T/2. sec^2 limitato a phi = 80 gradi
+        public static double PowerDecayMs(double fMHz, double phiDeg, double hKm)
+        {
+            double lam = 299.792458 / fMHz;
+            double c = Math.Cos(Math.Min(Math.Max(phiDeg, 0), 80) * Math.PI / 180.0);
+            return 1000.0 * lam * lam / (c * c) / (32 * Math.PI * Math.PI * DiffusionM2s(hKm));
+        }
+
+        // tempo in cui la potenza resta sopra la soglia: t = tau ln(P/Psoglia) = tau x margine(dB) / 4,343; 0 se il margine e' negativo
+        public static double UsefulPingMs(double tauMs, double marginDb)
+        {
+            return marginDb <= 0 ? 0 : tauMs * marginDb / (10 * Math.Log10(Math.E));
+        }
+
         // Durata massima di un ping secondo IARU Regione 1 (citata nell'articolo), ms
         public static double PingMaxMs(double fMHz)
         {

@@ -27,7 +27,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Teraz
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Automatyczna aktualizacja wszystkich źródeł co 5 minut
 Aggiungi	Dodaj
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Również niedokładne lokatory (tylko 4 znaki) są pobierane z CALL3, gdy CALL3 ma lokator 6-znakowy.
 Andromedidi	Andromedydy
 Angolo β tra scia e tratta (McKinley completo)	Kąt β między śladem a trasą (pełny McKinley)
 Antenna	Antena
@@ -986,3 +985,8 @@ Stile puro: coerente.	Czysty styl: spójny.
 Tratta lunga, vicino al limite	Długa trasa, blisko granicy
 coerente	spójny
 poco congruente	mało spójny
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Także niedokładne lokatory (tylko 4 znaki) są brane z CALL3, gdy CALL3 ma lokator 6-znakowy w tym samym kwadracie; w przeciwnym razie pozostaje środek kwadratu spotu.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Użyteczny czas pingu z zapasu: t = τ·ln(P/Pprogu) = τ × zapas / 4,34 dB, gdzie τ = λ² sec²φ / (32 π² D) to stała czasowa zaniku mocy (McKinley), a D = {0:F1} m²/s na {1:F1} km (Greenhow i Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Styl ostrożny (bez sec²φ, β = 90°): τ = {0:F1} ms, zapas {1:+0.0;-0.0} dB -> {2:F0} ms.  Styl agresywny (sec²φ przy φ = {3:F0}°, β = 0°): τ = {4:F0} ms, zapas {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

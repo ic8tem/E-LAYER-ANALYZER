@@ -540,7 +540,6 @@ righe {0}, spot letti {1}, MS {2}	lines {0}, spots read {1}, MS {2}
 {0} spot MS in memoria	{0} MS spots in memory
 righe sotto 27990 kHz scartate: {0}	lines below 27990 kHz discarded: {0}
 Scarta subito le righe del cluster sotto 27990,0 kHz (non compaiono nella console e non si memorizzano)	Discard at once the cluster lines below 27990.0 kHz (they do not appear in the console and are not stored)
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Imprecise locators (only 4 characters) are also taken from CALL3, when CALL3 has the 6-character locator.
 1° criterio: frequenze tipiche degli spot meteor scatter (kHz)	1st criterion: typical frequencies of meteor scatter spots (kHz)
 2° criterio: modi digitali MS e <MS>	2nd criterion: MS digital modes and <MS>
 La riga non è uno spot "DX de ..." valido.	The line is not a valid "DX de ..." spot.
@@ -986,3 +985,8 @@ Stile puro: coerente.	Pure style: coherent.
 Tratta lunga, vicino al limite	Long path, close to the limit
 coerente	coherent
 poco congruente	barely consistent
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Imprecise locators (4 characters only) are also taken from CALL3 when CALL3 has the 6-character locator in the same square; otherwise the centre of the spot's square is kept.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Useful ping duration from the margin: t = τ·ln(P/Pthreshold) = τ × margin / 4.34 dB, with τ = λ² sec²φ / (32 π² D) the power decay time constant (McKinley) and D = {0:F1} m²/s at {1:F1} km (Greenhow and Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Cautious style (no sec²φ, β = 90°): τ = {0:F1} ms, margin {1:+0.0;-0.0} dB -> {2:F0} ms.  Aggressive style (sec²φ with φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margin {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

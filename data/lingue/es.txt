@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Ahora
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Actualización automática de todas las fuentes cada 5 minutos
 Aggiungi	Añadir
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Los locators imprecisos (solo 4 caracteres) también se toman de CALL3, cuando CALL3 tiene el locator de 6 caracteres.
 Andromedidi	Andromédidas
 Angolo β tra scia e tratta (McKinley completo)	Ángulo β entre estela y trayecto (McKinley completo)
 Antenna	Antena
@@ -984,3 +983,8 @@ Stile puro: coerente.	Estilo puro: coherente.
 Tratta lunga, vicino al limite	Trayecto largo, cerca del límite
 coerente	coherente
 poco congruente	poco coherente
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	También los locators imprecisos (solo 4 caracteres) se toman de CALL3 cuando CALL3 tiene el locator de 6 caracteres en el mismo cuadrado; si no, se mantiene el centro del cuadrado del spot.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Duración útil de los pings según el margen: t = τ·ln(P/Pumbral) = τ × margen / 4,34 dB, con τ = λ² sec²φ / (32 π² D) constante de decaimiento de la potencia (McKinley) y D = {0:F1} m²/s a {1:F1} km (Greenhow y Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Estilo prudente (sin sec²φ, β = 90°): τ = {0:F1} ms, margen {1:+0.0;-0.0} dB -> {2:F0} ms.  Estilo agresivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margen {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

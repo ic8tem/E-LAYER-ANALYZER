@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Şimdi
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Tüm kaynakların 5 dakikada bir otomatik güncellenmesi
 Aggiungi	Ekle
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Belirsiz lokatörler (yalnızca 4 karakter) de, CALL3'te 6 karakterli lokatör varsa CALL3'ten alınır.
 Andromedidi	Andromedidler
 Angolo β tra scia e tratta (McKinley completo)	İz ile yol arasındaki β açısı (tam McKinley)
 Antenna	Anten
@@ -984,3 +983,8 @@ Stile puro: coerente.	Saf stil: tutarlı.
 Tratta lunga, vicino al limite	Uzun yol, sınıra yakın
 coerente	tutarlı
 poco congruente	az tutarlı
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Hassas olmayan lokatörler (yalnızca 4 karakter) de, CALL3'te aynı karede 6 karakterli lokatör varsa CALL3'ten alınır; yoksa spotun karesinin merkezi kalır.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Paydan ping'lerin yararlı süresi: t = τ·ln(P/Peşik) = τ × pay / 4,34 dB; burada τ = λ² sec²φ / (32 π² D) gücün sönüm zaman sabitidir (McKinley) ve D = {0:F1} m²/s, {1:F1} km'de (Greenhow ve Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Temkinli stil (sec²φ olmadan, β = 90°): τ = {0:F1} ms, pay {1:+0.0;-0.0} dB -> {2:F0} ms.  Agresif stil (φ = {3:F0}° ile sec²φ, β = 0°): τ = {4:F0} ms, pay {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

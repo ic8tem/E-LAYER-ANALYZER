@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Sekarang
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Pembaruan otomatis semua sumber setiap 5 menit
 Aggiungi	Tambah
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Locator yang tidak presisi (hanya 4 karakter) juga diambil dari CALL3, bila CALL3 memiliki locator 6 karakter.
 Andromedidi	Andromedid
 Angolo β tra scia e tratta (McKinley completo)	Sudut β antara jejak dan lintasan (McKinley lengkap)
 Antenna	Antena
@@ -984,3 +983,8 @@ Stile puro: coerente.	Gaya murni: koheren.
 Tratta lunga, vicino al limite	Lintasan panjang, dekat batas
 coerente	koheren
 poco congruente	kurang koheren
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Lokator yang tidak tepat (hanya 4 karakter) juga diambil dari CALL3 bila CALL3 memiliki lokator 6 karakter di kotak yang sama; jika tidak, tetap dipakai titik tengah kotak spot.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Durasi ping yang berguna dari margin: t = τ·ln(P/Pambang) = τ × margin / 4,34 dB, dengan τ = λ² sec²φ / (32 π² D) konstanta waktu peluruhan daya (McKinley) dan D = {0:F1} m²/s pada {1:F1} km (Greenhow dan Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Gaya hati-hati (tanpa sec²φ, β = 90°): τ = {0:F1} ms, margin {1:+0.0;-0.0} dB -> {2:F0} ms.  Gaya agresif (sec²φ dengan φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margin {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N

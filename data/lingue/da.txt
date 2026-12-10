@@ -25,7 +25,6 @@ Accesa (prudente, di partenza): la potenza di ogni scia segue la formula complet
 Adesso	Nu
 Aggiornamento automatico di tutte le fonti ogni 5 minuti	Automatisk opdatering af alle kilder hvert 5. minut
 Aggiungi	Tilføj
-Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri.	Også upræcise lokatorer (kun 4 tegn) hentes fra CALL3, når CALL3 har lokatoren med 6 tegn.
 Andromedidi	Andromediderne
 Angolo β tra scia e tratta (McKinley completo)	Vinkel β mellem spor og strækning (fuld McKinley)
 Antenna	Antenne
@@ -984,3 +983,8 @@ Stile puro: coerente.	Ren stil: sammenhængende.
 Tratta lunga, vicino al limite	Lang strækning, tæt på grænsen
 coerente	sammenhængende
 poco congruente	lidt sammenhængende
+Anche i locator imprecisi (solo 4 caratteri) si prendono da CALL3, quando CALL3 ha il locator a 6 caratteri nello stesso quadrato; altrimenti resta il centro del quadrato dello spot.	Også upræcise locatorer (kun 4 tegn) hentes fra CALL3, når CALL3 har locatoren med 6 tegn i samme felt; ellers beholdes midten af spottets felt.
+Durata utile dei ping dal margine: t = τ·ln(P/Psoglia) = τ × margine / 4,34 dB, con τ = λ² sec²φ / (32 π² D) costante di decadimento della potenza (McKinley) e D = {0:F1} m²/s a {1:F1} km (Greenhow e Neufeld)	Nyttig pingvarighed ud fra marginen: t = τ·ln(P/Ptærskel) = τ × margin / 4,34 dB, hvor τ = λ² sec²φ / (32 π² D) er effektens henfaldstidskonstant (McKinley) og D = {0:F1} m²/s i {1:F1} km (Greenhow og Neufeld)
+Stile prudente (senza sec²φ, β = 90°): τ = {0:F1} ms, margine {1:+0.0;-0.0} dB -> {2:F0} ms.  Stile aggressivo (sec²φ con φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margine {5:+0.0;-0.0} dB -> {6:F0} ms	Forsigtig stil (uden sec²φ, β = 90°): τ = {0:F1} ms, margin {1:+0.0;-0.0} dB -> {2:F0} ms.  Aggressiv stil (sec²φ med φ = {3:F0}°, β = 0°): τ = {4:F0} ms, margin {5:+0.0;-0.0} dB -> {6:F0} ms
+N ± √N (Poisson)	N ± √N (Poisson)
+± √N	± √N
