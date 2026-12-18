@@ -1,5 +1,5 @@
 TITLE|E-LAYER ANALYZER user manual
-SUB|In-depth user manual - by Costantino IC8TEM - version 0.8.0, December 2026. Numbers in square brackets refer to the SOURCES tab; the formulas and calculation choices are in the SUMMARY OF THE CALCULATION CHOICES tab.
+SUB|In-depth user manual - by Costantino IC8TEM - version 0.8.3, December 2026. Numbers in square brackets refer to the SOURCES tab; the formulas and calculation choices are in the SUMMARY OF THE CALCULATION CHOICES tab.
 H1|1. Before you start
 H2|1.1 What the program does
 P|E-LAYER ANALYZER brings together in a single program the tools for studying the VHF propagation modes that pass through the E layer of the ionosphere: sporadic-E, including multi-hop and extra-continental, F.A.I. (field-aligned irregularities), meteor scatter, with the integrated YA-MS program, and radio aurora. It works on DX cluster spots in real time and on ADIF logs, and shows every result on a map that takes up two thirds of the window, with the data and calculations in the right-hand third.
@@ -167,6 +167,9 @@ LI|The view menu chooses between Scatter trail (A-B pair) and Isoflection (point
 LI|Left click on the map: reflection point to be checked (switches to the Isoflection view); right click: position of station B.
 LI|Check the recommended point: calculates the trail, takes the proposed scatter point and shows its isoflection lines with the verdict: SATISFACTORY (within 1°), ACCEPTABLE (within 2.5°), NOT SATISFACTORY (beyond).
 LI|The results of the Scatter trail view give the most probable scatter point (6-character locator, coordinates and deviation), for each station QTF, elevation and distance, and the magnetic inclination at the point; if the trail passes close to a known scatter point, they say so. On the map the box at the top right gives the QTFs: A in red, B in green.
+LI|From version 0.8.3 the F.A.I. calculations are those of the atlas “FAI 144 MHz in Europe” (spherical Earth, IGRF-14 field of the chosen year): consistent within 1.5°, to be checked within 3°, inconsistent beyond. The Scatter trail view also draws the locus at 100 and 120 km, the ±1° and ±3° lines and the atlas bands; the Refraction box applies to aurora only.
+LI|IGRF field year: year of the magnetic field used in the calculations (default the current year; the test cases set their own).
+LI|Ground lines: Deviation for station A (the right correspondent falls on the 0° line) or K9SE isoflection loci (a station on the +x line works one on the −x line), from 0 to ±20°. In the Scatter trail view the lines start by themselves from the most congruent point, chosen also with the recent F.A.I. spots of other pairs; the table gives α1, α2, sum and deviation.
 LI|Equipment (DL5MCG [6]): F.A.I. on 144 MHz needs at least a long yagi and 100 W (SV1DH was also worked with an 8-element yagi and 50 W). The antenna is pointed at the scatter point given by the program, not at the correspondent.
 P|If the calculation is not possible for the model, the message Calculation not possible appears and no other result is shown. At the bottom the F.A.I. spots table lists the spots declared FAI; clicking on a spot loads its pair of stations.
 LI|The F.A.I. spots on the map and in the table are those of the period chosen in the SETTINGS filters (24 hours by default); the table gives UTC, MHz, DX, Spotter, km and Comment.

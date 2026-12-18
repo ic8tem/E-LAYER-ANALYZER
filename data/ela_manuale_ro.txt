@@ -1,5 +1,5 @@
 TITLE|Manualul de utilizare E-LAYER ANALYZER
-SUB|Manual de utilizare detaliat - realizat de Costantino IC8TEM - versiunea 0.8.0, decembrie 2026. Numerele dintre parantezele drepte trimit la fila SURSE; formulele și alegerile de calcul se află în fila SINTEZA ALEGERILOR DE CALCUL.
+SUB|Manual de utilizare detaliat - realizat de Costantino IC8TEM - versiunea 0.8.3, decembrie 2026. Numerele dintre parantezele drepte trimit la fila SURSE; formulele și alegerile de calcul se află în fila SINTEZA ALEGERILOR DE CALCUL.
 H1|1. Înainte de a începe
 H2|1.1 Ce face programul
 P|E-LAYER ANALYZER reunește într-un singur program instrumentele pentru studiul modurilor de propagare VHF care trec prin stratul E al ionosferei: E-sporadic, inclusiv multi-salt și extracontinental, F.A.I. (neregularități aliniate cu câmpul magnetic), meteor scatter, cu programul YA-MS integrat, și aurora radio. Lucrează pe spoturile DX clusterelor în timp real și pe logurile ADIF și arată fiecare rezultat pe o hartă care ocupă două treimi din fereastră, cu datele și calculele în treimea din dreapta.
@@ -167,6 +167,9 @@ LI|Meniul vederii alege între Scatter trail (perechea A-B) și Izo-reflexie (pu
 LI|Clic stânga pe hartă: punct de reflexie de verificat (trece la vederea Izo-reflexie); clic dreapta: poziția stației B.
 LI|Verifică punctul recomandat: calculează scatter trail, ia scatter point-ul propus și îi arată liniile de izo-reflexie cu verdictul: SATISFĂCĂTOR (în limita a 1°), ACCEPTABIL (în limita a 2,5°), NESATISFĂCĂTOR (peste).
 LI|Rezultatele vederii Scatter trail indică scatter point-ul cel mai probabil (locator de 6 caractere, coordonate și abatere), pentru fiecare stație QTF-ul, elevația și distanța, precum și înclinația magnetică în punct; dacă scatter trail trece aproape de un scatter point cunoscut, rezultatele o spun. Pe hartă, caseta din dreapta sus indică QTF-urile: A cu roșu, B cu verde.
+LI|De la versiunea 0.8.3 calculele F.A.I. sunt cele ale atlasului „FAI 144 MHz în Europa” (Pământ sferic, câmp IGRF-14 al anului ales): coerent sub 1,5°, de verificat sub 3°, necoerent peste. Vederea Scatter trail desenează și locul la 100 și 120 km, liniile ±1° și ±3° și benzile atlasului; caseta Refracție este doar pentru auroră.
+LI|Anul câmpului IGRF: anul câmpului magnetic folosit în calcule (implicit anul curent; cazurile de verificare își pun anul lor).
+LI|Linii la sol: Abatere pentru stația A (corespondentul corect cade pe linia 0°) sau Isoflection loci K9SE (stația de pe linia +x lucrează cu cea de pe linia −x), de la 0 la ±20°. În vederea Scatter trail liniile pornesc singure din punctul cel mai coerent, ales și cu spoturile F.A.I. recente ale altor perechi; tabelul dă α1, α2, suma și abaterea.
 LI|Echipament (DL5MCG [6]): pentru F.A.I. pe 144 MHz sunt necesare cel puțin o yagi lungă și 100 W (SV1DH a fost lucrat și cu o antenă cu 8 elemente și 50 W). Antena se orientează spre scatter point-ul indicat de program, nu spre corespondent.
 P|Dacă pentru model calculul nu este posibil, apare mesajul Calcul imposibil și nu se mai afișează niciun alt rezultat. Jos, tabelul Spoturi F.A.I. listează spoturile declarate FAI; clicul pe un spot încarcă perechea sa de stații.
 LI|Spoturile F.A.I. de pe hartă și din tabel sunt cele din perioada aleasă în filtrele din SETĂRI (implicit 24 de ore); tabelul indică UTC, MHz, DX, Spotter, km și Comentariu.

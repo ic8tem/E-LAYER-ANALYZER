@@ -1,5 +1,5 @@
 TITLE|E-LAYER ANALYZERi kasutusjuhend
-SUB|Põhjalik kasutusjuhend - koostanud Costantino IC8TEM - versioon 0.8.0, detsember 2026. Nurksulgudes numbrid viitavad sakile ALLIKAD; valemid ja arvutusvalikud on sakil ARVUTUSVALIKUTE KOKKUVÕTE.
+SUB|Põhjalik kasutusjuhend - koostanud Costantino IC8TEM - versioon 0.8.3, detsember 2026. Nurksulgudes numbrid viitavad sakile ALLIKAD; valemid ja arvutusvalikud on sakil ARVUTUSVALIKUTE KOKKUVÕTE.
 H1|1. Enne alustamist
 H2|1.1 Mida programm teeb
 P|E-LAYER ANALYZER koondab ühte programmi tööriistad nende VHF leviviiside uurimiseks, mis kulgevad läbi ionosfääri E-kihi: sporaadiline E, ka mitmehüppeline ja mandritevaheline, F.A.I. (magnetväljaga joondunud ebaühtlused), meteoorhajumine koos integreeritud programmiga YA-MS ning raadioaurora. Programm töötab DX-klastrite reaalajas spotide ja ADIF-logidega ning näitab iga tulemust kaardil, mis võtab enda alla kaks kolmandikku aknast; andmed ja arvutused on paremas kolmandikus.
@@ -167,6 +167,9 @@ LI|Vaate menüü valib Scatter trail (paar A-B) ja Isopeegeldus (punkt) vahel. V
 LI|Vasak klõps kaardil: kontrollitav peegelduspunkt (lülitub vaatele Isopeegeldus); parem klõps: jaama B asukoht.
 LI|Kontrolli soovitatud punkti: arvutab jälje, võtab pakutud hajumispunkti ja näitab selle isopeegelduse jooni koos otsusega: RAHULDAV (1° piires), VASTUVÕETAV (2,5° piires), MITTERAHULDAV (üle selle).
 LI|Vaate Scatter trail tulemused näitavad kõige tõenäolisemat hajumispunkti (6-märgiline lokaator, koordinaadid ja hälve), kummagi jaama QTF-i, elevatsiooni ja kaugust ning magnetilist inklinatsiooni punktis; kui jälg läbib teadaoleva hajumispunkti lähedalt, öeldakse seda. Kaardil näitab üleval paremal olev kast QTF-e: A punasega, B rohelisega.
+LI|Alates versioonist 0.8.3 on F.A.I. arvutused atlase „FAI 144 MHz Euroopas” omad (kerakujuline Maa, valitud aasta IGRF-14 väli): kooskõlas 1,5° piires, kontrollida 3° piires, sellest üle mitte kooskõlas. Vaade Scatter trail joonistab ka koha 100 ja 120 km kõrgusel, jooned ±1° ja ±3° ning atlase ribad; märkeruut Murdumine kehtib ainult virmalistele.
+LI|IGRF välja aasta: arvutustes kasutatava magnetvälja aasta (vaikimisi jooksev aasta; kontrolljuhtumid seavad oma).
+LI|Maapinnajooned: Jaama A kõrvalekalle (õige vastasjaam langeb 0° joonele) või Isoflection loci K9SE (jaam joonel +x töötab jaamaga joonel −x), 0 kuni ±20°. Vaates Scatter trail lähtuvad jooned ise kõige kooskõlalisemast punktist, mis valitakse ka teiste paaride hiljutiste F.A.I. spottidega; tabel annab α1, α2, summa ja kõrvalekalde.
 LI|Varustus (DL5MCG [6]): F.A.I. jaoks 144 MHz-l on vaja vähemalt pikka yagi't ja 100 W (SV1DH-ga saadi side ka 8-elemendilise antenni ja 50 W-ga). Antenn suunatakse programmi näidatud hajumispunktile, mitte korrespondendile.
 P|Kui mudeli järgi pole arvutus võimalik, ilmub teade Arvutus pole võimalik ja muid tulemusi ei näidata. All loetleb tabel F.A.I. spotid FAI-ks märgitud spotid; klõps spotil laadib selle jaamapaari.
 LI|Kaardil ja tabelis olevad F.A.I. spotid on SEADETE filtrites valitud ajavahemikust (vaikimisi 24 tundi); tabel näitab UTC, MHz, DX, Spotter, km ja Kommentaar.

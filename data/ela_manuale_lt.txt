@@ -1,5 +1,5 @@
 TITLE|E-LAYER ANALYZER naudotojo vadovas
-SUB|Išsamus naudotojo vadovas - parengė Costantino IC8TEM - 0.8.0 versija, 2026 m. gruodis. Skaičiai laužtiniuose skliaustuose nurodo kortelę ŠALTINIAI; formulės ir skaičiavimo sprendimai pateikti kortelėje SKAIČIAVIMO SPRENDIMŲ SANTRAUKA.
+SUB|Išsamus naudotojo vadovas - parengė Costantino IC8TEM - 0.8.3 versija, 2026 m. gruodis. Skaičiai laužtiniuose skliaustuose nurodo kortelę ŠALTINIAI; formulės ir skaičiavimo sprendimai pateikti kortelėje SKAIČIAVIMO SPRENDIMŲ SANTRAUKA.
 H1|1. Prieš pradedant
 H2|1.1 Ką daro programa
 P|E-LAYER ANALYZER vienoje programoje sujungia priemones VHF sklidimo būdams, vykstantiems per jonosferos E sluoksnį, tirti: sporadinį E, taip pat kelių šuolių ir tarpžemyninį, F.A.I. (išilgai magnetinio lauko išsidėsčiusius netolygumus), meteor scatter su integruota programa YA-MS ir radijo pašvaistę. Ji dirba su DX klasterių spotais realiuoju laiku ir su ADIF žurnalais, o kiekvieną rezultatą rodo žemėlapyje, užimančiame du trečdalius lango; duomenys ir skaičiavimai pateikiami dešiniajame trečdalyje.
@@ -167,6 +167,9 @@ LI|Rodinio meniu leidžia pasirinkti Scatter trail (pora A-B) arba Izoatspindys 
 LI|Kairysis spustelėjimas žemėlapyje: tikrinamas atspindžio taškas (pereinama į vaizdą Izoatspindys); dešinysis spustelėjimas: stoties B vieta.
 LI|Patikrinti rekomenduojamą tašką: apskaičiuoja pėdsaką, paima siūlomą sklaidos tašką ir parodo jo izoatspindžio linijas su verdiktu: TENKINA (iki 1°), PRIIMTINA (iki 2,5°), NETENKINA (daugiau).
 LI|Rodinio Scatter trail rezultatuose pateikiamas labiausiai tikėtinas sklaidos taškas (6 simbolių lokatorius, koordinatės ir nuokrypis), kiekvienos stoties QTF, elevacija ir atstumas bei magnetinė inklinacija taške; jei pėdsakas eina netoli žinomo sklaidos taško, tai nurodoma. Žemėlapyje skydelis viršuje dešinėje rodo QTF: A raudonai, B žaliai.
+LI|Nuo 0.8.3 versijos F.A.I. skaičiavimai yra atlaso „FAI 144 MHz Europoje“ (sferinė Žemė, pasirinktų metų IGRF-14 laukas): suderinama iki 1,5°, tikrintina iki 3°, virš to nesuderinama. Vaizdas Scatter trail braižo ir vietą 100 ir 120 km aukštyje, linijas ±1° ir ±3° bei atlaso juostas; žymimasis langelis Refrakcija galioja tik pašvaistei.
+LI|IGRF lauko metai: skaičiavimuose naudojamo magnetinio lauko metai (numatytieji – einamieji metai; patikrinimo atvejai nustato savo).
+LI|Žemės linijos: Nuokrypis stočiai A (teisingas korespondentas patenka ant 0° linijos) arba Isoflection loci K9SE (stotis ant linijos +x dirba su stotimi ant linijos −x), nuo 0 iki ±20°. Vaizde Scatter trail linijos pačios prasideda iš labiausiai suderinto taško, parinkto ir pagal kitų porų naujausius F.A.I. spotus; lentelė pateikia α1, α2, sumą ir nuokrypį.
 LI|Įranga (DL5MCG [6]): F.A.I. 144 MHz juostoje reikia bent ilgos yagi ir 100 W (su SV1DH buvo dirbta ir su 8 elementų antena bei 50 W). Antena nukreipiama į programos nurodytą sklaidos tašką, o ne į korespondentą.
 P|Jei modeliui skaičiavimas neįmanomas, rodomas pranešimas Skaičiuoti negalima ir jokie kiti rezultatai nerodomi. Apačioje lentelėje F.A.I. spotai pateikiami spotai, pažymėti FAI; spustelėjus spotą įkeliama jo stočių pora.
 LI|F.A.I. spotai žemėlapyje ir lentelėje yra iš laikotarpio, pasirinkto kortelės NUSTATYMAI filtruose (pagal nutylėjimą 24 valandos); lentelėje pateikiama UTC, MHz, DX, Spotter, km ir Komentaras.

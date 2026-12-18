@@ -1125,3 +1125,39 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: Es olasılığı %{1:F0} {2}
 Es adesso	Şu an Es
 probabilità di Es {0} (sperimentale)	Es olasılığı {0} (deneysel)
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = kontrol edilmeli (sapma 1,5° ile 3° arası); ✗ = tutarsız (3° üstü).
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  Yer çizgileri (K9SE isoflection loci) Scatter trail'in en tutarlı noktasından yansıtıldı.
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  Yer çizgileri (A istasyonu için sapma) Scatter trail'in en tutarlı noktasından yansıtıldı: B 0° çizgisinde.
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  Bu noktadan diğer çiftlere ait {1} yeni F.A.I. spotundan {0} tanesi de geçiyor (sapma 1,5° altı).
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°, toplam {2:F1}°, sapma {3:+0.0;-0.0;0.0}°: {4}
+Angoli tra raggio e campo B nel punto:	Noktada ışın ile B alanı arasındaki açılar:
+Anno del campo IGRF	IGRF alanının yılı
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	FAI Avrupa atlası gibi hesap: 6371 km küresel Dünya, noktada {0:F0} yılı IGRF-14 alanı (derece 13), koşul α1 + α2 = 180° (K9SE/K4GFG), tolerans 1,5°.
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	Scatter trail üzerindeki bir noktaya sol tık: o noktadan yer çizgileri (isoflection loci).
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	Renkler FAI Avrupa atlasındaki aynı konumdaki gibi; etiketler sapmayı açı tablosuyla aynı işaretle verir (atlasta çizgi etiketinin işareti terstir).
+IGRF-14 dell'anno {0:F0}	{0:F0} yılı IGRF-14
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci (K9SE): saçılma noktasından açı
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A.	Isoflection loci (K9SE, SE-PROP ve FLD-ALGN; Kneisel, QST Ocak 1982): noktadan eşit yansıma açısı çizgileri, 0'dan ±20°'ye. +x çizgisindeki bir istasyon, 0° çizgisinin diğer tarafındaki −x çizgisindeki bir istasyonla görüşür; kalın kırmızı çizgi A'nın muhataplarının nerede olduğunu gösterir.
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE (noktadan açı, 0…±20°)
+Linee a terra	Yer çizgileri
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	Saçılma noktalarının yeri ve yer çizgileri (FAI Avrupa atlası gibi)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	Modele göre {0:F0} km yükseklikte, iki istasyonun da ({1} ve {2}) gördüğü hiçbir nokta α1 + α2 = 180° koşulunu 1,5° içinde sağlamıyor.
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	1,5° içindeki yer noktaları (adım 0,2°): {0}; iki istasyon da noktayı {1:F1}° yükselişin üstünde görüyor.
+Scarto per la stazione A (atlante, ±1…±20°)	A istasyonu için sapma (atlas, ±1…±20°)
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	A istasyonu için sapma (atlas gibi): α1 + α2 − 180° sapmasının belirtilen değeri alması için muhatabın nerede olması gerektiği, −20°'den +20°'ye; nokta doğruysa muhataplar 0° çizgisine düşer.
+Scarto α1+α2−180° per {0} (atlante)	{0} için sapma α1+α2−180° (atlas)
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	{0} noktasında F.A.I. spotları (α = ışın ile B alanı arasındaki açı; sapma = α1 + α2 − 180°):
+Terra sferica (atlante FAI)	Küresel Dünya (FAI atlası)
+coerente (entro 1,5°, tolleranza dell'atlante)	tutarlı (1,5° altı, atlas toleransı)
+corrispondenti di {0}	{0} muhatapları
+da verificare (entro 3°)	kontrol edilmeli (3° altı)
+fascia |scarto| < 0,5° · 1,5° · 3°	bant |sapma| < 0,5° · 1,5° · 3°
+limite di visibilità da una delle due stazioni	iki istasyondan birinin görüş sınırı
+luogo α1+α2 = 180° a 110 km	yer α1+α2 = 180°, 110 km'de
+non coerente (oltre 3°)	tutarsız (3° üstü)
+punto sotto l'orizzonte di una delle due stazioni	nokta iki istasyondan birinin ufkunun altında
+scarto	sapma
+scarto ±1° (tratteggio), linee sottili ±3°	sapma ±1° (kesikli), ince çizgiler ±3°
+stesso luogo a 100 km (tratteggio)	aynı yer 100 km'de (kesikli)
+stesso luogo a 120 km (tratteggio)	aynı yer 120 km'de (kesikli)

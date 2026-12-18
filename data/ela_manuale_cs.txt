@@ -1,5 +1,5 @@
 TITLE|Uživatelská příručka E-LAYER ANALYZER
-SUB|Podrobná uživatelská příručka - autor Costantino IC8TEM - verze 0.8.0, prosinec 2026. Čísla v hranatých závorkách odkazují na kartu ZDROJE; vzorce a volby výpočtu jsou v kartě SHRNUTÍ VOLEB VÝPOČTU.
+SUB|Podrobná uživatelská příručka - autor Costantino IC8TEM - verze 0.8.3, prosinec 2026. Čísla v hranatých závorkách odkazují na kartu ZDROJE; vzorce a volby výpočtu jsou v kartě SHRNUTÍ VOLEB VÝPOČTU.
 H1|1. Než začnete
 H2|1.1 Co program dělá
 P|E-LAYER ANALYZER shromažďuje v jediném programu nástroje ke studiu druhů šíření na VKV, které procházejí vrstvou E ionosféry: sporadickou vrstvu E, i vícenásobným skokem a mimokontinentální, F.A.I. (nehomogenity orientované podél magnetického pole), meteor scatter se začleněným programem YA-MS a rádiovou auroru. Pracuje se spoty z DX clusterů v reálném čase a s deníky ADIF a každý výsledek zobrazuje na mapě, která zabírá dvě třetiny okna, s daty a výpočty v pravé třetině.
@@ -167,6 +167,9 @@ LI|Nabídka zobrazení volí mezi Scatter trail (dvojice A-B) a Izoflexe (bod). 
 LI|Levé kliknutí na mapu: bod odrazu k ověření (přepne do zobrazení Izoflexe); pravé kliknutí: poloha stanice B.
 LI|Ověřit doporučený bod: vypočítá stopu, vezme navržený bod rozptylu a zobrazí jeho čáry izoflexe s verdiktem: USPOKOJIVÉ (do 1°), PŘIJATELNÉ (do 2,5°), NEUSPOKOJIVÉ (nad).
 LI|Výsledky zobrazení Scatter trail uvádějí nejpravděpodobnější bod rozptylu (6znakový lokátor, souřadnice a odchylku), pro každou stanici QTF, elevaci a vzdálenost a magnetickou inklinaci v bodě; pokud stopa prochází blízko známého bodu rozptylu, uvedou to. Na mapě rámeček vpravo nahoře ukazuje QTF: A červeně, B zeleně.
+LI|Od verze 0.8.3 jsou výpočty F.A.I. stejné jako v atlasu „FAI 144 MHz v Evropě“ (kulová Země, pole IGRF-14 zvoleného roku): konzistentní do 1,5°, k ověření do 3°, nad tím nekonzistentní. Pohled Scatter trail kreslí také místo ve 100 a 120 km, čáry ±1° a ±3° a pásy atlasu; zaškrtávátko Refrakce platí jen pro polární záři.
+LI|Rok pole IGRF: rok magnetického pole použitého ve výpočtech (výchozí je aktuální rok; zkušební případy nastaví svůj).
+LI|Pozemní čáry: Odchylka pro stanici A (správný protějšek leží na čáře 0°) nebo Isoflection loci K9SE (stanice na čáře +x pracuje se stanicí na čáře −x), od 0 do ±20°. V pohledu Scatter trail čáry vycházejí samy z nejkonzistentnějšího bodu, zvoleného také podle nedávných spotů F.A.I. jiných dvojic; tabulka uvádí α1, α2, součet a odchylku.
 LI|Vybavení (DL5MCG [6]): pro F.A.I. na 144 MHz je potřeba alespoň dlouhá yagi a 100 W (se SV1DH se podařilo spojení i s 8prvkovou anténou a 50 W). Anténa se směruje na bod rozptylu udaný programem, ne na protistanici.
 P|Pokud podle modelu výpočet není možný, zobrazí se zpráva Výpočet není možný a žádný další výsledek se nezobrazí. Dole tabulka Spoty F.A.I. uvádí spoty označené FAI; kliknutí na spot načte jeho dvojici stanic.
 LI|Spoty F.A.I. na mapě a v tabulce jsou spoty z období zvoleného ve filtrech NASTAVENÍ (výchozí 24 hodin); tabulka uvádí UTC, MHz, DX, Spotter, km a Komentář.

@@ -32,6 +32,9 @@ namespace ELA
             // prova del modello di previsione dell'Es (solo CI): vettori di ingressi sintetici -> probabilita'
             int pm = Array.IndexOf(args, "--prova-modello");
             if (pm >= 0 && pm + 2 < args.Length) { ELA.EsNowcast.TestVectors(args[pm + 1], args[pm + 2]); return; }
+            // prova della geometria F.A.I. dell'atlante (solo CI): scarto alfa1 + alfa2 - 180 contro i valori attesi
+            int pf = Array.IndexOf(args, "--prova-fai");
+            if (pf >= 0 && pf + 2 < args.Length) { ELA.Igrf.Load(YAMS.AppPaths.DataDir, DateTime.UtcNow); ELA.FaiAtlas.Test(args[pf + 1], args[pf + 2]); return; }
             try
             {
                 BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

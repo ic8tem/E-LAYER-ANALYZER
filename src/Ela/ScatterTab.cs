@@ -28,7 +28,8 @@ namespace ELA
         readonly QtfChart qtf = new QtfChart();
         readonly ComboBox cmbMode, cmbPreset, cmbSp;
         readonly TextBox txtA, txtB;
-        readonly NumericUpDown numH, numElev;
+        readonly NumericUpDown numH, numElev, numYear;
+        readonly ComboBox cmbIso;
         readonly CheckBox chkOval, chkRefr, chkAuSpots;
         readonly SelectableTextBlock txtRes;
         readonly TableView tSpots;
@@ -56,7 +57,7 @@ namespace ELA
             foreach (string[] p in FaiPresets)
                 if (p.Length > 5 && a == (p[1] + " " + p[2]).ToUpperInvariant() && b == (p[3] + " " + p[4]).ToUpperInvariant())
                     return Igrf.YearOf(p[5]);
-            return double.NaN;
+            return Ui.V(numYear) + 0.5;   // F.A.I.: anno del campo scelto, a meta' anno come l'atlante
         }
         // scatter point noti (pagina F.A.I. di IC8FAX, articolo IC8FAX-IC8TEM, DL5MCG)
         static readonly string[][] KnownSp =
@@ -90,6 +91,13 @@ namespace ELA
             numElev = Ui.N(0, 10, Ui.Dm(cf.GetD(pfx + "elev_min", 0)), 1, 0.5m, 45);
             chkOval = Ui.C(Lang.T("Ovale aurorale (NOAA OVATION)"), cf.GetB(pfx + "ovale", true));
             chkRefr = Ui.C(Lang.T("Rifrazione (raggio terrestre 4/3)"), cf.GetB(pfx + "rifrazione", true));
+            // F.A.I. (richiesta dell'autore, 18/12/2026): calcoli uguali all'atlante FAI Europa -> Terra sferica senza rifrazione,
+            // campo IGRF dell'anno scelto, linee a terra fino a +-20 gradi (isoflection loci di K9SE o scarto per la stazione A)
+            numYear = Ui.N(1900, 2035, Ui.Dm(cf.GetD(pfx + "anno_igrf", DateTime.UtcNow.Year)), 0, 1, 62);
+            cmbIso = Ui.Combo(new[] { Lang.T("Scarto per la stazione A (atlante, ±1…±20°)"), Lang.T("Isoflection loci K9SE (angolo dal punto, 0…±20°)") }, (int)cf.GetD(pfx + "linee_terra", 0), 170);
+            numYear.ValueChanged += (s, e) => Recalc();
+            cmbIso.SelectionChanged += (s, e) => Recalc();
+            if (!aurora) chkRefr.IsVisible = false;
             chkAuSpots = Ui.C(Lang.T("Spot <AU>/<AUR> sulla mappa con il calcolo"), cf.GetB(pfx + "spot_mappa", true));
             chkAuSpots.IsCheckedChanged += (s, e) => Recalc();
             chkRefr.IsCheckedChanged += (s, e) => Recalc();
@@ -109,6 +117,7 @@ namespace ELA
                 if (i < 0 || i >= FaiPresets.Length) return;
                 txtA.Text = FaiPresets[i][1] + " " + FaiPresets[i][2];
                 txtB.Text = FaiPresets[i][3] + " " + FaiPresets[i][4];
+                if (FaiPresets[i].Length > 5) numYear.Value = decimal.Parse(FaiPresets[i][5], CultureInfo.InvariantCulture);
                 cmbMode.SelectedIndex = 0;
                 Recalc(true);
             };
@@ -161,6 +170,7 @@ namespace ELA
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Vista")), cmbMode, bCalc, bEu, bVerify), Dock.Top);
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Stazione A")), txtA, Ui.L(Lang.T("Stazione B")), txtB), Dock.Top);
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Quota km")), numH, Ui.L(Lang.T("Elev. min °")), numElev, aurora ? (Control)chkOval : cmbPreset, cmbSp, chkRefr), Dock.Top);
+            if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear, Ui.L(Lang.T("Linee a terra")), cmbIso), Dock.Top);
             TextBlock help = new TextBlock
             {
                 Text = Lang.T("A e B: nominativo (cercato in CALL3) e/o locator; A vuoto = la mia stazione. Clic sinistro sulla mappa = punto di riflessione da verificare (iso-riflessione); clic destro = posizione di B. \"Verifica il punto consigliato\" mostra le linee di iso-riflessione sullo scatter point proposto dal programma."),
@@ -248,6 +258,7 @@ namespace ELA
             cf.Set(pfx + "quota_km", Ui.V(numH)); cf.Set(pfx + "elev_min", Ui.V(numElev));
             cf.Set(pfx + "ovale", chkOval.IsChecked == true);
             cf.Set(pfx + "rifrazione", chkRefr.IsChecked == true);
+            if (!aurora) { cf.Set(pfx + "anno_igrf", Ui.V(numYear)); cf.Set(pfx + "linee_terra", Math.Max(0, cmbIso.SelectedIndex)); }
             cf.Set(pfx + "spot_mappa", chkAuSpots.IsChecked == true);
         }
 
@@ -275,7 +286,7 @@ namespace ELA
 
         public void Recalc(bool user)
         {
-            Geo.K = chkRefr.IsChecked == true ? 4.0 / 3.0 : 1.0;
+            Geo.K = aurora && chkRefr.IsChecked == true ? 4.0 / 3.0 : 1.0;   // F.A.I.: senza rifrazione, come l'atlante
             try { using (Igrf.At(PresetYear())) RecalcCore(user); }
             finally { Geo.K = 1.0; }
         }
@@ -296,12 +307,12 @@ namespace ELA
             map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = "";
             qtf.Clear();
             double py = PresetYear();
-            map.Caption = (aurora ? "AURORA" : "F.A.I.") + " - " + (double.IsNaN(py) || !Igrf.HasHistory ? Igrf.Info : Lang.F("IGRF-14 dell'anno {0:F0} (caso di verifica)", Math.Floor(py))) + " - " + Lang.F("quota {0:F0} km", H);
+            map.Caption = (aurora ? "AURORA" : "F.A.I.") + " - " + (double.IsNaN(py) || !Igrf.HasHistory ? Igrf.Info : Lang.F("IGRF-14 dell'anno {0:F0}", Math.Floor(py))) + " - " + Lang.F("quota {0:F0} km", H) + (aurora ? "" : " - " + Lang.T("Terra sferica (atlante FAI)"));
             if (aurora && chkOval.IsChecked == true) DrawOval();
             StringBuilder sb = new StringBuilder();
             if (double.IsNaN(aLat)) impossible = Lang.T("Manca la stazione A: imposta il locator della stazione in alto o scrivilo nella casella Stazione A.");
-            else if (cmbMode.SelectedIndex == 1) Iso(sb);
-            else Scia(sb);
+            else if (cmbMode.SelectedIndex == 1) { if (aurora) Iso(sb); else IsoAtlas(sb); }
+            else { if (aurora) Scia(sb); else SciaAtlas(sb); }
             if (aurora && impossible == null) AuroraInfo(sb);
             if (aurora && impossible == null && chkAuSpots.IsChecked == true) AuroraSpots(sb);
             if (impossible != null)
@@ -534,6 +545,308 @@ namespace ELA
             sb.AppendLine(Lang.T("Cerchio verde: orizzonte delle stazioni alla quota dello strato; cerchio rosso: zona da cui il punto di riflessione è visibile."));
         }
 
+        // ---------------------------------------------------------------- F.A.I. come l'atlante FAI Europa (18/12/2026)
+        // Scia della coppia: luogo alfa1+alfa2 = 180 gradi a 110 km (spesso), 100 km e 120 km, linee di scarto +-1 e +-3 gradi,
+        // fasce |scarto| < 0,5 / 1,5 / 3 gradi, limite di visibilita'; scatter point consigliato tra i punti entro 1,5 gradi.
+        FaiAtlas.Grid g100, g110, g120;
+        string gridKey = "";
+
+        void PairGrids()
+        {
+            string k = aLat + "|" + aLon + "|" + bLat + "|" + bLon + "|" + Ui.V(numElev) + "|" + Igrf.Epoch + "|" + Igrf.Loaded;
+            if (k == gridKey && g110 != null) return;
+            double minEl = Ui.V(numElev);
+            g100 = FaiAtlas.PairGrid(aLat, aLon, bLat, bLon, 100, 0.2, minEl);
+            g110 = FaiAtlas.PairGrid(aLat, aLon, bLat, bLon, 110, 0.2, minEl);
+            g120 = FaiAtlas.PairGrid(aLat, aLon, bLat, bLon, 120, 0.2, minEl);
+            gridKey = k;
+        }
+
+        void AtlasLegend()
+        {
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("luogo α1+α2 = 180° a 110 km"), FaiAtlas.Rosso));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("stesso luogo a 100 km (tratteggio)"), Color.FromRgb(37, 99, 235)));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("stesso luogo a 120 km (tratteggio)"), Color.FromRgb(5, 150, 105)));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("scarto ±1° (tratteggio), linee sottili ±3°"), Color.FromArgb(204, FaiAtlas.Rosso.R, FaiAtlas.Rosso.G, FaiAtlas.Rosso.B)));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("fascia |scarto| < 0,5° · 1,5° · 3°"), Color.FromArgb(89, FaiAtlas.Rosso.R, FaiAtlas.Rosso.G, FaiAtlas.Rosso.B)));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("limite di visibilità da una delle due stazioni"), Color.FromRgb(100, 116, 139)));
+        }
+
+        // angoli tra raggio e campo nel punto (lat, lon) a 110 km o alla quota scelta: alfa1, alfa2, somma, scarto
+        void AngleLines(StringBuilder sb, double la, double lo, double h)
+        {
+            Geo.V3 s = FaiAtlas.P(la, lo, h), b = FaiAtlas.B(la, lo, h);
+            double a1 = FaiAtlas.Alpha(FaiAtlas.C(s, b, FaiAtlas.P(aLat, aLon, 0)));
+            sb.AppendLine(Lang.F("  α1 ({0}) = {1:F1}°", aName, a1));
+            if (double.IsNaN(bLat)) return;
+            double a2 = FaiAtlas.Alpha(FaiAtlas.C(s, b, FaiAtlas.P(bLat, bLon, 0))), sc = a1 + a2 - 180;
+            string v = Math.Abs(sc) < FaiAtlas.Tol ? Lang.T("coerente (entro 1,5°, tolleranza dell'atlante)") : Math.Abs(sc) < 3 ? Lang.T("da verificare (entro 3°)") : Lang.T("non coerente (oltre 3°)");
+            sb.AppendLine(Lang.F("  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}", bName, a2, a1 + a2, sc, v));
+        }
+
+        void SciaAtlas(StringBuilder sb)
+        {
+            StationMarks();
+            if (double.IsNaN(bLat)) { sb.AppendLine(Lang.T("Imposta la stazione B (nominativo, locator o clic sulla mappa).")); return; }
+            double h = H, minEl = Ui.V(numElev);
+            PairGrids();
+            // alla quota scelta (se non e' 100/110/120 km) il luogo principale si ricalcola a quella quota
+            FaiAtlas.Grid gh = Math.Abs(h - 110) < 0.01 ? g110 : Math.Abs(h - 100) < 0.01 ? g100 : Math.Abs(h - 120) < 0.01 ? g120 : FaiAtlas.PairGrid(aLat, aLon, bLat, bLon, h, 0.2, minEl);
+            FaiAtlas.DrawPair(g100, g110, g120, minEl, map.Cells, map.Lines);
+            LastBest = null;
+            // "furbata" dell'autore (18/12/2026): il punto della scia piu' congruente e' anche quello per cui passano piu' spot F.A.I.
+            // recenti delle altre coppie (scarto entro 1,5 gradi); su quel punto si proiettano le linee a terra
+            List<Spot> oth = new List<Spot>();
+            foreach (Spot x in SpotStore.Recent(Filters.FaiMinutes, q => q.HasBoth && Filters.IsFaiSpot(q)))
+            {
+                if (Geo.DistanceKmFast(x.LatS, x.LonS, aLat, aLon) < 20 && Geo.DistanceKmFast(x.LatD, x.LonD, bLat, bLon) < 20) continue;
+                if (Geo.DistanceKmFast(x.LatS, x.LonS, bLat, bLon) < 20 && Geo.DistanceKmFast(x.LatD, x.LonD, aLat, aLon) < 20) continue;
+                oth.Add(x);
+                if (oth.Count >= 40) break;
+            }
+            int bestCount = 0;
+            PerpPoint best = null; double bestScore = double.MaxValue; int n = 0;
+            for (int y = 0; y < gh.Ny; y++)
+                for (int x = 0; x < gh.Nx; x++)
+                {
+                    double f = gh.V(y, x);
+                    if (double.IsNaN(f) || Math.Abs(f) > FaiAtlas.Tol) continue;
+                    double la = gh.La0 + y * gh.St, lo = gh.Lo0 + x * gh.St;
+                    double dA = Geo.DistanceKmFast(aLat, aLon, la, lo), dB = Geo.DistanceKmFast(bLat, bLon, la, lo);
+                    PerpPoint p = new PerpPoint { Lat = la, Lon = Geo.Norm180(lo), DistKm = dA, Az = Geo.Bearing(aLat, aLon, la, lo), Elev = gh.Ea[y * gh.Nx + x], Off = Math.Abs(f) };
+                    Geo.V3 s = FaiAtlas.P(la, lo, h);
+                    qtf.Add(p.Az, p.Elev, Geo.Bearing(bLat, bLon, la, lo), FaiAtlas.El(FaiAtlas.P(bLat, bLon, 0), s), p.Off);
+                    double score = (p.Off <= 0.5 ? 0 : 100 + p.Off * 10) + (dA * dA + dB * dB) / 1e6;
+                    int cnt = 0;
+                    if (oth.Count > 0)
+                    {
+                        Geo.V3 bv = FaiAtlas.B(la, lo, h);
+                        foreach (Spot o in oth)
+                        {
+                            Geo.V3 p1 = FaiAtlas.P(o.LatS, o.LonS, 0), p2 = FaiAtlas.P(o.LatD, o.LonD, 0);
+                            if (FaiAtlas.El(p1, s) <= minEl || FaiAtlas.El(p2, s) <= minEl) continue;
+                            if (Math.Abs(FaiAtlas.C(s, bv, p1) + FaiAtlas.C(s, bv, p2)) < FaiAtlas.Tol) cnt++;
+                        }
+                        score -= 1000 * cnt;
+                    }
+                    if (score < bestScore) { bestScore = score; best = p; bestCount = cnt; }
+                    n++;
+                }
+            AtlasLegend();
+            double dAB = Geo.DistanceKm(aLat, aLon, bLat, bLon);
+            sb.AppendLine(Lang.F("Scia degli scatter point possibili {0} - {1} ({2:F0} km), quota {3:F0} km", aName, bName, dAB, h));
+            sb.AppendLine(Lang.F("Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.", Math.Floor(Igrf.Epoch)));
+            sb.AppendLine(Lang.F("Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.", n, minEl));
+            if (best == null)
+            {
+                impossible = Lang.F("Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.", h, aName, bName);
+                return;
+            }
+            LastBest = best;
+            double dBb = Geo.DistanceKm(bLat, bLon, best.Lat, best.Lon);
+            best.DistKm = Geo.DistanceKm(aLat, aLon, best.Lat, best.Lon);
+            Geo.V3 sb0 = FaiAtlas.P(best.Lat, best.Lon, h);
+            double elB = FaiAtlas.El(FaiAtlas.P(bLat, bLon, 0), sb0);
+            sb.AppendLine();
+            sb.AppendLine(Lang.T("Scatter point più probabile (deviazione minima e tratta più corta):"));
+            sb.AppendLine(Lang.F("  {0}  ({1:F2}°, {2:F2}°)  deviazione {3:F2}°", Geo.LatLonToLoc(best.Lat, best.Lon, 6), best.Lat, best.Lon, best.Off));
+            sb.AppendLine(Lang.F("  {0}: QTF {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km", aName, best.Az, best.Elev, best.DistKm));
+            sb.AppendLine(Lang.F("  {0}: QTF {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km", bName, Geo.Bearing(bLat, bLon, best.Lat, best.Lon), elB, dBb));
+            AngleLines(sb, best.Lat, best.Lon, h);
+            sb.AppendLine(Lang.F("  Inclinazione magnetica nel punto: {0:F1}°", Geo.InclinationDeg(best.Lat, best.Lon)));
+            if (oth.Count > 0) sb.AppendLine(Lang.F("  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).", bestCount, oth.Count));
+            // linee a terra dal punto piu' congruente (come la scheda QSO dell'atlante, ma con il punto scelto dal programma)
+            bool k9 = cmbIso.SelectedIndex == 1;
+            Ground(best.Lat, best.Lon, h, minEl, k9, FaiAtlas.C(sb0, FaiAtlas.B(best.Lat, best.Lon, h), FaiAtlas.P(aLat, aLon, 0)));
+            sb.AppendLine(k9 ? Lang.T("  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.") : Lang.T("  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°."));
+            map.Markers.Add(new MapMarker { Lat = best.Lat, Lon = best.Lon, Radius = 9, Fill = Pal.Yellow, Ring = true, Label = Geo.LatLonToLoc(best.Lat, best.Lon, 4), LabelColor = Pal.Yellow });
+            map.Lines.Add(MapView.GreatCircle(aLat, aLon, best.Lat, best.Lon, Pal.Yellow, 1.2, true));
+            map.Lines.Add(MapView.GreatCircle(bLat, bLon, best.Lat, best.Lon, Pal.Yellow, 1.2, true));
+            map.Info.Add(Lang.F("{0}: QTF {1:F0}°  el {2:F0}°", aName, best.Az, best.Elev));
+            map.Info.Add(Lang.F("{0}: QTF {1:F0}°  el {2:F0}°", bName, Geo.Bearing(bLat, bLon, best.Lat, best.Lon), elB));
+            foreach (string[] k in KnownSp)
+            {
+                double la = double.Parse(k[1], CultureInfo.InvariantCulture), lo = double.Parse(k[2], CultureInfo.InvariantCulture);
+                double bestD = double.MaxValue;
+                for (int y = 0; y < gh.Ny; y++)
+                    for (int x = 0; x < gh.Nx; x++)
+                    {
+                        double f = gh.V(y, x);
+                        if (double.IsNaN(f) || Math.Abs(f) > FaiAtlas.Tol) continue;
+                        bestD = Math.Min(bestD, Geo.DistanceKmFast(la, lo, gh.La0 + y * gh.St, gh.Lo0 + x * gh.St));
+                    }
+                if (bestD < 150) sb.AppendLine(Lang.F("  La scia passa a {0:F0} km dallo scatter noto {1}.", bestD, k[0]));
+            }
+            sb.AppendLine();
+            sb.AppendLine(Lang.T("Riquadro in alto a destra: QTF ed elevazione verso ogni punto della scia, rosso = A, verde = B (più intenso = deviazione minore)."));
+            sb.AppendLine(Lang.T("Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto."));
+            map.LegendTitle = Lang.T("Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)");
+        }
+
+        // Linee a terra da un punto di diffusione, fino a +-20 gradi.
+        //  0: isoflection loci di K9SE (SE-PROP, FLD-ALGN; Kneisel, QST gennaio 1982, fig. 4): curve di uguale angolo c(G) dal punto;
+        //     una stazione sulla linea +x collega una stazione sulla linea -x, dall'altra parte della linea nera 0°;
+        //     la linea rossa spessa e' quella dei corrispondenti della stazione A (c(G) = -c(A)).
+        //  1: scarto per la stazione A come l'atlante: dove deve stare il corrispondente perche' alfa(A) + alfa(G) - 180 valga il livello.
+        static readonly double[] IsoLv = { 1, 2, 3, 4, 5, 10, 15, 20 };
+        static Color PairColor(int i)
+        {
+            Color[] c = { Color.FromRgb(220, 38, 38), Color.FromRgb(249, 115, 22), Color.FromRgb(202, 138, 4), Color.FromRgb(22, 163, 74), Color.FromRgb(8, 145, 178), Color.FromRgb(37, 99, 235), Color.FromRgb(124, 58, 237), Color.FromRgb(219, 39, 119) };
+            return c[Math.Max(0, Math.Min(c.Length - 1, i))];
+        }
+        // colori dell'atlante per -5..+5, prolungati fino a +-20
+        static Color SignColor(double lev)
+        {
+            switch ((int)lev)
+            {
+                case -20: return Color.FromRgb(68, 64, 60);
+                case -15: return Color.FromRgb(120, 53, 15);
+                case -10: return Color.FromRgb(146, 64, 14);
+                case -5: return Color.FromRgb(127, 29, 29);
+                case -4: return Color.FromRgb(220, 38, 38);
+                case -3: return Color.FromRgb(249, 115, 22);
+                case -2: return Color.FromRgb(234, 179, 8);
+                case -1: return Color.FromRgb(132, 204, 22);
+                case 1: return Color.FromRgb(6, 182, 212);
+                case 2: return Color.FromRgb(59, 130, 246);
+                case 3: return Color.FromRgb(99, 102, 241);
+                case 4: return Color.FromRgb(168, 85, 247);
+                case 5: return Color.FromRgb(219, 39, 119);
+                case 10: return Color.FromRgb(157, 23, 77);
+                case 15: return Color.FromRgb(131, 24, 67);
+                default: return Color.FromRgb(80, 7, 36);
+            }
+        }
+        static Color Vis(Color c, bool light) { return light ? c : Color.FromRgb((byte)((c.R + 255) / 2), (byte)((c.G + 255) / 2), (byte)((c.B + 255) / 2)); }
+
+        // linee a terra dal punto di diffusione (sLat, sLon, quota h): scarto per A (atlante) o isoflection loci (K9SE), fino a +-20 gradi
+        void Ground(double sLat, double sLon, double h, double minEl, bool k9, double cA)
+        {
+            double spLat = sLat, spLon = sLon;
+            Geo.V3 sp = FaiAtlas.P(sLat, sLon, h), b = FaiAtlas.B(sLat, sLon, h);
+            double hr = Geo.HalfHopKm(minEl, h);
+            // griglia al suolo dove il punto e' visibile: c(G) (K9SE) oppure scarto alfa(A) + alfa(G) - 180 (atlante)
+            double dl = hr / 111.0, cl = Math.Max(0.15, Math.Cos(spLat * Geo.D2R)), dlo = dl / cl;
+            double st = 0.12;
+            int ny = (int)(2 * dl / st) + 2, nx = (int)(2 * dlo / st) + 2;
+            double la0 = spLat - dl, lo0 = spLon - dlo;
+            double[] F = new double[nx * ny];
+            for (int y = 0; y < ny; y++)
+                for (int x = 0; x < nx; x++)
+                {
+                    double la = la0 + y * st, lo = lo0 + x * st;
+                    if (la > 89 || la < -89) { F[y * nx + x] = double.NaN; continue; }
+                    Geo.V3 g = FaiAtlas.P(la, lo, 0);
+                    if (FaiAtlas.El(g, sp) <= minEl) { F[y * nx + x] = double.NaN; continue; }
+                    double cG = FaiAtlas.C(sp, b, g);
+                    F[y * nx + x] = k9 ? cG : -(cA + cG);
+                }
+            bool light = Themes.Light;
+            Color zero = light ? Colors.Black : Colors.White;
+            List<MapLine> ll = new List<MapLine>();
+            FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], 0, zero, 3, false, ll);
+            for (int i = 0; i < IsoLv.Length; i++)
+                foreach (double lev in new[] { IsoLv[i], -IsoLv[i] })
+                {
+                    Color c = Vis(k9 ? PairColor(i) : SignColor(-lev), light);   // atlante: stessa posizione, stesso colore
+                    int before = ll.Count;
+                    FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], lev, c, IsoLv[i] >= 10 ? 1.3 : 1.7, IsoLv[i] >= 10, ll);
+                    if (ll.Count > before)
+                    {
+                        MapLine m = ll[before + (ll.Count - before) / 3];
+                        map.Markers.Add(new MapMarker { Lat = m.Pts[0].Y, Lon = m.Pts[0].X, Radius = 0.1, Fill = c, Stroke = c, Label = lev.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "°", LabelColor = c });
+                    }
+                }
+            // K9SE: linea dei corrispondenti di A (c(G) = -c(A)), come la linea bianca di SE-PROP
+            if (k9) FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], -cA, Pal.Red, 4, false, ll);
+            map.Lines.AddRange(ll);
+            map.Legend.Add(new KeyValuePair<string, Color>("0°", zero));
+            for (int i = 0; i < IsoLv.Length; i++)
+            {
+                if (k9) map.Legend.Add(new KeyValuePair<string, Color>("±" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(PairColor(i), light)));
+                else
+                {
+                    map.Legend.Add(new KeyValuePair<string, Color>("−" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(SignColor(IsoLv[i]), light)));
+                    map.Legend.Add(new KeyValuePair<string, Color>("+" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(SignColor(-IsoLv[i]), light)));
+                }
+            }
+            if (k9) map.Legend.Add(new KeyValuePair<string, Color>(Lang.F("corrispondenti di {0}", aName), Pal.Red));
+            map.LegendTitle = k9 ? Lang.T("Isoflection loci (K9SE): angolo dal punto di diffusione") : Lang.F("Scarto α1+α2−180° per {0} (atlante)", aName);
+
+        }
+
+        void IsoAtlas(StringBuilder sb)
+        {
+            StationMarks();
+            double h = H, minEl = Ui.V(numElev);
+            if (double.IsNaN(spLat))
+            {
+                sb.AppendLine(Lang.T("Clic sinistro sulla mappa per scegliere il punto di riflessione da verificare, oppure \"Verifica il punto consigliato\"."));
+                return;
+            }
+            Geo.V3 sp = FaiAtlas.P(spLat, spLon, h), b = FaiAtlas.B(spLat, spLon, h);
+            Geo.V3 pa = FaiAtlas.P(aLat, aLon, 0);
+            double cA = FaiAtlas.C(sp, b, pa), eA = FaiAtlas.El(pa, sp);
+            double dA = Geo.DistanceKm(aLat, aLon, spLat, spLon), azA = Geo.Bearing(aLat, aLon, spLat, spLon);
+            if (eA <= minEl) { impossible = Lang.F("Il punto di riflessione {0} è sotto l'orizzonte di {1} alla quota di {2:F0} km (elevazione {3:F1}°).", Geo.LatLonToLoc(spLat, spLon, 6), aName, h, eA); return; }
+            double eB = double.NaN, azB = double.NaN, dB = double.NaN;
+            if (!double.IsNaN(bLat))
+            {
+                Geo.V3 pb = FaiAtlas.P(bLat, bLon, 0);
+                eB = FaiAtlas.El(pb, sp); azB = Geo.Bearing(bLat, bLon, spLat, spLon); dB = Geo.DistanceKm(bLat, bLon, spLat, spLon);
+                if (eB <= minEl) { impossible = Lang.F("Il punto di riflessione {0} è sotto l'orizzonte di {1} alla quota di {2:F0} km (elevazione {3:F1}°).", Geo.LatLonToLoc(spLat, spLon, 6), bName, h, eB); return; }
+                // come la vista del giorno dell'atlante: luogo e fasce della coppia A-B sotto le linee a terra
+                PairGrids();
+                FaiAtlas.DrawPair(g100, g110, g120, minEl, map.Cells, map.Lines);
+            }
+            double hr = Geo.HalfHopKm(minEl, h);
+            map.Lines.Add(MapView.Circle(spLat, spLon, hr, Pal.Red, 1.2));
+
+            bool k9 = cmbIso.SelectedIndex == 1;
+            Ground(spLat, spLon, h, minEl, k9, cA);
+            map.Markers.Add(new MapMarker { Lat = spLat, Lon = spLon, Radius = 10, Fill = Pal.Red, Ring = true, Label = Geo.LatLonToLoc(spLat, spLon, 6), LabelColor = Pal.Red });
+            map.Lines.Add(MapView.GreatCircle(aLat, aLon, spLat, spLon, Pal.Yellow, 1.4, true));
+            if (!double.IsNaN(bLat)) map.Lines.Add(MapView.GreatCircle(bLat, bLon, spLat, spLon, Pal.Yellow, 1.4, true));
+            map.Info.Add(Lang.F("{0}: azimut {1:F0}°  elevazione {2:F0}°", aName, azA, eA));
+            if (!double.IsNaN(bLat)) map.Info.Add(Lang.F("{0}: azimut {1:F0}°  elevazione {2:F0}°", bName, azB, eB));
+            sb.AppendLine(Lang.F("Punto di riflessione {0} ({1:F2}°, {2:F2}°) a {3:F0} km di quota", Geo.LatLonToLoc(spLat, spLon, 6), spLat, spLon, h));
+            sb.AppendLine(Lang.F("Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.", Math.Floor(Igrf.Epoch)));
+            sb.AppendLine(Lang.F("{0}: azimut {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km", aName, azA, eA, dA));
+            if (!double.IsNaN(bLat)) sb.AppendLine(Lang.F("{0}: azimut {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km", bName, azB, eB, dB));
+            sb.AppendLine(Lang.T("Angoli tra raggio e campo B nel punto:"));
+            AngleLines(sb, spLat, spLon, h);
+            List<Spot> fs = SpotStore.Recent(Filters.FaiMinutes, x => x.HasBoth && Filters.IsFaiSpot(x));
+            if (fs.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine(Lang.F("Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):", Geo.LatLonToLoc(spLat, spLon, 4)));
+                sb.AppendLine("  UTC    QSO                     α1      α2      α1+α2    " + Lang.T("scarto"));
+                int nr = 0;
+                foreach (Spot x in fs)
+                {
+                    if (nr++ >= 25) break;
+                    Geo.V3 p1 = FaiAtlas.P(x.LatS, x.LonS, 0), p2 = FaiAtlas.P(x.LatD, x.LonD, 0);
+                    string qso = (x.Spotter + "–" + x.DxCall).PadRight(22);
+                    if (FaiAtlas.El(p1, sp) <= minEl || FaiAtlas.El(p2, sp) <= minEl) { sb.AppendLine("  " + x.Utc.ToString("HH:mm", CultureInfo.InvariantCulture) + "  " + qso + "  " + Lang.T("punto sotto l'orizzonte di una delle due stazioni")); continue; }
+                    double x1 = FaiAtlas.Alpha(FaiAtlas.C(sp, b, p1)), x2 = FaiAtlas.Alpha(FaiAtlas.C(sp, b, p2)), sc = x1 + x2 - 180;
+                    string mark = Math.Abs(sc) < FaiAtlas.Tol ? "" : Math.Abs(sc) < 3 ? "  ?" : "  ✗";
+                    sb.AppendLine(string.Format(CultureInfo.CurrentCulture, "  {0}  {1}  {2,5:F1}°  {3,5:F1}°  {4,6:F1}°  {5,6:+0.0;-0.0;0.0}°{6}", x.Utc.ToString("HH:mm", CultureInfo.InvariantCulture), qso, x1, x2, x1 + x2, sc, mark));
+                }
+                sb.AppendLine(Lang.T("  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°)."));
+            }
+            if (!double.IsNaN(bLat) && LastBest != null) sb.AppendLine(Lang.F("Scatter point consigliato dal programma: {0} (deviazione {1:F2}°), a {2:F0} km da questo punto.", Geo.LatLonToLoc(LastBest.Lat, LastBest.Lon, 6), LastBest.Off, Geo.DistanceKm(LastBest.Lat, LastBest.Lon, spLat, spLon)));
+            if (double.IsNaN(bLat)) sb.AppendLine(Lang.T("Imposta la stazione B (o clic destro sulla mappa) per il verdetto sulla coppia."));
+            sb.AppendLine(Lang.F("Inclinazione magnetica nel punto: {0:F1}°", Geo.InclinationDeg(spLat, spLon)));
+            sb.AppendLine();
+            if (k9) sb.AppendLine(Lang.T("Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A."));
+            else
+            {
+                sb.AppendLine(Lang.T("Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°."));
+                sb.AppendLine(Lang.T("Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto)."));
+            }
+            sb.AppendLine(Lang.T("Cerchio verde: orizzonte delle stazioni alla quota dello strato; cerchio rosso: zona da cui il punto di riflessione è visibile."));
+        }
+
         // ---------------------------------------------------------------- aurora
         // ovale OVATION sfumato: interpolazione bilineare su celle di 0,5 gradi
         void DrawOval()
@@ -713,7 +1026,7 @@ namespace ELA
         // distanze tipiche 250-1300 km, eccezionali 2000 km; Doppler fino a 2 kHz in 144 MHz; 50 MHz favorito.
         // [34] K7CW: in aurora FT8 spesso non decodifica, meglio CW/SSB o Q65 con sottomodi larghi; [61] PE1ITR: Q65-30D
         // decodificato in 144 MHz l'11 maggio 2024, segnali quasi invisibili sul waterfall di WSJT-X, serve RIT o split.
-        double Tol { get { return aurora ? 3.0 : 2.5; } }
+        double Tol { get { return aurora ? 3.0 : FaiAtlas.Tol; } }
         public const double AuMinRangeKm = 370, AuMaxRangeKm = 1100, AuMaxKm = 2000;
         bool InAuRange(PerpPoint p, double bLa, double bLo)
         {

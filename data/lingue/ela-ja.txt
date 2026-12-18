@@ -1125,3 +1125,39 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: Es の確率 {1:F0}% {2}
 Es adesso	現在 Es あり
 probabilità di Es {0} (sperimentale)	Es の確率 {0}（実験的）
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = 要確認（偏差 1.5°〜3°）、✗ = 不整合（3° 超）。
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  Scatter trail で最も整合する点から投影した地上線（K9SE の isoflection loci）。
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  Scatter trail で最も整合する点から投影した地上線（局 A に対する偏差）：B は 0° の線上にあります。
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  この点には他のペアの最近の F.A.I. スポット {1} 件のうち {0} 件も通ります（偏差 1.5° 以内）。
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°、合計 {2:F1}°、偏差 {3:+0.0;-0.0;0.0}°：{4}
+Angoli tra raggio e campo B nel punto:	その点での電波と磁場 B のなす角：
+Anno del campo IGRF	IGRF 磁場の年
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	FAI ヨーロッパ・アトラスと同じ計算：半径 6371 km の球形地球、その点での {0:F0} 年の IGRF-14 磁場（次数 13）、条件 α1 + α2 = 180°（K9SE/K4GFG）、許容 1.5°。
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	Scatter trail 上の点を左クリック：その点からの地上線（isoflection loci）。
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	色は FAI ヨーロッパ・アトラスの同じ位置と同じです。ラベルの偏差は角度表と同じ符号です（アトラスでは線のラベルの符号が逆です）。
+IGRF-14 dell'anno {0:F0}	{0:F0} 年の IGRF-14
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci（K9SE）：散乱点からの角度
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A.	Isoflection loci（K9SE、SE-PROP と FLD-ALGN；Kneisel、QST 1982 年 1 月）：点からの反射角が等しい線、0 から ±20° まで。+x の線上の局は、0° の線の反対側にある −x の線上の局と交信できます。太い赤線は A の交信相手の位置です。
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE（点からの角度、0…±20°）
+Linee a terra	地上線
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	散乱点の軌跡と地上線（FAI ヨーロッパ・アトラスと同じ）
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	モデルでは、高度 {0:F0} km で両局（{1} と {2}）から見える点のうち、条件 α1 + α2 = 180° を 1.5° 以内で満たす点はありません。
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	1.5° 以内の軌跡の点（間隔 0.2°）：{0}。両局とも仰角 {1:F1}° 以上でその点が見えます。
+Scarto per la stazione A (atlante, ±1…±20°)	局 A に対する偏差（アトラス、±1…±20°）
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	局 A に対する偏差（アトラスと同じ）：偏差 α1 + α2 − 180° が表示の値になるために相手局がいるべき場所、−20° から +20° まで。点が正しければ相手局は 0° の線上に来ます。
+Scarto α1+α2−180° per {0} (atlante)	{0} に対する偏差 α1+α2−180°（アトラス）
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	点 {0} での F.A.I. スポット（α = 電波と磁場 B のなす角、偏差 = α1 + α2 − 180°）：
+Terra sferica (atlante FAI)	球形地球（FAI アトラス）
+coerente (entro 1,5°, tolleranza dell'atlante)	整合（1.5° 以内、アトラスの許容）
+corrispondenti di {0}	{0} の交信相手
+da verificare (entro 3°)	要確認（3° 以内）
+fascia |scarto| < 0,5° · 1,5° · 3°	帯 |偏差| < 0.5° · 1.5° · 3°
+limite di visibilità da una delle due stazioni	2 局のうち一方からの可視限界
+luogo α1+α2 = 180° a 110 km	軌跡 α1+α2 = 180°（110 km）
+non coerente (oltre 3°)	不整合（3° 超）
+punto sotto l'orizzonte di una delle due stazioni	2 局のうち一方の地平線より下の点
+scarto	偏差
+scarto ±1° (tratteggio), linee sottili ±3°	偏差 ±1°（破線）、細線 ±3°
+stesso luogo a 100 km (tratteggio)	同じ軌跡（100 km、破線）
+stesso luogo a 120 km (tratteggio)	同じ軌跡（120 km、破線）

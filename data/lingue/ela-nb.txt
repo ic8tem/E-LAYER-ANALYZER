@@ -1124,3 +1124,39 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: Es-sannsynlighet {1:F0} % {2}
 Es adesso	Es nå
 probabilità di Es {0} (sperimentale)	Es-sannsynlighet {0} (eksperimentell)
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = må kontrolleres (avvik mellom 1,5° og 3°); ✗ = ikke konsistent (over 3°).
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  Bakkelinjer (K9SEs isoflection loci) projisert fra det mest konsistente punktet på Scatter trail.
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  Bakkelinjer (avvik for stasjon A) projisert fra det mest konsistente punktet på Scatter trail: B ligger på 0°-linjen.
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  Gjennom dette punktet går også {0} av {1} nye F.A.I.-spotter fra andre par (avvik under 1,5°).
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°, sum {2:F1}°, avvik {3:+0.0;-0.0;0.0}°: {4}
+Angoli tra raggio e campo B nel punto:	Vinkler mellom stråle og felt B i punktet:
+Anno del campo IGRF	År for IGRF-feltet
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	Beregnet som FAI-atlaset Europa: sfærisk jord på 6371 km, IGRF-14-felt (grad 13) for år {0:F0} i punktet, betingelse α1 + α2 = 180° (K9SE/K4GFG), toleranse 1,5°.
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	Venstreklikk på et punkt på Scatter trail: bakkelinjer (isoflection loci) fra det punktet.
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	Farger som FAI-atlaset Europa på samme sted; etikettene gir avviket med samme fortegn som vinkeltabellen (i atlaset har linjeetiketten motsatt fortegn).
+IGRF-14 dell'anno {0:F0}	IGRF-14 for år {0:F0}
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci (K9SE): vinkel fra spredningspunktet
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A.	Isoflection loci (K9SE, SE-PROP og FLD-ALGN; Kneisel, QST januar 1982): linjer med lik refleksjonsvinkel fra punktet, fra 0 til ±20°. En stasjon på linjen +x kjører en stasjon på linjen −x, på andre siden av 0°-linjen; den tykke røde linjen viser hvor As motstasjoner er.
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE (vinkel fra punktet, 0…±20°)
+Linee a terra	Bakkelinjer
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	Spredningspunktenes sted og bakkelinjer (som FAI-atlaset Europa)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	Ifølge modellen oppfyller ingen punkter i {0:F0} km høyde, sett fra begge stasjonene ({1} og {2}), betingelsen α1 + α2 = 180° innen 1,5°.
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	Stedets punkter innen 1,5° (steg 0,2°): {0}; begge stasjonene ser punktet over {1:F1}° elevasjon.
+Scarto per la stazione A (atlante, ±1…±20°)	Avvik for stasjon A (atlas, ±1…±20°)
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	Avvik for stasjon A (som atlaset): hvor motstasjonen må være for at avviket α1 + α2 − 180° skal få angitt nivå, fra −20° til +20°; er punktet riktig, havner motstasjonene på 0°-linjen.
+Scarto α1+α2−180° per {0} (atlante)	Avvik α1+α2−180° for {0} (atlas)
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	F.A.I.-spotter i punktet {0} (α = vinkel mellom stråle og felt B; avvik = α1 + α2 − 180°):
+Terra sferica (atlante FAI)	Sfærisk jord (FAI-atlas)
+coerente (entro 1,5°, tolleranza dell'atlante)	konsistent (under 1,5°, atlasets toleranse)
+corrispondenti di {0}	motstasjoner til {0}
+da verificare (entro 3°)	må kontrolleres (under 3°)
+fascia |scarto| < 0,5° · 1,5° · 3°	bånd |avvik| < 0,5° · 1,5° · 3°
+limite di visibilità da una delle due stazioni	siktgrense fra en av de to stasjonene
+luogo α1+α2 = 180° a 110 km	sted α1+α2 = 180° på 110 km
+non coerente (oltre 3°)	ikke konsistent (over 3°)
+punto sotto l'orizzonte di una delle due stazioni	punktet under horisonten for en av de to stasjonene
+scarto	avvik
+scarto ±1° (tratteggio), linee sottili ±3°	avvik ±1° (stiplet), tynne linjer ±3°
+stesso luogo a 100 km (tratteggio)	samme sted på 100 km (stiplet)
+stesso luogo a 120 km (tratteggio)	samme sted på 120 km (stiplet)

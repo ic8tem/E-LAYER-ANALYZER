@@ -1125,3 +1125,39 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: احتمال Es {1:F0}% {2}
 Es adesso	Es الآن
 probabilità di Es {0} (sperimentale)	احتمال Es {0} (تجريبي)
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = يحتاج إلى تحقق (انحراف بين 1.5° و3°)؛ ✗ = غير متسق (أكثر من 3°).
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  خطوط أرضية (isoflection loci لـ K9SE) مُسقطة من أكثر نقاط Scatter trail اتساقًا.
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  خطوط أرضية (الانحراف للمحطة A) مُسقطة من أكثر نقاط Scatter trail اتساقًا: تقع B على خط 0°.
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  تمر بهذه النقطة أيضًا {0} من {1} من بلاغات F.A.I. الحديثة لأزواج أخرى (انحراف أقل من 1.5°).
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°، المجموع {2:F1}°، الانحراف {3:+0.0;-0.0;0.0}°: {4}
+Angoli tra raggio e campo B nel punto:	الزوايا بين الشعاع والمجال B عند النقطة:
+Anno del campo IGRF	سنة مجال IGRF
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	حساب مثل أطلس FAI لأوروبا: أرض كروية نصف قطرها 6371 km، مجال IGRF-14 (الدرجة 13) لسنة {0:F0} عند النقطة، الشرط α1 + α2 = 180° (K9SE/K4GFG)، التسامح 1.5°.
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	نقرة يسرى على نقطة من Scatter trail: خطوط أرضية (isoflection loci) من تلك النقطة.
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	الألوان كما في أطلس FAI لأوروبا في الموضع نفسه؛ تعطي التسميات الانحراف بالإشارة نفسها لجدول الزوايا (في الأطلس تحمل تسمية الخط الإشارة المعاكسة).
+IGRF-14 dell'anno {0:F0}	IGRF-14 لسنة {0:F0}
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci (K9SE): الزاوية من نقطة التشتت
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A.	Isoflection loci (K9SE وSE-PROP وFLD-ALGN؛ Kneisel، QST يناير 1982): خطوط زاوية انعكاس متساوية من النقطة، من 0 إلى ±20°. تتصل محطة على الخط +x بمحطة على الخط −x في الجانب الآخر من خط 0°؛ يبين الخط الأحمر السميك مواضع مراسلي A.
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE (الزاوية من النقطة، 0…±20°)
+Linee a terra	خطوط أرضية
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	المحل الهندسي لنقاط التشتت والخطوط الأرضية (كما في أطلس FAI لأوروبا)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	وفق النموذج لا توجد نقطة على ارتفاع {0:F0} km تراها المحطتان ({1} و{2}) تحقق الشرط α1 + α2 = 180° ضمن 1.5°.
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	نقاط المحل ضمن 1.5° (خطوة 0.2°): {0}؛ ترى المحطتان النقطة فوق ارتفاع زاوي {1:F1}°.
+Scarto per la stazione A (atlante, ±1…±20°)	الانحراف للمحطة A (أطلس، ±1…±20°)
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	الانحراف للمحطة A (كما في الأطلس): أين يجب أن يكون المراسل ليساوي الانحراف α1 + α2 − 180° المستوى المبين، من −20° إلى +20°؛ إن كانت النقطة صحيحة يقع المراسلون على خط 0°.
+Scarto α1+α2−180° per {0} (atlante)	الانحراف α1+α2−180° لـ {0} (أطلس)
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	بلاغات F.A.I. عند النقطة {0} (α = الزاوية بين الشعاع والمجال B؛ الانحراف = α1 + α2 − 180°):
+Terra sferica (atlante FAI)	أرض كروية (أطلس FAI)
+coerente (entro 1,5°, tolleranza dell'atlante)	متسق (أقل من 1.5°، تسامح الأطلس)
+corrispondenti di {0}	مراسلو {0}
+da verificare (entro 3°)	يحتاج إلى تحقق (أقل من 3°)
+fascia |scarto| < 0,5° · 1,5° · 3°	شريط |الانحراف| < 0.5° · 1.5° · 3°
+limite di visibilità da una delle due stazioni	حد الرؤية من إحدى المحطتين
+luogo α1+α2 = 180° a 110 km	المحل α1+α2 = 180° على 110 km
+non coerente (oltre 3°)	غير متسق (أكثر من 3°)
+punto sotto l'orizzonte di una delle due stazioni	النقطة تحت أفق إحدى المحطتين
+scarto	الانحراف
+scarto ±1° (tratteggio), linee sottili ±3°	الانحراف ±1° (متقطع)، خطوط رفيعة ±3°
+stesso luogo a 100 km (tratteggio)	المحل نفسه على 100 km (متقطع)
+stesso luogo a 120 km (tratteggio)	المحل نفسه على 120 km (متقطع)

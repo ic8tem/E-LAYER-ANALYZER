@@ -1,5 +1,5 @@
 TITLE|Brukerhåndbok for E-LAYER ANALYZER
-SUB|Utførlig brukerhåndbok - ved Costantino IC8TEM - versjon 0.8.0, desember 2026. Tallene i hakeparentes viser til fanen KILDER; formlene og beregningsvalgene finnes i fanen SAMMENDRAG AV BEREGNINGSVALGENE.
+SUB|Utførlig brukerhåndbok - ved Costantino IC8TEM - versjon 0.8.3, desember 2026. Tallene i hakeparentes viser til fanen KILDER; formlene og beregningsvalgene finnes i fanen SAMMENDRAG AV BEREGNINGSVALGENE.
 H1|1. Før du begynner
 H2|1.1 Hva programmet gjør
 P|E-LAYER ANALYZER samler i ett program verktøyene for å studere de VHF-utbredelsesmåtene som går via ionosfærens E-lag: sporadisk E, også multihopp og interkontinental, F.A.I. (feltlinjeorienterte irregulariteter), meteor scatter, med det integrerte programmet YA-MS, og radionordlys. Programmet arbeider med spot fra DX-klynger i sanntid og med ADIF-logger, og viser hvert resultat på et kart som opptar to tredjedeler av vinduet, med data og beregninger i den høyre tredjedelen.
@@ -167,6 +167,9 @@ LI|Menyen Visning velger mellom Scatter trail (par A-B) og Isorefleksjon (punkt)
 LI|Venstreklikk på kartet: refleksjonspunkt som skal kontrolleres (bytter til visningen Isorefleksjon); høyreklikk: posisjonen til stasjon B.
 LI|Kontroller det anbefalte punktet: beregner sporet, tar det foreslåtte scatter-punktet og viser isorefleksjonslinjene med vurderingen: TILFREDSSTILLENDE (innenfor 1°), AKSEPTABEL (innenfor 2,5°), IKKE TILFREDSSTILLENDE (utover dette).
 LI|Resultatene for visningen Scatter trail angir det mest sannsynlige scatter-punktet (6-tegns lokator, koordinater og avvik), for hver stasjon QTF, elevasjon og avstand, og den magnetiske inklinasjonen i punktet; hvis sporet går nær et kjent scatter-punkt, sier de fra om det. På kartet viser feltet øverst til høyre QTF-ene: A i rødt, B i grønt.
+LI|Fra versjon 0.8.3 er F.A.I.-beregningene atlasets «FAI 144 MHz i Europa» (kuleformet jord, IGRF-14-felt for valgt år): konsistent innen 1,5°, sjekkes innen 3°, ikke konsistent over det. Visningen Scatter trail tegner også stedet på 100 og 120 km, linjene ±1° og ±3° og atlasets bånd; boksen Refraksjon gjelder bare nordlys.
+LI|År for IGRF-feltet: år for magnetfeltet i beregningene (standard inneværende år; kontrolltilfellene setter sitt eget).
+LI|Bakkelinjer: Avvik for stasjon A (riktig motstasjon havner på 0°-linjen) eller Isoflection loci K9SE (stasjonen på linjen +x kjører den på linjen −x), fra 0 til ±20°. I visningen Scatter trail går linjene selv ut fra det mest konsistente punktet, valgt også med nylige F.A.I.-spotter fra andre par; tabellen gir α1, α2, sum og avvik.
 LI|Utstyr (DL5MCG [6]): for F.A.I. på 144 MHz trengs minst en lang yagi og 100 W (SV1DH er også blitt kjørt med en 8-elementers og 50 W). Antennen rettes mot scatter-punktet som programmet angir, ikke mot motstasjonen.
 P|Hvis beregningen ikke er mulig ifølge modellen, vises meldingen Beregning ikke mulig, og ingen andre resultater vises. Nederst lister tabellen F.A.I.-spot de spotene som er oppgitt som FAI; et klikk på et spot laster inn stasjonsparet.
 LI|F.A.I.-spotene på kartet og i tabellen er de fra perioden som er valgt i filtrene i INNSTILLINGER (fra start 24 timer); tabellen viser UTC, MHz, DX, Spotter, km og Kommentar.

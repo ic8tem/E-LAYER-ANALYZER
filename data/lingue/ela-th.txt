@@ -1125,3 +1125,39 @@ Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2
 {0}: probabilità di Es {1:F0}% {2}	{0}: ความน่าจะเป็นของ Es {1:F0}% {2}
 Es adesso	มี Es ขณะนี้
 probabilità di Es {0} (sperimentale)	ความน่าจะเป็นของ Es {0} (ทดลอง)
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = ควรตรวจสอบ (ค่าเบี่ยง 1.5°–3°); ✗ = ไม่สอดคล้อง (เกิน 3°)
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  เส้นบนพื้น (isoflection loci ของ K9SE) ฉายจากจุดที่สอดคล้องที่สุดของ Scatter trail
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  เส้นบนพื้น (ค่าเบี่ยงสำหรับสถานี A) ฉายจากจุดที่สอดคล้องที่สุดของ Scatter trail: B อยู่บนเส้น 0°
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  สปอต F.A.I. ล่าสุดของคู่อื่น {0} จาก {1} รายการก็ผ่านจุดนี้ด้วย (ค่าเบี่ยงไม่เกิน 1.5°)
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°, ผลรวม {2:F1}°, ค่าเบี่ยง {3:+0.0;-0.0;0.0}°: {4}
+Angoli tra raggio e campo B nel punto:	มุมระหว่างรังสีกับสนาม B ที่จุด:
+Anno del campo IGRF	ปีของสนาม IGRF
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	คำนวณแบบแผนที่ FAI ยุโรป: โลกทรงกลมรัศมี 6371 km, สนาม IGRF-14 (ดีกรี 13) ปี {0:F0} ที่จุด, เงื่อนไข α1 + α2 = 180° (K9SE/K4GFG), ค่าคลาดเคลื่อน 1.5°
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	คลิกซ้ายที่จุดบน Scatter trail: เส้นบนพื้น (isoflection loci) จากจุดนั้น
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	สีเหมือนแผนที่ FAI ยุโรปที่ตำแหน่งเดียวกัน; ป้ายบอกค่าเบี่ยงด้วยเครื่องหมายเดียวกับตารางมุม (ในแผนที่ ป้ายของเส้นมีเครื่องหมายตรงข้าม)
+IGRF-14 dell'anno {0:F0}	IGRF-14 ปี {0:F0}
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci (K9SE): มุมจากจุดกระเจิง
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A.	Isoflection loci (K9SE, SE-PROP และ FLD-ALGN; Kneisel, QST มกราคม 1982): เส้นที่มีมุมสะท้อนเท่ากันจากจุด ตั้งแต่ 0 ถึง ±20° สถานีบนเส้น +x ติดต่อกับสถานีบนเส้น −x ที่อยู่อีกด้านของเส้น 0°; เส้นสีแดงหนาแสดงตำแหน่งคู่ติดต่อของ A
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE (มุมจากจุด, 0…±20°)
+Linee a terra	เส้นบนพื้น
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	ทางเดินจุดกระเจิงและเส้นบนพื้น (แบบแผนที่ FAI ยุโรป)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	ตามแบบจำลอง ไม่มีจุดที่ความสูง {0:F0} km ที่ทั้งสองสถานี ({1} และ {2}) มองเห็น ซึ่งเป็นไปตามเงื่อนไข α1 + α2 = 180° ภายใน 1.5°
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	จุดของทางเดินภายใน 1.5° (ช่วง 0.2°): {0}; ทั้งสองสถานีเห็นจุดที่มุมเงยเกิน {1:F1}°
+Scarto per la stazione A (atlante, ±1…±20°)	ค่าเบี่ยงสำหรับสถานี A (แผนที่, ±1…±20°)
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	ค่าเบี่ยงสำหรับสถานี A (แบบแผนที่): ตำแหน่งที่คู่ติดต่อต้องอยู่เพื่อให้ค่าเบี่ยง α1 + α2 − 180° เท่ากับระดับที่แสดง ตั้งแต่ −20° ถึง +20°; หากจุดถูกต้อง คู่ติดต่อจะอยู่บนเส้น 0°
+Scarto α1+α2−180° per {0} (atlante)	ค่าเบี่ยง α1+α2−180° สำหรับ {0} (แผนที่)
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	สปอต F.A.I. ที่จุด {0} (α = มุมระหว่างรังสีกับสนาม B; ค่าเบี่ยง = α1 + α2 − 180°):
+Terra sferica (atlante FAI)	โลกทรงกลม (แผนที่ FAI)
+coerente (entro 1,5°, tolleranza dell'atlante)	สอดคล้อง (ไม่เกิน 1.5°, ค่าคลาดเคลื่อนของแผนที่)
+corrispondenti di {0}	คู่ติดต่อของ {0}
+da verificare (entro 3°)	ควรตรวจสอบ (ไม่เกิน 3°)
+fascia |scarto| < 0,5° · 1,5° · 3°	แถบ |ค่าเบี่ยง| < 0.5° · 1.5° · 3°
+limite di visibilità da una delle due stazioni	ขอบเขตการมองเห็นจากสถานีใดสถานีหนึ่ง
+luogo α1+α2 = 180° a 110 km	ทางเดิน α1+α2 = 180° ที่ 110 km
+non coerente (oltre 3°)	ไม่สอดคล้อง (เกิน 3°)
+punto sotto l'orizzonte di una delle due stazioni	จุดอยู่ใต้ขอบฟ้าของสถานีใดสถานีหนึ่ง
+scarto	ค่าเบี่ยง
+scarto ±1° (tratteggio), linee sottili ±3°	ค่าเบี่ยง ±1° (เส้นประ), เส้นบาง ±3°
+stesso luogo a 100 km (tratteggio)	ทางเดินเดียวกันที่ 100 km (เส้นประ)
+stesso luogo a 120 km (tratteggio)	ทางเดินเดียวกันที่ 120 km (เส้นประ)
