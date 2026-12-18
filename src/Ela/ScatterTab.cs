@@ -117,7 +117,8 @@ namespace ELA
                 if (i < 0 || i >= FaiPresets.Length) return;
                 txtA.Text = FaiPresets[i][1] + " " + FaiPresets[i][2];
                 txtB.Text = FaiPresets[i][3] + " " + FaiPresets[i][4];
-                if (FaiPresets[i].Length > 5) numYear.Value = decimal.Parse(FaiPresets[i][5], CultureInfo.InvariantCulture);
+                // correzione (0.8.3): un caso senza data rimette l'anno in corso, altrimenti restava l'anno del caso precedente (es. 1987)
+                numYear.Value = FaiPresets[i].Length > 5 ? decimal.Parse(FaiPresets[i][5], CultureInfo.InvariantCulture) : DateTime.UtcNow.Year;
                 cmbMode.SelectedIndex = 0;
                 Recalc(true);
             };
@@ -304,7 +305,7 @@ namespace ELA
             bName = n;
             string pk = aLat + "|" + aLon + "|" + bLat + "|" + bLon + "|" + H;
             if (pk != pairKey) { pairKey = pk; LastBest = null; }   // lo scatter consigliato vale solo per la coppia con cui e' stato calcolato
-            map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = "";
+            map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = ""; pair0 = pair1 = -1;
             qtf.Clear();
             double py = PresetYear();
             map.Caption = (aurora ? "AURORA" : "F.A.I.") + " - " + (double.IsNaN(py) || !Igrf.HasHistory ? Igrf.Info : Lang.F("IGRF-14 dell'anno {0:F0}", Math.Floor(py))) + " - " + Lang.F("quota {0:F0} km", H) + (aurora ? "" : " - " + Lang.T("Terra sferica (atlante FAI)"));
@@ -592,7 +593,9 @@ namespace ELA
             PairGrids();
             // alla quota scelta (se non e' 100/110/120 km) il luogo principale si ricalcola a quella quota
             FaiAtlas.Grid gh = Math.Abs(h - 110) < 0.01 ? g110 : Math.Abs(h - 100) < 0.01 ? g100 : Math.Abs(h - 120) < 0.01 ? g120 : FaiAtlas.PairGrid(aLat, aLon, bLat, bLon, h, 0.2, minEl);
+            pair0 = map.Lines.Count;
             FaiAtlas.DrawPair(g100, g110, g120, minEl, map.Cells, map.Lines);
+            pair1 = map.Lines.Count;
             LastBest = null;
             // "furbata" dell'autore (18/12/2026): il punto della scia piu' congruente e' anche quello per cui passano piu' spot F.A.I.
             // recenti delle altre coppie (scarto entro 1,5 gradi); su quel punto si proiettano le linee a terra
@@ -658,6 +661,7 @@ namespace ELA
             // linee a terra dal punto piu' congruente (come la scheda QSO dell'atlante, ma con il punto scelto dal programma)
             bool k9 = cmbIso.SelectedIndex == 1;
             Ground(best.Lat, best.Lon, h, minEl, k9, FaiAtlas.C(sb0, FaiAtlas.B(best.Lat, best.Lon, h), FaiAtlas.P(aLat, aLon, 0)));
+            RaisePair();
             sb.AppendLine(k9 ? Lang.T("  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.") : Lang.T("  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°."));
             map.Markers.Add(new MapMarker { Lat = best.Lat, Lon = best.Lon, Radius = 9, Fill = Pal.Yellow, Ring = true, Label = Geo.LatLonToLoc(best.Lat, best.Lon, 4), LabelColor = Pal.Yellow });
             map.Lines.Add(MapView.GreatCircle(aLat, aLon, best.Lat, best.Lon, Pal.Yellow, 1.2, true));
@@ -720,6 +724,16 @@ namespace ELA
         static Color Vis(Color c, bool light) { return light ? c : Color.FromRgb((byte)((c.R + 255) / 2), (byte)((c.G + 255) / 2), (byte)((c.B + 255) / 2)); }
 
         // linee a terra dal punto di diffusione (sLat, sLon, quota h): scarto per A (atlante) o isoflection loci (K9SE), fino a +-20 gradi
+        // miglioria mia (0.8.3): il luogo della coppia (110 km rosso, 100 e 120 km, linee +-1 e +-3) va sopra le linee a terra, che altrimenti lo coprono
+        int pair0 = -1, pair1 = -1;
+        void RaisePair()
+        {
+            if (pair0 < 0 || pair1 <= pair0 || pair1 > map.Lines.Count) { pair0 = pair1 = -1; return; }
+            List<MapLine> seg = map.Lines.GetRange(pair0, pair1 - pair0);
+            map.Lines.RemoveRange(pair0, pair1 - pair0);
+            map.Lines.AddRange(seg);
+            pair0 = pair1 = -1;
+        }
         void Ground(double sLat, double sLon, double h, double minEl, bool k9, double cA)
         {
             double spLat = sLat, spLon = sLon;
@@ -797,13 +811,16 @@ namespace ELA
                 if (eB <= minEl) { impossible = Lang.F("Il punto di riflessione {0} è sotto l'orizzonte di {1} alla quota di {2:F0} km (elevazione {3:F1}°).", Geo.LatLonToLoc(spLat, spLon, 6), bName, h, eB); return; }
                 // come la vista del giorno dell'atlante: luogo e fasce della coppia A-B sotto le linee a terra
                 PairGrids();
+                pair0 = map.Lines.Count;
                 FaiAtlas.DrawPair(g100, g110, g120, minEl, map.Cells, map.Lines);
+                pair1 = map.Lines.Count;
             }
             double hr = Geo.HalfHopKm(minEl, h);
             map.Lines.Add(MapView.Circle(spLat, spLon, hr, Pal.Red, 1.2));
 
             bool k9 = cmbIso.SelectedIndex == 1;
             Ground(spLat, spLon, h, minEl, k9, cA);
+            RaisePair();
             map.Markers.Add(new MapMarker { Lat = spLat, Lon = spLon, Radius = 10, Fill = Pal.Red, Ring = true, Label = Geo.LatLonToLoc(spLat, spLon, 6), LabelColor = Pal.Red });
             map.Lines.Add(MapView.GreatCircle(aLat, aLon, spLat, spLon, Pal.Yellow, 1.4, true));
             if (!double.IsNaN(bLat)) map.Lines.Add(MapView.GreatCircle(bLat, bLon, spLat, spLon, Pal.Yellow, 1.4, true));
