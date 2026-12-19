@@ -184,6 +184,15 @@ namespace ELA
             // dalla 0.8.5 resta solo il plot delle isoflection loci di K9SE: lo scarto per la stazione A non ha senso (decisione dell'autore, 19/12/2026)
             if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear), Dock.Top);
             if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
+            if (!aurora && ElaWindow.SoloFai)
+            {
+                // YA-FAI non ha la linguetta IMPOSTAZIONI: la tolleranza del F.A.I. si sceglie qui
+                double[] tolV = { 0.75, 1.5, 3.0 };
+                double t0 = FaiAtlas.Tol;
+                ComboBox cTol = Ui.Combo(new[] { Lang.T("0,75° (K9SE, SE-PROP)"), Lang.T("1,5° (atlante FAI Europa)"), "3°" }, t0 < 1 ? 0 : t0 > 2 ? 2 : 1, 200);
+                cTol.SelectionChanged += (s, e) => { double v = tolV[Math.Max(0, cTol.SelectedIndex)]; Station.Cfg.Set("fai_tolleranza", v); FaiAtlas.Tol = v; Station.Save(); Recalc(); };
+                Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Tolleranza del F.A.I.")), cTol), Dock.Top);
+            }
             else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
             TextBlock help = new TextBlock
             {

@@ -22,6 +22,9 @@ namespace ELA
     public partial class ElaWindow : Window
     {
         public const string AppName = "E-LAYER ANALYZER";
+        // YA-FAI (richiesta dell'autore, 19/12/2026): stesso programma compilato con AssemblyName=YA-FAI, che mostra solo la finestra F.A.I.
+        // con tutti i calcoli; niente aggiornamento automatico (scaricherebbe E-LAYER ANALYZER al posto di YA-FAI)
+        public static readonly bool SoloFai = typeof(ElaWindow).Assembly.GetName().Name == "YA-FAI";
         // versione letta dal programma compilato (-p:Version dal file VERSION), cosi' non resta indietro rispetto alla Release:
         // fino alla 0.7.0 era scritta a mano ed era rimasta "0.6.7" (aggiornamento proposto di continuo e dati ripresi dalla v0.6.7)
         public static readonly string Version = ReadVersion();
@@ -52,7 +55,7 @@ namespace ELA
         {
             string dataDir = AppPaths.DataDir;
             if (Station.Cfg == null) Station.Load(dataDir);
-            Title = AppName + " " + Version + " - " + Lang.T("a cura di Costantino IC8TEM") + (Station.Call.Length > 0 && Station.Call != "IC8TEM" ? " " + Lang.F("per {0}", Station.Call) : "");
+            Title = (SoloFai ? "YA-FAI" : AppName) + " " + Version + " - " + Lang.T("a cura di Costantino IC8TEM") + (Station.Call.Length > 0 && Station.Call != "IC8TEM" ? " " + Lang.F("per {0}", Station.Call) : "");
             Width = 1600; Height = 980;
             if (Program.ShotW > 0) { Width = Program.ShotW; Height = Program.ShotH; }
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -74,7 +77,7 @@ namespace ELA
             Ntp.Changed += OnNtp;
             // versione in uso; diventa un avviso cliccabile quando su GitHub esce una versione nuova
             lblUpd = new TextBlock { FontFamily = Pal.Mono, FontSize = 12, FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center, Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand) };
-            lblUpd.PointerPressed += async (s, e) => { await Updater.CheckAsync(); await Updater.ShowDialog(this); };
+            lblUpd.PointerPressed += async (s, e) => { if (SoloFai) return; await Updater.CheckAsync(); await Updater.ShowDialog(this); };
             UpdateUpd();
             Updater.Changed += OnUpd;
             // avviso delle catene multi-salto in 50 MHz che riguardano la propria stazione (dalla 0.6.0): scritta rossa cliccabile
@@ -124,7 +127,7 @@ namespace ELA
                 int ti = cmbTheme.SelectedIndex;
                 Dispatcher.UIThread.Post(() => SwitchTheme(ti));
             };
-            TextBlock brand = new TextBlock { Text = "E-LAYER ANALYZER", Foreground = Pal.B(Pal.Azure), FontWeight = FontWeight.Bold, FontSize = 17, Margin = new Thickness(6, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center };
+            TextBlock brand = new TextBlock { Text = SoloFai ? "YA-FAI" : "E-LAYER ANALYZER", Foreground = Pal.B(Pal.Azure), FontWeight = FontWeight.Bold, FontSize = 17, Margin = new Thickness(6, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center };
             DockPanel top = new DockPanel();
             DockPanel.SetDock(cmbLang, Dock.Right); top.Children.Add(cmbLang);
             DockPanel.SetDock(cmbTheme, Dock.Right); top.Children.Add(cmbTheme);
@@ -168,7 +171,7 @@ namespace ELA
             Ui.Dock(esPage, esTabs.Bar, Dock.Top);
             esPage.Children.Add(esTabs.Host);
             tabs.Add(Lang.T("SPORADIC-E"), esPage);
-            tabs.Add(Lang.T("F.A.I."), fai.Root);
+            if (!SoloFai) tabs.Add(Lang.T("F.A.I."), fai.Root);
             tabs.Add(Lang.T("METEOR SCATTER"), ms);
             // AURORA: sottolinguette REAL-TIME (calcolo e spot in diretta) e BENCHMARK AURORA (QSO reali come banco di prova)
             auBench = new AuroraBenchTab();
@@ -219,9 +222,10 @@ namespace ELA
 
             DockPanel root = new DockPanel();
             DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
-            DockPanel.SetDock(tabs.Bar, Dock.Top); root.Children.Add(tabs.Bar);
+            if (!SoloFai) { DockPanel.SetDock(tabs.Bar, Dock.Top); root.Children.Add(tabs.Bar); }
             DockPanel.SetDock(sb, Dock.Bottom); root.Children.Add(sb);
-            root.Children.Add(tabs.Host);
+            if (SoloFai) { root.Children.Add(fai.Root); Opened += (s0, e0) => Dispatcher.UIThread.Post(() => fai.Recalc()); }
+            else root.Children.Add(tabs.Host);
             Content = root;
             root.SizeChanged += (s, e) => EvalCompact(e.NewSize.Height);   // modalita' compatta (dalla 0.5.2)
             Tips.Apply(root);   // fumetti esplicativi su linguette, pulsanti, caselle ed etichette
@@ -461,7 +465,7 @@ namespace ELA
             else if (!checkedFiles)
             {
                 checkedFiles = true;
-                Dispatcher.UIThread.Post(async () => { await Task.Delay(3000); await Updater.CheckMissing(this); Updater.Start(this); });
+                Dispatcher.UIThread.Post(async () => { await Task.Delay(3000); if (SoloFai) return; await Updater.CheckMissing(this); Updater.Start(this); });
             }
         }
         static bool checkedFiles;

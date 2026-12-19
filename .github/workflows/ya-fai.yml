@@ -1,0 +1,26 @@
+name: ya-fai
+# YA-FAI: solo la finestra F.A.I. di E-LAYER ANALYZER (stesso codice, AssemblyName=YA-FAI), eseguibile per Windows 10/11 x64
+on:
+  push:
+    branches: [ ya-fai ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compila YA-FAI
+        shell: bash
+        run: |
+          VER=$(cat VERSION)
+          dotnet publish E-LAYER-ANALYZER.csproj -c Release -r win-x64 --self-contained true -p:AssemblyName=YA-FAI -p:Product=YA-FAI -p:Version=$VER -p:DebugType=none -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out/YA-FAI
+          ls out/YA-FAI | head -30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YA-FAI-win-x64
+          path: out/YA-FAI
