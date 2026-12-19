@@ -15,6 +15,10 @@ namespace ELA
     public class MapCell { public double Lat0, Lon0, DLat, DLon; public Color Fill; public string Tip; }
     public class MapLine { public List<Point> Pts = new List<Point>(); public Color Color; public double Width = 1.5; public bool Dashed; }   // Point(X=lon, Y=lat)
     public class MapPoly { public List<Point> Pts = new List<Point>(); public Color Fill; public Color Stroke; public double Width; }   // poligono pieno, Point(X=lon, Y=lat)
+    // miglioria mia (0.8.4): voce del fumetto della legenda (come l'atlante FAI Europa)
+    //  Kind 0 = rettangolo pieno, 1 = linea (Dashed = tratteggio), 3 = intestazione di colonna, 9 = nuova colonna
+    //  Color2 (se non trasparente) = secondo campione sulla stessa riga (es. -1° e +1°)
+    public class MapBoxItem { public string Text = ""; public Color Color, Color2 = Colors.Transparent; public int Kind; public double Width = 2; public bool Dashed; }
     public class MapMarker { public double Lat, Lon, Radius = 4; public Color Fill, Stroke = Colors.Black; public string Label; public bool Square, Ring, Glow; public Color LabelColor = Pal.Fore; }
 
     public class MapView : Control
@@ -34,6 +38,10 @@ namespace ELA
         public Func<List<string>> Note;   // sintesi dei dati di propagazione, in sovraimpressione in alto a destra (PropData)
         public readonly List<string> Info = new List<string>();   // righe grandi in alto a sinistra (es. Azimut / Elevazione)
         public string LegendTitle = "";
+        // fumetto in rilievo in basso a sinistra: titolo (coppia), sottotitolo (data, km, centro) e voci su piu' colonne
+        public string BoxTitle = "", BoxSub = "";
+        public readonly List<MapBoxItem> BoxItems = new List<MapBoxItem>();
+        public bool ShowLegend = true;   // legenda e fumetto a scelta (casella Legenda)
         public bool ShowLocatorGrid = true;
 
         // proiezione azimutale equidistante: centro (stazione) e raggio del cerchio esterno in km
@@ -399,13 +407,88 @@ namespace ELA
 
         }
 
+        // miglioria mia (0.8.4): fumetto della legenda in rilievo (ombra, angoli arrotondati), voci su colonne; torna il bordo superiore
+        double RenderBox(DrawingContext ctx, double W, double H)
+        {
+            bool light = Themes.Light;
+            Color fore = Pal.Fore, mute = Pal.A(185, Pal.Fore);
+            List<List<MapBoxItem>> cols = new List<List<MapBoxItem>> { new List<MapBoxItem>() };
+            foreach (MapBoxItem it in BoxItems) { if (it.Kind == 9) cols.Add(new List<MapBoxItem>()); else cols[cols.Count - 1].Add(it); }
+            double fs = 11.5, sw = 22 * UiScale.Font, pad = 10, gap = 18;
+            List<double> cw = new List<double>(), ch = new List<double>();
+            List<List<FormattedText>> ft = new List<List<FormattedText>>();
+            foreach (List<MapBoxItem> c in cols)
+            {
+                double w = 0, h = 0; List<FormattedText> l = new List<FormattedText>();
+                foreach (MapBoxItem it in c)
+                {
+                    FormattedText t = it.Kind == 3 ? Ft(it.Text, fs, Pal.Yellow, FontWeight.SemiBold) : Ft(it.Text, fs, fore);
+                    l.Add(t);
+                    double sws = it.Kind == 3 ? 0 : (it.Color2.A > 0 ? 2 * sw + 4 : sw) + 6;
+                    w = Math.Max(w, sws + t.Width); h += t.Height + 3;
+                }
+                cw.Add(w); ch.Add(h); ft.Add(l);
+            }
+            FormattedText tt = BoxTitle.Length > 0 ? Ft(BoxTitle, 12.5, fore, FontWeight.SemiBold) : null;
+            FormattedText ts = BoxSub.Length > 0 ? Ft(BoxSub, fs, mute) : null;
+            double inner = 0, colsH = 0;
+            for (int i = 0; i < cw.Count; i++) { inner += cw[i] + (i > 0 ? gap : 0); colsH = Math.Max(colsH, ch[i]); }
+            if (tt != null) inner = Math.Max(inner, tt.Width);
+            if (ts != null) inner = Math.Max(inner, ts.Width);
+            double head = (tt != null ? tt.Height + 1 : 0) + (ts != null ? ts.Height : 0);
+            double bw = inner + 2 * pad, bh = pad + head + (head > 0 ? 7 : 0) + colsH + pad - 3;
+            double x0 = 8, y0 = Math.Max(8, H - 10 - bh);
+            Rect r = new Rect(x0, y0, bw, bh);
+            for (int k = 4; k >= 1; k--) ctx.DrawRectangle(Pal.B(Color.FromArgb((byte)(light ? 22 : 40), 0, 0, 0)), null, new Rect(x0 + k * 0.8, y0 + k, bw, bh), 9, 9);
+            ctx.DrawRectangle(Pal.B(light ? Color.FromArgb(246, 255, 255, 255) : Color.FromArgb(240, 24, 21, 44)), Pal.P(light ? Color.FromArgb(55, 0, 0, 0) : Color.FromArgb(70, 255, 255, 255), 1), r, 8, 8);
+            double y = y0 + pad;
+            if (tt != null) { ctx.DrawText(tt, new Point(x0 + pad, y)); y += tt.Height + 1; }
+            if (ts != null) { ctx.DrawText(ts, new Point(x0 + pad, y)); y += ts.Height; }
+            if (head > 0)
+            {
+                y += 3;
+                ctx.DrawLine(Pal.P(light ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(50, 255, 255, 255), 1), new Point(x0 + pad, y), new Point(x0 + bw - pad, y));
+                y += 4;
+            }
+            double cx = x0 + pad;
+            for (int i = 0; i < cols.Count; i++)
+            {
+                double cy = y;
+                for (int j = 0; j < cols[i].Count; j++)
+                {
+                    MapBoxItem it = cols[i][j]; FormattedText t = ft[i][j];
+                    double my = cy + t.Height / 2, tx = cx;
+                    if (it.Kind != 3)
+                    {
+                        Swatch(ctx, it, it.Color, cx, my, sw);
+                        if (it.Color2.A > 0) Swatch(ctx, it, it.Color2, cx + sw + 4, my, sw);
+                        tx = cx + (it.Color2.A > 0 ? 2 * sw + 4 : sw) + 6;
+                    }
+                    ctx.DrawText(t, new Point(tx, cy));
+                    cy += t.Height + 3;
+                }
+                cx += cw[i] + gap;
+            }
+            return y0;
+        }
+
+        static void Swatch(DrawingContext ctx, MapBoxItem it, Color c, double x, double my, double sw)
+        {
+            if (it.Kind == 1)
+            {
+                double w = Math.Min(4, Math.Max(1, it.Width));
+                ctx.DrawLine(it.Dashed ? Pal.P(c, w, Pal.Dash) : Pal.P(c, w), new Point(x, my), new Point(x + sw, my));
+            }
+            else ctx.FillRectangle(Pal.B(c), new Rect(x + sw / 2 - 7, my - 5, 14, 10));
+        }
+
         // legenda, didascalia, righe informative e coordinate del cursore (fuori dal disco della vista azimutale)
         void RenderOverlays(DrawingContext ctx)
         {
             double W = Bounds.Width, H = Bounds.Height;
-            // legenda in basso a sinistra
-            double y = H - 8;
-            for (int i = Legend.Count - 1; i >= 0; i--)
+            // legenda in basso a sinistra (sopra il fumetto, se c'e')
+            double y = ShowLegend && BoxItems.Count > 0 ? RenderBox(ctx, W, H) - 4 : H - 8;
+            for (int i = ShowLegend ? Legend.Count - 1 : -1; i >= 0; i--)
             {
                 FormattedText t = Ft(Legend[i].Key, 11.5, Pal.Fore);
                 y -= t.Height + 3;
@@ -413,7 +496,7 @@ namespace ELA
                 ctx.FillRectangle(Pal.B(Legend[i].Value), new Rect(10, y + t.Height / 2 - 5, 12, 10));
                 ctx.DrawText(t, new Point(28, y));
             }
-            if (LegendTitle.Length > 0 && Legend.Count > 0)
+            if (ShowLegend && LegendTitle.Length > 0 && Legend.Count > 0)
             {
                 FormattedText t = Ft(LegendTitle, 11.5, Pal.Yellow, FontWeight.SemiBold);
                 y -= t.Height + 3;

@@ -29,7 +29,8 @@ namespace ELA
         readonly ComboBox cmbMode, cmbPreset, cmbSp;
         readonly TextBox txtA, txtB;
         readonly NumericUpDown numH, numElev, numYear;
-        readonly ComboBox cmbIso;
+        readonly ComboBox cmbIso, cmbStep;
+        readonly CheckBox chkLeg, chkQtf;   // miglioria (0.8.4, richiesta dell'autore): legenda e puntamenti rosso-verde a scelta
         readonly CheckBox chkOval, chkRefr, chkAuSpots;
         readonly SelectableTextBlock txtRes;
         readonly TableView tSpots;
@@ -95,6 +96,14 @@ namespace ELA
             // campo IGRF dell'anno scelto, linee a terra fino a +-20 gradi (isoflection loci di K9SE o scarto per la stazione A)
             numYear = Ui.N(1900, 2035, Ui.Dm(cf.GetD(pfx + "anno_igrf", DateTime.UtcNow.Year)), 0, 1, 62);
             cmbIso = Ui.Combo(new[] { Lang.T("Scarto per la stazione A (atlante, ±1…±20°)"), Lang.T("Isoflection loci K9SE (angolo dal punto, 0…±20°)") }, (int)cf.GetD(pfx + "linee_terra", 0), 170);
+            // opzioni della vista (richiesta dell'autore, 19/12/2026): legenda, puntamenti rosso-verde, passo delle linee a terra
+            chkLeg = Ui.C(Lang.T("Legenda"), cf.GetB(pfx + "legenda", true));
+            chkQtf = Ui.C(Lang.T("Puntamenti rosso-verde (QTF A e B)"), cf.GetB(pfx + "puntamenti", true));
+            cmbStep = Ui.Combo(new[] { Lang.T("come l'atlante (1…5, 10, 15, 20°)"), "1°", "2°", "5°", "10°" }, (int)cf.GetD(pfx + "passo_linee", 0), 150);
+            chkLeg.IsCheckedChanged += (s, e) => { map.ShowLegend = chkLeg.IsChecked == true; Save(); map.InvalidateVisual(); };
+            chkQtf.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
+            cmbStep.SelectionChanged += (s, e) => Recalc();
+            map.ShowLegend = chkLeg.IsChecked == true;
             numYear.ValueChanged += (s, e) => Recalc();
             cmbIso.SelectionChanged += (s, e) => Recalc();
             if (!aurora) chkRefr.IsVisible = false;
@@ -172,6 +181,8 @@ namespace ELA
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Stazione A")), txtA, Ui.L(Lang.T("Stazione B")), txtB), Dock.Top);
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Quota km")), numH, Ui.L(Lang.T("Elev. min °")), numElev, aurora ? (Control)chkOval : cmbPreset, cmbSp, chkRefr), Dock.Top);
             if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear, Ui.L(Lang.T("Linee a terra")), cmbIso), Dock.Top);
+            if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
+            else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
             TextBlock help = new TextBlock
             {
                 Text = Lang.T("A e B: nominativo (cercato in CALL3) e/o locator; A vuoto = la mia stazione. Clic sinistro sulla mappa = punto di riflessione da verificare (iso-riflessione); clic destro = posizione di B. \"Verifica il punto consigliato\" mostra le linee di iso-riflessione sullo scatter point proposto dal programma."),
@@ -259,7 +270,8 @@ namespace ELA
             cf.Set(pfx + "quota_km", Ui.V(numH)); cf.Set(pfx + "elev_min", Ui.V(numElev));
             cf.Set(pfx + "ovale", chkOval.IsChecked == true);
             cf.Set(pfx + "rifrazione", chkRefr.IsChecked == true);
-            if (!aurora) { cf.Set(pfx + "anno_igrf", Ui.V(numYear)); cf.Set(pfx + "linee_terra", Math.Max(0, cmbIso.SelectedIndex)); }
+            if (!aurora) { cf.Set(pfx + "anno_igrf", Ui.V(numYear)); cf.Set(pfx + "linee_terra", Math.Max(0, cmbIso.SelectedIndex)); if (cmbStep != null) cf.Set(pfx + "passo_linee", Math.Max(0, cmbStep.SelectedIndex)); }
+            if (chkLeg != null) { cf.Set(pfx + "legenda", chkLeg.IsChecked == true); cf.Set(pfx + "puntamenti", chkQtf.IsChecked == true); }
             cf.Set(pfx + "spot_mappa", chkAuSpots.IsChecked == true);
         }
 
@@ -305,7 +317,7 @@ namespace ELA
             bName = n;
             string pk = aLat + "|" + aLon + "|" + bLat + "|" + bLon + "|" + H;
             if (pk != pairKey) { pairKey = pk; LastBest = null; }   // lo scatter consigliato vale solo per la coppia con cui e' stato calcolato
-            map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = ""; pair0 = pair1 = -1;
+            map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = ""; pair0 = pair1 = -1; map.BoxItems.Clear(); map.BoxTitle = map.BoxSub = "";
             qtf.Clear();
             double py = PresetYear();
             map.Caption = (aurora ? "AURORA" : "F.A.I.") + " - " + (double.IsNaN(py) || !Igrf.HasHistory ? Igrf.Info : Lang.F("IGRF-14 dell'anno {0:F0}", Math.Floor(py))) + " - " + Lang.F("quota {0:F0} km", H) + (aurora ? "" : " - " + Lang.T("Terra sferica (atlante FAI)"));
@@ -320,6 +332,7 @@ namespace ELA
             {
                 // nessun altro risultato: mappa pulita, nessun testo
                 map.Cells.Clear(); map.Lines.Clear(); map.Markers.Clear(); map.Legend.Clear(); map.Info.Clear(); map.LegendTitle = "";
+                map.BoxItems.Clear(); map.BoxTitle = map.BoxSub = "";
                 qtf.Clear();
                 LastBest = null;
                 txtRes.Text = "";
@@ -330,7 +343,7 @@ namespace ELA
                 }
             }
             else txtRes.Text = sb.ToString();
-            qtf.IsVisible = cmbMode.SelectedIndex == 0 && qtf.HasData && impossible == null;
+            qtf.IsVisible = (chkQtf == null || chkQtf.IsChecked == true) && cmbMode.SelectedIndex == 0 && qtf.HasData && impossible == null;
             qtf.InvalidateVisual();
             map.InvalidateVisual();
             if (aurora) UpdateSw();
@@ -563,14 +576,39 @@ namespace ELA
             gridKey = k;
         }
 
+        // miglioria mia (0.8.4): legenda nel fumetto in rilievo come l'atlante (coppia, data, km, centro; campioni con lo stile delle linee)
+        void BoxLine(string t, Color c, double w, bool dashed) { map.BoxItems.Add(new MapBoxItem { Text = t, Color = c, Kind = 1, Width = w, Dashed = dashed }); }
         void AtlasLegend()
         {
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("luogo α1+α2 = 180° a 110 km"), FaiAtlas.Rosso));
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("stesso luogo a 100 km (tratteggio)"), Color.FromRgb(37, 99, 235)));
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("stesso luogo a 120 km (tratteggio)"), Color.FromRgb(5, 150, 105)));
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("scarto ±1° (tratteggio), linee sottili ±3°"), Color.FromArgb(204, FaiAtlas.Rosso.R, FaiAtlas.Rosso.G, FaiAtlas.Rosso.B)));
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("fascia |scarto| < 0,5° · 1,5° · 3°"), Color.FromArgb(89, FaiAtlas.Rosso.R, FaiAtlas.Rosso.G, FaiAtlas.Rosso.B)));
-            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("limite di visibilità da una delle due stazioni"), Color.FromRgb(100, 116, 139)));
+            Color r = FaiAtlas.Rosso;
+            BoxLine(Lang.T("luogo α1+α2 = 180° a 110 km"), r, 3, false);
+            BoxLine(Lang.T("stesso luogo a 100 km (tratteggio)"), Color.FromRgb(37, 99, 235), 2, true);
+            BoxLine(Lang.T("stesso luogo a 120 km (tratteggio)"), Color.FromRgb(5, 150, 105), 2, true);
+            BoxLine(Lang.T("scarto ±1° (tratteggio), linee sottili ±3°"), Color.FromArgb(204, r.R, r.G, r.B), 1.2, true);
+            map.BoxItems.Add(new MapBoxItem { Text = Lang.T("fascia |scarto| < 0,5° · 1,5° · 3°"), Color = Color.FromArgb(89, r.R, r.G, r.B), Kind = 0 });
+            BoxLine(Lang.T("limite di visibilità da una delle due stazioni"), Color.FromRgb(100, 116, 139), 1.5, true);
+        }
+
+        // titolo e sottotitolo del fumetto: coppia; data e ora (ultimo spot della coppia, anno del caso o ora del calcolo), km, centro, coppie
+        void SetBox(double cLat, double cLon, int pairs)
+        {
+            map.BoxTitle = double.IsNaN(bLat) ? aName : aName + " – " + bName;
+            DateTime last = DateTime.MinValue;
+            if (!double.IsNaN(bLat))
+                foreach (Spot x in SpotStore.Recent(60 * 24 * 30, q => q.HasBoth))
+                {
+                    bool ab = Geo.DistanceKmFast(x.LatS, x.LonS, aLat, aLon) < 20 && Geo.DistanceKmFast(x.LatD, x.LonD, bLat, bLon) < 20;
+                    bool ba = Geo.DistanceKmFast(x.LatS, x.LonS, bLat, bLon) < 20 && Geo.DistanceKmFast(x.LatD, x.LonD, aLat, aLon) < 20;
+                    if ((ab || ba) && x.Utc > last) last = x.Utc;
+                }
+            double py = PresetYear();
+            string when = last > DateTime.MinValue ? last.ToString("d MMMM yyyy HH:mm", CultureInfo.CurrentCulture) + " UTC"
+                : !double.IsNaN(py) ? Math.Floor(py).ToString(CultureInfo.InvariantCulture)
+                : DateTime.UtcNow.ToString("d MMMM yyyy HH:mm", CultureInfo.CurrentCulture) + " UTC";
+            string loc = double.IsNaN(cLat) ? "—" : Geo.LatLonToLoc(cLat, cLon, 4);
+            string sub = double.IsNaN(bLat) ? Lang.F("{0} · centro {1}", when, loc) : Lang.F("{0} · {1:F0} km · centro {2}", when, Geo.DistanceKm(aLat, aLon, bLat, bLon), loc);
+            if (pairs > 0) sub += " " + Lang.F("({0} coppie)", pairs);
+            map.BoxSub = sub;
         }
 
         // angoli tra raggio e campo nel punto (lat, lon) a 110 km o alla quota scelta: alfa1, alfa2, somma, scarto
@@ -642,10 +680,12 @@ namespace ELA
             sb.AppendLine(Lang.F("Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.", n, minEl));
             if (best == null)
             {
+                SetBox(double.NaN, double.NaN, 0);
                 impossible = Lang.F("Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.", h, aName, bName);
                 return;
             }
             LastBest = best;
+            SetBox(best.Lat, best.Lon, bestCount);
             double dBb = Geo.DistanceKm(bLat, bLon, best.Lat, best.Lon);
             best.DistKm = Geo.DistanceKm(aLat, aLon, best.Lat, best.Lon);
             Geo.V3 sb0 = FaiAtlas.P(best.Lat, best.Lon, h);
@@ -684,7 +724,6 @@ namespace ELA
             sb.AppendLine();
             sb.AppendLine(Lang.T("Riquadro in alto a destra: QTF ed elevazione verso ogni punto della scia, rosso = A, verde = B (più intenso = deviazione minore)."));
             sb.AppendLine(Lang.T("Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto."));
-            map.LegendTitle = Lang.T("Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)");
         }
 
         // Linee a terra da un punto di diffusione, fino a +-20 gradi.
@@ -693,6 +732,32 @@ namespace ELA
         //     la linea rossa spessa e' quella dei corrispondenti della stazione A (c(G) = -c(A)).
         //  1: scarto per la stazione A come l'atlante: dove deve stare il corrispondente perche' alfa(A) + alfa(G) - 180 valga il livello.
         static readonly double[] IsoLv = { 1, 2, 3, 4, 5, 10, 15, 20 };
+        // passo delle linee a terra (richiesta dell'autore, 19/12/2026): come l'atlante, oppure 1, 2, 5, 10 gradi fino a +-20
+        double[] Levels()
+        {
+            int st = cmbStep == null ? 0 : cmbStep.SelectedIndex;
+            double d = st == 1 ? 1 : st == 2 ? 2 : st == 3 ? 5 : st == 4 ? 10 : 0;
+            if (d <= 0) return IsoLv;
+            List<double> l = new List<double>();
+            for (double v = d; v <= 20.001; v += d) l.Add(v);
+            return l.ToArray();
+        }
+        // colore per un livello qualsiasi: quelli dell'atlante, interpolati tra i livelli vicini
+        static Color Lerp(Color a, Color b, double t) { return Color.FromRgb((byte)(a.R + (b.R - a.R) * t), (byte)(a.G + (b.G - a.G) * t), (byte)(a.B + (b.B - a.B) * t)); }
+        static Color SignColorAny(double lev)
+        {
+            double m = Math.Abs(lev), sg = Math.Sign(lev);
+            if (m <= 5 || Math.Abs(m - 10) < 1e-6 || Math.Abs(m - 15) < 1e-6 || m >= 20) return SignColor(Math.Round(lev));
+            double lo = m < 10 ? 5 : m < 15 ? 10 : 15;
+            return Lerp(SignColor(sg * lo), SignColor(sg * (lo + 5)), (m - lo) / 5);
+        }
+        static Color PairColorAny(double m)
+        {
+            int i = Array.IndexOf(IsoLv, m);
+            if (i >= 0) return PairColor(i);
+            int j = 0; while (j < IsoLv.Length - 1 && IsoLv[j + 1] < m) j++;
+            return Lerp(PairColor(j), PairColor(j + 1), (m - IsoLv[j]) / (IsoLv[j + 1] - IsoLv[j]));
+        }
         static Color PairColor(int i)
         {
             Color[] c = { Color.FromRgb(220, 38, 38), Color.FromRgb(249, 115, 22), Color.FromRgb(202, 138, 4), Color.FromRgb(22, 163, 74), Color.FromRgb(8, 145, 178), Color.FromRgb(37, 99, 235), Color.FromRgb(124, 58, 237), Color.FromRgb(219, 39, 119) };
@@ -759,13 +824,15 @@ namespace ELA
             Color zero = light ? Colors.Black : Colors.White;
             List<MapLine> ll = new List<MapLine>();
             FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], 0, zero, 3, false, ll);
-            for (int i = 0; i < IsoLv.Length; i++)
-                foreach (double lev in new[] { IsoLv[i], -IsoLv[i] })
+            double[] lv = Levels();
+            bool many = lv.Length > 10;   // con il passo di 1 grado le etichette e le righe della legenda solo sui livelli dell'atlante
+            for (int i = 0; i < lv.Length; i++)
+                foreach (double lev in new[] { lv[i], -lv[i] })
                 {
-                    Color c = Vis(k9 ? PairColor(i) : SignColor(-lev), light);   // atlante: stessa posizione, stesso colore
+                    Color c = Vis(k9 ? PairColorAny(lv[i]) : SignColorAny(-lev), light);   // atlante: stessa posizione, stesso colore
                     int before = ll.Count;
-                    FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], lev, c, IsoLv[i] >= 10 ? 1.3 : 1.7, IsoLv[i] >= 10, ll);
-                    if (ll.Count > before)
+                    FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], lev, c, lv[i] >= 10 ? 1.3 : 1.7, lv[i] >= 10, ll);
+                    if (ll.Count > before && (!many || Array.IndexOf(IsoLv, lv[i]) >= 0))
                     {
                         MapLine m = ll[before + (ll.Count - before) / 3];
                         map.Markers.Add(new MapMarker { Lat = m.Pts[0].Y, Lon = m.Pts[0].X, Radius = 0.1, Fill = c, Stroke = c, Label = lev.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "°", LabelColor = c });
@@ -774,18 +841,18 @@ namespace ELA
             // K9SE: linea dei corrispondenti di A (c(G) = -c(A)), come la linea bianca di SE-PROP
             if (k9) FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], -cA, Pal.Red, 4, false, ll);
             map.Lines.AddRange(ll);
-            map.Legend.Add(new KeyValuePair<string, Color>("0°", zero));
-            for (int i = 0; i < IsoLv.Length; i++)
+            // seconda colonna del fumetto: linee a terra (atlante: -x e +x sulla stessa riga)
+            map.BoxItems.Add(new MapBoxItem { Kind = 9 });
+            map.BoxItems.Add(new MapBoxItem { Kind = 3, Text = k9 ? Lang.T("Isoflection loci (K9SE): angolo dal punto di diffusione") : Lang.F("Scarto α1+α2−180° per {0} (atlante)", aName) });
+            BoxLine("0°", zero, 3, false);
+            foreach (double m in lv)
             {
-                if (k9) map.Legend.Add(new KeyValuePair<string, Color>("±" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(PairColor(i), light)));
-                else
-                {
-                    map.Legend.Add(new KeyValuePair<string, Color>("−" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(SignColor(IsoLv[i]), light)));
-                    map.Legend.Add(new KeyValuePair<string, Color>("+" + IsoLv[i].ToString(CultureInfo.InvariantCulture) + "°", Vis(SignColor(-IsoLv[i]), light)));
-                }
+                if (many && Array.IndexOf(IsoLv, m) < 0) continue;
+                string v = m.ToString(CultureInfo.InvariantCulture);
+                if (k9) BoxLine("±" + v + "°", Vis(PairColorAny(m), light), 2, m >= 10);
+                else map.BoxItems.Add(new MapBoxItem { Text = "−" + v + "° / +" + v + "°", Color = Vis(SignColorAny(m), light), Color2 = Vis(SignColorAny(-m), light), Kind = 1, Width = 2, Dashed = m >= 10 });
             }
-            if (k9) map.Legend.Add(new KeyValuePair<string, Color>(Lang.F("corrispondenti di {0}", aName), Pal.Red));
-            map.LegendTitle = k9 ? Lang.T("Isoflection loci (K9SE): angolo dal punto di diffusione") : Lang.F("Scarto α1+α2−180° per {0} (atlante)", aName);
+            if (k9) BoxLine(Lang.F("corrispondenti di {0}", aName), Pal.Red, 4, false);
 
         }
 
@@ -833,6 +900,13 @@ namespace ELA
             sb.AppendLine(Lang.T("Angoli tra raggio e campo B nel punto:"));
             AngleLines(sb, spLat, spLon, h);
             List<Spot> fs = SpotStore.Recent(Filters.FaiMinutes, x => x.HasBoth && Filters.IsFaiSpot(x));
+            int okPairs = 0;
+            foreach (Spot x in fs)
+            {
+                Geo.V3 q1 = FaiAtlas.P(x.LatS, x.LonS, 0), q2 = FaiAtlas.P(x.LatD, x.LonD, 0);
+                if (FaiAtlas.El(q1, sp) > minEl && FaiAtlas.El(q2, sp) > minEl && Math.Abs(FaiAtlas.C(sp, b, q1) + FaiAtlas.C(sp, b, q2)) < FaiAtlas.Tol) okPairs++;
+            }
+            SetBox(spLat, spLon, okPairs);
             if (fs.Count > 0)
             {
                 sb.AppendLine();
