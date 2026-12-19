@@ -875,7 +875,9 @@ namespace ELA
                     for (int x = 0; x < nx; x++)
                     {
                         double v = F[y * nx + x];
-                        if (!double.IsNaN(v) && Math.Abs(v + cA) < FaiAtlas.Tol)
+                        // correzione (19/12/2026): evidenziatore sulle due linee dello stesso numero, -x (corrispondenti di A, dove A proietta)
+                        // e +x (dove sta A, dove proiettano i corrispondenti): il cono e' reciproco
+                        if (!double.IsNaN(v) && (Math.Abs(v + cA) < FaiAtlas.Tol || Math.Abs(v - cA) < FaiAtlas.Tol))
                             map.Cells.Add(new MapCell { Lat0 = la0 + y * st - st / 2, Lon0 = lo0 + x * st - st / 2, DLat = st, DLon = st, Fill = Evid(light) });
                     }
             map.Lines.AddRange(ll);
