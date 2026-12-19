@@ -181,7 +181,8 @@ namespace ELA
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Vista")), cmbMode, bCalc, bEu, bVerify), Dock.Top);
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Stazione A")), txtA, Ui.L(Lang.T("Stazione B")), txtB), Dock.Top);
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Quota km")), numH, Ui.L(Lang.T("Elev. min °")), numElev, aurora ? (Control)chkOval : cmbPreset, cmbSp, chkRefr), Dock.Top);
-            if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear, Ui.L(Lang.T("Linee a terra")), cmbIso), Dock.Top);
+            // dalla 0.8.5 resta solo il plot delle isoflection loci di K9SE: lo scarto per la stazione A non ha senso (decisione dell'autore, 19/12/2026)
+            if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear), Dock.Top);
             if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
             else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
             TextBlock help = new TextBlock
@@ -705,7 +706,7 @@ namespace ELA
             sb.AppendLine(Lang.F("  Inclinazione magnetica nel punto: {0:F1}°", Geo.InclinationDeg(best.Lat, best.Lon)));
             if (oth.Count > 0) sb.AppendLine(TolT(Lang.F("  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).", bestCount, oth.Count)));
             // linee a terra dal punto piu' congruente (come la scheda QSO dell'atlante, ma con il punto scelto dal programma)
-            bool k9 = cmbIso.SelectedIndex == 1;
+            bool k9 = true;   // solo isoflection loci di K9SE (0.8.5)
             Ground(best.Lat, best.Lon, h, minEl, k9, FaiAtlas.C(sb0, FaiAtlas.B(best.Lat, best.Lon, h), FaiAtlas.P(aLat, aLon, 0)));
             RaisePair();
             sb.AppendLine(k9 ? Lang.T("  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.") : Lang.T("  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°."));
@@ -925,7 +926,7 @@ namespace ELA
             double hr = Geo.HalfHopKm(minEl, h);
             map.Lines.Add(MapView.Circle(spLat, spLon, hr, Pal.Red, 1.2));
 
-            bool k9 = cmbIso.SelectedIndex == 1;
+            bool k9 = true;   // solo isoflection loci di K9SE (0.8.5)
             Ground(spLat, spLon, h, minEl, k9, cA);
             RaisePair();
             map.Markers.Add(new MapMarker { Lat = spLat, Lon = spLon, Radius = 10, Fill = Pal.Red, Ring = true, Label = Geo.LatLonToLoc(spLat, spLon, 6), LabelColor = Pal.Red });
