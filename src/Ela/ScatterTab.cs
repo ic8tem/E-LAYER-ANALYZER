@@ -837,6 +837,21 @@ namespace ELA
                 }
             bool light = Themes.Light;
             Color zero = light ? Colors.Black : Colors.White;
+            // valore della linea su cui sta ogni stazione, accanto al nominativo (richiesta dell'autore, 19/12/2026):
+            // K9SE: c(A) e c(B), di segno opposto e uguale ampiezza se il punto e' congruente; atlante: scarto della stazione B
+            {
+                CultureInfo cu = CultureInfo.CurrentCulture;
+                Func<double, string> fv = v => (v >= 0 ? "+" : "−") + Math.Abs(v).ToString("0.0", cu) + "°";
+                foreach (MapMarker mk in map.Markers)
+                {
+                    bool isA = Math.Abs(mk.Lat - aLat) < 1e-9 && Math.Abs(mk.Lon - aLon) < 1e-9 && mk.Label == aName;
+                    bool isB = !double.IsNaN(bLat) && Math.Abs(mk.Lat - bLat) < 1e-9 && Math.Abs(mk.Lon - bLon) < 1e-9 && mk.Label == bName;
+                    if (!isA && !isB) continue;
+                    double cS = FaiAtlas.C(sp, b, FaiAtlas.P(mk.Lat, mk.Lon, 0));
+                    if (k9) mk.Label += "  " + fv(cS);
+                    else if (isB) mk.Label += "  " + fv(-(cA + cS));
+                }
+            }
             List<MapLine> ll = new List<MapLine>();
             FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], 0, zero, 3, false, ll);
             double[] lv = Levels();
