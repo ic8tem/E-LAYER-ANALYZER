@@ -732,7 +732,7 @@ namespace ELA
         // Linee a terra da un punto di diffusione, fino a +-20 gradi.
         //  0: isoflection loci di K9SE (SE-PROP, FLD-ALGN; Kneisel, QST gennaio 1982, fig. 4): curve di uguale angolo c(G) dal punto;
         //     una stazione sulla linea +x collega una stazione sulla linea -x, dall'altra parte della linea nera 0°;
-        //     la linea rossa spessa e' quella dei corrispondenti della stazione A (c(G) = -c(A)).
+        //     l'evidenziatore giallo segna le zone dei corrispondenti della stazione A (|c(G) + c(A)| < 1,5).
         //  1: scarto per la stazione A come l'atlante: dove deve stare il corrispondente perche' alfa(A) + alfa(G) - 180 valga il livello.
         static readonly double[] IsoLv = { 1, 2, 3, 4, 5, 10, 15, 20 };
         // passo delle linee a terra (richiesta dell'autore, 19/12/2026): come l'atlante, oppure 1, 2, 5, 10 gradi fino a +-20
@@ -802,6 +802,7 @@ namespace ELA
             map.Lines.AddRange(seg);
             pair0 = pair1 = -1;
         }
+        static Color Evid(bool light) { return light ? Color.FromArgb(120, 255, 230, 0) : Color.FromArgb(95, 255, 230, 0); }   // giallo evidenziatore
         void Ground(double sLat, double sLon, double h, double minEl, bool k9, double cA)
         {
             double spLat = sLat, spLon = sLon;
@@ -841,8 +842,16 @@ namespace ELA
                         map.Markers.Add(new MapMarker { Lat = m.Pts[0].Y, Lon = m.Pts[0].X, Radius = 0.1, Fill = c, Stroke = c, Label = lev.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "°", LabelColor = c });
                     }
                 }
-            // K9SE: linea dei corrispondenti di A (c(G) = -c(A)), come la linea bianca di SE-PROP
-            if (k9) FaiAtlas.Contour(la0, lo0, st, nx, ny, k => F[k], -cA, Pal.Red, 4, false, ll);
+            // K9SE: zone dei corrispondenti di A come un evidenziatore giallo (richiesta dell'autore, 19/12/2026):
+            // dove il cono proietta il segnale, |c(G) + c(A)| entro la tolleranza attorno alla linea -x; niente piu' linea rossa
+            if (k9)
+                for (int y = 0; y < ny; y++)
+                    for (int x = 0; x < nx; x++)
+                    {
+                        double v = F[y * nx + x];
+                        if (!double.IsNaN(v) && Math.Abs(v + cA) < FaiAtlas.Tol)
+                            map.Cells.Add(new MapCell { Lat0 = la0 + y * st - st / 2, Lon0 = lo0 + x * st - st / 2, DLat = st, DLon = st, Fill = Evid(light) });
+                    }
             map.Lines.AddRange(ll);
             // seconda colonna del fumetto: linee a terra (atlante: -x e +x sulla stessa riga)
             map.BoxItems.Add(new MapBoxItem { Kind = 9 });
@@ -855,7 +864,7 @@ namespace ELA
                 if (k9) BoxLine("±" + v + "°", Vis(PairColorAny(m), light), 2, m >= 10);
                 else map.BoxItems.Add(new MapBoxItem { Text = "−" + v + "° / +" + v + "°", Color = Vis(SignColorAny(m), light), Color2 = Vis(SignColorAny(-m), light), Kind = 1, Width = 2, Dashed = m >= 10 });
             }
-            if (k9) BoxLine(Lang.F("corrispondenti di {0}", aName), Pal.Red, 4, false);
+            if (k9) map.BoxItems.Add(new MapBoxItem { Text = Lang.F("corrispondenti di {0}", aName), Color = Evid(light), Kind = 0 });
 
         }
 
@@ -932,7 +941,7 @@ namespace ELA
             if (double.IsNaN(bLat)) sb.AppendLine(Lang.T("Imposta la stazione B (o clic destro sulla mappa) per il verdetto sulla coppia."));
             sb.AppendLine(Lang.F("Inclinazione magnetica nel punto: {0:F1}°", Geo.InclinationDeg(spLat, spLon)));
             sb.AppendLine();
-            if (k9) sb.AppendLine(Lang.T("Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; la linea rossa spessa indica dove stanno i corrispondenti di A."));
+            if (k9) sb.AppendLine(Lang.T("Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; l'evidenziatore giallo segna le zone dei corrispondenti di A (entro 1,5° dalla linea −x)."));
             else
             {
                 sb.AppendLine(Lang.T("Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°."));
