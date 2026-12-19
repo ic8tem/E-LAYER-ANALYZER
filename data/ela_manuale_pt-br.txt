@@ -1,5 +1,5 @@
 TITLE|Manual do usuário do E-LAYER ANALYZER
-SUB|Manual do usuário detalhado - por Costantino IC8TEM - versão 0.8.3, dezembro de 2026. Os números entre colchetes remetem à aba FONTES; as fórmulas e as escolhas de cálculo estão na aba SÍNTESE DAS ESCOLHAS DE CÁLCULO.
+SUB|Manual do usuário detalhado - por Costantino IC8TEM - versão 0.8.4, dezembro de 2026. Os números entre colchetes remetem à aba FONTES; as fórmulas e as escolhas de cálculo estão na aba SÍNTESE DAS ESCOLHAS DE CÁLCULO.
 H1|1. Antes de começar
 H2|1.1 O que faz o programa
 P|O E-LAYER ANALYZER reúne em um só programa as ferramentas para estudar os modos de propagação VHF que passam pela camada E da ionosfera: a esporádica E, também multi-salto e extracontinental, o F.A.I. (irregularidades alinhadas com o campo magnético), o meteor scatter, com o programa YA-MS integrado, e a aurora rádio. Trabalha com os spots dos DX clusters em tempo real e com os logs ADIF, e mostra cada resultado em um mapa que ocupa dois terços da janela, com os dados e os cálculos no terço direito.
@@ -170,6 +170,7 @@ LI|Os resultados da vista Scatter trail indicam o scatter point mais provável (
 LI|Desde a versão 0.8.3 os cálculos do F.A.I. são os do atlas «FAI 144 MHz na Europa» (Terra esférica, campo IGRF-14 do ano escolhido): coerente até 1,5°, a verificar até 3°, incoerente acima. A vista Scatter trail desenha também o lugar a 100 e 120 km, as linhas ±1° e ±3° e as faixas do atlas; a caixa Refração vale só para a aurora.
 LI|Ano do campo IGRF: ano do campo magnético usado nos cálculos (por padrão o ano corrente; os casos de verificação colocam o seu).
 LI|Linhas no solo: Desvio para a estação A (o correspondente certo cai na linha 0°) ou Isoflection loci K9SE (a estação na linha +x contata a da linha −x), de 0 a ±20°. Na vista Scatter trail as linhas partem sozinhas do ponto mais congruente, escolhido também com os spots F.A.I. recentes de outros pares; a tabela dá α1, α2, soma e desvio.
+LI|Legenda, Apontamentos vermelho-verde (QTF A e B), Passo das linhas no solo: mostram ou ocultam a caixa da legenda (par, data e hora, distância, centro e número de pares, entradas em duas colunas) e o quadro dos apontamentos; o passo traça as linhas no solo como o atlas ou a cada 1, 2, 5 ou 10° até ±20°.
 LI|Equipamento (DL5MCG [6]): para o F.A.I. em 144 MHz são necessários pelo menos uma yagi longa e 100 W (SV1DH também foi trabalhado com uma 8 elementos e 50 W). A antena deve ser apontada para o scatter point indicado pelo programa, não para o correspondente.
 P|Se para o modelo o cálculo não for possível, aparece a mensagem Cálculo impossível e não é mostrado mais nenhum resultado. Embaixo, a tabela Spots F.A.I. lista os spots declarados FAI; o clique em um spot carrega o respectivo par de estações.
 LI|Os spots F.A.I. no mapa e na tabela são os do período escolhido nos filtros de CONFIGURAÇÕES (por padrão 24 horas); a tabela mostra UTC, MHz, DX, Spotter, km e Comentário.

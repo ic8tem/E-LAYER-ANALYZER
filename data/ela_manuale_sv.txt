@@ -1,5 +1,5 @@
 TITLE|Användarhandbok för E-LAYER ANALYZER
-SUB|Utförlig användarhandbok - av Costantino IC8TEM - version 0.8.3, december 2026. Siffrorna inom hakparentes hänvisar till fliken KÄLLOR; formlerna och beräkningsvalen finns i fliken SAMMANFATTNING AV BERÄKNINGSVALEN.
+SUB|Utförlig användarhandbok - av Costantino IC8TEM - version 0.8.4, december 2026. Siffrorna inom hakparentes hänvisar till fliken KÄLLOR; formlerna och beräkningsvalen finns i fliken SAMMANFATTNING AV BERÄKNINGSVALEN.
 H1|1. Innan du börjar
 H2|1.1 Vad programmet gör
 P|E-LAYER ANALYZER samlar i ett enda program verktygen för att studera de VHF-utbredningssätt som går via jonosfärens E-skikt: sporadiskt E, även multihopp och interkontinentalt, F.A.I. (fältlinjeorienterade irreguljäriteter), meteor scatter, med det integrerade programmet YA-MS, och radioaurora. Programmet arbetar med spots från DX-kluster i realtid och med ADIF-loggar, och visar varje resultat på en karta som upptar två tredjedelar av fönstret, med data och beräkningar i den högra tredjedelen.
@@ -170,6 +170,7 @@ LI|Resultaten för vyn Scatter trail anger den mest sannolika scatterpunkten (lo
 LI|Från version 0.8.3 är F.A.I.-beräkningarna atlasens ”FAI 144 MHz i Europa” (sfärisk jord, IGRF-14-fält för valt år): konsistent inom 1,5°, att kontrollera inom 3°, inte konsistent därutöver. Vyn Scatter trail ritar även orten på 100 och 120 km, linjerna ±1° och ±3° och atlasens band; rutan Refraktion gäller bara norrsken.
 LI|År för IGRF-fältet: år för magnetfältet i beräkningarna (standard innevarande år; kontrollfallen sätter sitt eget).
 LI|Marklinjer: Avvikelse för station A (rätt motstation hamnar på 0°-linjen) eller Isoflection loci K9SE (stationen på linjen +x kör den på linjen −x), från 0 till ±20°. I vyn Scatter trail utgår linjerna själva från den mest konsistenta punkten, vald även med senaste F.A.I.-spottar från andra par; tabellen ger α1, α2, summa och avvikelse.
+LI|Teckenförklaring, Röd-gröna riktningar (QTF A och B), Steg för marklinjer: visar eller döljer förklaringsrutan (par, datum och tid, avstånd, centrum och antal par, poster i två kolumner) och riktningspanelen; steget ritar marklinjerna som atlasen eller var 1, 2, 5 eller 10° upp till ±20°.
 LI|Utrustning (DL5MCG [6]): för F.A.I. på 144 MHz krävs minst en lång yagi och 100 W (SV1DH har även körts med en 8-elementare och 50 W). Antennen riktas mot den scatterpunkt som programmet anger, inte mot motstationen.
 P|Om beräkningen inte är möjlig enligt modellen visas meddelandet Beräkning inte möjlig och inga andra resultat visas. Längst ned listar tabellen F.A.I.-spots de spots som angetts som FAI; ett klick på en spot läser in dess stationspar.
 LI|F.A.I.-spotsen på kartan och i tabellen är de från den period som valts i filtren i INSTÄLLNINGAR (från början 24 timmar); tabellen visar UTC, MHz, DX, Spotter, km och Kommentar.

@@ -1,5 +1,5 @@
 TITLE|E-LAYER ANALYZER kullanım kılavuzu
-SUB|Ayrıntılı kullanım kılavuzu - hazırlayan: Costantino IC8TEM - sürüm 0.8.3, Aralık 2026. Köşeli parantez içindeki numaralar KAYNAKLAR sekmesine gönderme yapar; formüller ve hesaplama seçimleri HESAPLAMA SEÇİMLERİNİN ÖZETİ sekmesindedir.
+SUB|Ayrıntılı kullanım kılavuzu - hazırlayan: Costantino IC8TEM - sürüm 0.8.4, Aralık 2026. Köşeli parantez içindeki numaralar KAYNAKLAR sekmesine gönderme yapar; formüller ve hesaplama seçimleri HESAPLAMA SEÇİMLERİNİN ÖZETİ sekmesindedir.
 H1|1. Başlamadan önce
 H2|1.1 Program ne yapar
 P|E-LAYER ANALYZER, iyonosferin E katmanından geçen VHF yayılım modlarını incelemek için gereken araçları tek bir programda toplar: çok atlamalı ve kıtalararası olanlar dahil sporadik E, F.A.I. (manyetik alana hizalı düzensizlikler), entegre YA-MS programıyla meteor scatter ve radyo aurorası. Gerçek zamanlı DX cluster spot'ları ve ADIF logları üzerinde çalışır ve her sonucu pencerenin üçte ikisini kaplayan bir haritada gösterir; veriler ve hesaplar sağdaki üçte birlik bölümdedir.
@@ -170,6 +170,7 @@ LI|Scatter trail görünümünün sonuçları en olası scatter point'i (6 karak
 LI|0.8.3 sürümünden itibaren F.A.I. hesapları «Avrupa'da FAI 144 MHz» atlasınınkilerdir (küresel Dünya, seçilen yılın IGRF-14 alanı): 1,5° içinde tutarlı, 3° içinde doğrulanmalı, üstünde tutarsız. Scatter trail görünümü 100 ve 120 km yerini, ±1° ve ±3° çizgilerini ve atlasın bantlarını da çizer; Kırılma kutusu yalnızca aurora için geçerlidir.
 LI|IGRF alanı yılı: hesaplarda kullanılan manyetik alanın yılı (varsayılan içinde bulunulan yıl; doğrulama vakaları kendi yıllarını koyar).
 LI|Yer çizgileri: A istasyonu için sapma (doğru karşı istasyon 0° çizgisine düşer) ya da Isoflection loci K9SE (+x çizgisindeki istasyon −x çizgisindekiyle görüşür), 0'dan ±20°'ye. Scatter trail görünümünde çizgiler kendiliğinden en tutarlı noktadan başlar; bu nokta diğer çiftlerin son F.A.I. spotlarıyla da seçilir; tablo α1, α2, toplam ve sapmayı verir.
+LI|Gösterge, Kırmızı-yeşil yönler (QTF A ve B), Yer çizgisi adımı: gösterge kutusunu (çift, tarih ve saat, mesafe, merkez ve çift sayısı, iki sütunda öğeler) ve yön panelini gösterir veya gizler; adım yer çizgilerini atlastaki gibi ya da ±20°'ye kadar her 1, 2, 5 veya 10°'de çizer.
 LI|Donanım (DL5MCG [6]): 144 MHz'de F.A.I. için en az uzun bir yagi ve 100 W gerekir (SV1DH 8 elemanlı bir anten ve 50 W ile de çalışılmıştır). Anten karşı istasyona değil, programın gösterdiği scatter point'e yönlendirilir.
 P|Model için hesaplama mümkün değilse Hesaplama yapılamıyor iletisi görünür ve başka hiçbir sonuç gösterilmez. Alttaki F.A.I. spot'ları tablosu FAI olarak bildirilen spot'ları listeler; bir spot'a tıklamak onun istasyon çiftini yükler.
 LI|Haritadaki ve tablodaki F.A.I. spot'ları, AYARLAR filtrelerinde seçilen dönemin spot'larıdır (başlangıçta 24 saat); tablo UTC, MHz, DX, Spotter, km ve Yorum verir.

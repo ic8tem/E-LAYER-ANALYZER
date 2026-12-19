@@ -1,5 +1,5 @@
 TITLE|Notendahandbók E-LAYER ANALYZER
-SUB|Ítarleg notendahandbók - umsjón: Costantino IC8TEM - útgáfa 0.8.3, desember 2026. Tölur í hornklofum vísa á flipann HEIMILDIR; jöfnur og val útreikninga eru á flipanum YFIRLIT YFIR VAL ÚTREIKNINGA.
+SUB|Ítarleg notendahandbók - umsjón: Costantino IC8TEM - útgáfa 0.8.4, desember 2026. Tölur í hornklofum vísa á flipann HEIMILDIR; jöfnur og val útreikninga eru á flipanum YFIRLIT YFIR VAL ÚTREIKNINGA.
 H1|1. Áður en hafist er handa
 H2|1.1 Hvað forritið gerir
 P|E-LAYER ANALYZER sameinar í einu forriti verkfærin til að rannsaka þær útbreiðsluaðferðir á VHF sem fara um E-lag jónhvolfsins: sporadic-E, einnig fjölstökk og milli heimsálfa, F.A.I. (óreglur sem raðast eftir segulsviðinu), meteor scatter, með innbyggða forritinu YA-MS, og radíónorðurljós. Það vinnur með spot frá DX-klösum í rauntíma og með ADIF-dagbækur, og sýnir hverja niðurstöðu á korti sem tekur tvo þriðju gluggans, með gögnum og útreikningum í hægri þriðjungnum.
@@ -170,6 +170,7 @@ LI|Niðurstöður sýnarinnar Scatter trail sýna líklegasta scatter point (6 s
 LI|Frá útgáfu 0.8.3 eru útreikningar F.A.I. þeir sömu og í atlasinum „FAI 144 MHz í Evrópu“ (kúlulaga jörð, IGRF-14-svið valins árs): samræmi innan 1,5°, þarf að athuga innan 3°, annars ekki samræmi. Sýnin Scatter trail teiknar einnig ferilinn í 100 og 120 km, línurnar ±1° og ±3° og belti atlasins; reiturinn Ljósbrot gildir aðeins um norðurljós.
 LI|Ár IGRF-sviðs: ár segulsviðsins sem notað er í útreikningum (sjálfgefið yfirstandandi ár; prófunartilvikin setja sitt eigið).
 LI|Jarðlínur: Frávik fyrir stöð A (rétta mótstöðin lendir á 0°-línunni) eða Isoflection loci K9SE (stöðin á línunni +x hefur samband við þá á línunni −x), frá 0 til ±20°. Í sýninni Scatter trail fara línurnar sjálfar frá samræmdasta punktinum, sem er einnig valinn með nýlegum F.A.I.-spotum annarra para; taflan gefur α1, α2, summu og frávik.
+LI|Skýringar, Rauð-grænar stefnur (QTF A og B), Skref jarðlína: sýna eða fela skýringareitinn (par, dagsetning og tími, fjarlægð, miðja og fjöldi para, liðir í tveimur dálkum) og stefnureitinn; skrefið teiknar jarðlínurnar eins og atlasinn eða á 1, 2, 5 eða 10° fresti upp í ±20°.
 LI|Búnaður (DL5MCG [6]): fyrir F.A.I. á 144 MHz þarf a.m.k. langt yagi-loftnet og 100 W (SV1DH var einnig unninn með 8 staka loftneti og 50 W). Loftnetinu er beint að scatter point sem forritið gefur upp, ekki að mótstöðinni.
 P|Ef útreikningurinn er ekki mögulegur samkvæmt líkaninu birtast skilaboðin Útreikningur ekki mögulegur og engar aðrar niðurstöður eru sýndar. Neðst sýnir taflan F.A.I.-spot þau spot sem merkt eru FAI; smellur á spot hleður stöðvapari þess.
 LI|F.A.I.-spot á kortinu og í töflunni eru þau frá tímabilinu sem valið er í síum STILLINGAR (sjálfgefið 24 klukkustundir); taflan sýnir UTC, MHz, DX, Spotter, km og Athugasemd.

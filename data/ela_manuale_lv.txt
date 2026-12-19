@@ -1,5 +1,5 @@
 TITLE|E-LAYER ANALYZER lietošanas rokasgrāmata
-SUB|Padziļināta lietošanas rokasgrāmata - sagatavoja Costantino IC8TEM - versija 0.8.3, 2026. gada decembris. Skaitļi kvadrātiekavās norāda uz cilni AVOTI; formulas un aprēķinu izvēles ir cilnē APRĒĶINU IZVĒĻU KOPSAVILKUMS.
+SUB|Padziļināta lietošanas rokasgrāmata - sagatavoja Costantino IC8TEM - versija 0.8.4, 2026. gada decembris. Skaitļi kvadrātiekavās norāda uz cilni AVOTI; formulas un aprēķinu izvēles ir cilnē APRĒĶINU IZVĒĻU KOPSAVILKUMS.
 H1|1. Pirms sākt
 H2|1.1 Ko programma dara
 P|E-LAYER ANALYZER apvieno vienā programmā rīkus to VHF izplatīšanās veidu izpētei, kas norit caur jonosfēras E slāni: sporādisko E, arī vairāklēcienu un starpkontinentālo, F.A.I. (ar magnētisko lauku saskaņotās nehomogenitātes), meteor scatter ar iebūvēto programmu YA-MS un radio auroru. Tā strādā ar DX klasteru spotiem reāllaikā un ar ADIF žurnāliem un parāda katru rezultātu kartē, kas aizņem divas trešdaļas loga, bet dati un aprēķini ir labajā trešdaļā.
@@ -170,6 +170,7 @@ LI|Skata Scatter trail rezultātos norādīts varbūtīgākais scatter point (6 
 LI|No versijas 0.8.3 F.A.I. aprēķini ir atlanta “FAI 144 MHz Eiropā” aprēķini (sfēriska Zeme, izvēlētā gada IGRF-14 lauks): saskanīgs 1,5° robežās, jāpārbauda 3° robežās, virs tā nesaskanīgs. Skats Scatter trail zīmē arī vietu 100 un 120 km augstumā, līnijas ±1° un ±3° un atlanta joslas; rūtiņa Refrakcija attiecas tikai uz polārblāzmu.
 LI|IGRF lauka gads: aprēķinos izmantotā magnētiskā lauka gads (pēc noklusējuma kārtējais gads; pārbaudes gadījumi iestata savu).
 LI|Zemes līnijas: Novirze stacijai A (pareizais korespondents krīt uz 0° līnijas) vai Isoflection loci K9SE (stacija uz līnijas +x strādā ar to uz līnijas −x), no 0 līdz ±20°. Skatā Scatter trail līnijas pašas sākas no saskanīgākā punkta, kas izvēlēts arī ar citu pāru nesenajiem F.A.I. spotiem; tabula dod α1, α2, summu un novirzi.
+LI|Leģenda, Sarkani zaļie virzieni (QTF A un B), Zemes līniju solis: parāda vai paslēpj leģendas lodziņu (pāris, datums un laiks, attālums, centrs un pāru skaits, ieraksti divās kolonnās) un virzienu paneli; solis zīmē zemes līnijas kā atlantā vai ik pēc 1, 2, 5 vai 10° līdz ±20°.
 LI|Aprīkojums (DL5MCG [6]): F.A.I. 144 MHz joslā vajag vismaz garu yagi un 100 W (ar SV1DH strādāja arī ar 8 elementu antenu un 50 W). Antenu vērš uz programmas norādīto scatter point, nevis uz korespondentu.
 P|Ja pēc modeļa aprēķins nav iespējams, parādās ziņojums Aprēķins nav iespējams un citi rezultāti netiek rādīti. Apakšā tabula F.A.I. spoti uzskaita spotus, kas atzīmēti kā FAI; klikšķis uz spota ielādē tā staciju pāri.
 LI|F.A.I. spoti kartē un tabulā ir no perioda, kas izvēlēts cilnes IESTATĪJUMI filtros (sākotnēji 24 stundas); tabulā ir UTC, MHz, DX, Spotter, km un Komentārs.

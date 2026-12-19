@@ -1,5 +1,5 @@
 TITLE|Instrukcja obsługi E-LAYER ANALYZER
-SUB|Szczegółowa instrukcja obsługi - opracował Costantino IC8TEM - wersja 0.8.3, grudzień 2026. Liczby w nawiasach kwadratowych odsyłają do zakładki ŹRÓDŁA; wzory i wybory obliczeniowe znajdują się w zakładce PODSUMOWANIE WYBORÓW OBLICZENIOWYCH.
+SUB|Szczegółowa instrukcja obsługi - opracował Costantino IC8TEM - wersja 0.8.4, grudzień 2026. Liczby w nawiasach kwadratowych odsyłają do zakładki ŹRÓDŁA; wzory i wybory obliczeniowe znajdują się w zakładce PODSUMOWANIE WYBORÓW OBLICZENIOWYCH.
 H1|1. Zanim zaczniesz
 H2|1.1 Co robi program
 P|E-LAYER ANALYZER łączy w jednym programie narzędzia do badania rodzajów propagacji VHF, które przechodzą przez warstwę E jonosfery: E-sporadycznego, także wieloskokowego i pozakontynentalnego, F.A.I. (nieregularności zorientowanych wzdłuż pola magnetycznego), meteor scatter, ze zintegrowanym programem YA-MS, oraz zorzy radiowej. Pracuje na spotach z DX clusterów w czasie rzeczywistym i na logach ADIF, a każdy wynik pokazuje na mapie zajmującej dwie trzecie okna, z danymi i obliczeniami w prawej jednej trzeciej.
@@ -170,6 +170,7 @@ LI|Wyniki widoku Scatter trail podają najbardziej prawdopodobny scatter point (
 LI|Od wersji 0.8.3 obliczenia F.A.I. są takie jak w atlasie „FAI 144 MHz w Europie” (kulista Ziemia, pole IGRF-14 wybranego roku): zgodne w granicach 1,5°, do sprawdzenia w granicach 3°, powyżej niezgodne. Widok Scatter trail rysuje też miejsce na 100 i 120 km, linie ±1° i ±3° oraz pasy atlasu; pole Refrakcja dotyczy tylko zorzy.
 LI|Rok pola IGRF: rok pola magnetycznego używanego w obliczeniach (domyślnie bieżący rok; przypadki testowe ustawiają własny).
 LI|Linie na ziemi: Odchyłka dla stacji A (właściwy korespondent leży na linii 0°) albo Isoflection loci K9SE (stacja na linii +x łączy się ze stacją na linii −x), od 0 do ±20°. W widoku Scatter trail linie same wychodzą z najbardziej zgodnego punktu, wybranego także według niedawnych spotów F.A.I. innych par; tabela podaje α1, α2, sumę i odchyłkę.
+LI|Legenda, Kierunki czerwono-zielone (QTF A i B), Krok linii na ziemi: pokazują lub ukrywają ramkę legendy (para, data i godzina, odległość, środek i liczba par, pozycje w dwóch kolumnach) oraz panel kierunków; krok rysuje linie na ziemi jak w atlasie lub co 1, 2, 5 albo 10° do ±20°.
 LI|Wyposażenie (DL5MCG [6]): do F.A.I. na 144 MHz potrzebna jest co najmniej długa yagi i 100 W (z SV1DH nawiązano łączność także przy antenie 8-elementowej i 50 W). Antenę kieruje się na scatter point wskazany przez program, a nie na korespondenta.
 P|Jeśli według modelu obliczenie nie jest możliwe, pojawia się komunikat Obliczenie niemożliwe i nie jest pokazywany żaden inny wynik. Na dole tabela Spoty F.A.I. wyświetla spoty zadeklarowane jako FAI; kliknięcie spotu wczytuje jego parę stacji.
 LI|Spoty F.A.I. na mapie i w tabeli pochodzą z okresu wybranego w filtrach zakładki USTAWIENIA (domyślnie 24 godziny); tabela podaje UTC, MHz, DX, Spotter, km i Komentarz.
