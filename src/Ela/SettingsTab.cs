@@ -157,7 +157,7 @@ namespace ELA
                 Txt(Lang.T("PSKReporter: le stazioni in MSK144, FSK441, PSK2K e JTMS ricevute via UDP si mandano col tuo nominativo come ricevitore, solo se il tuo programma digitale non manda già i suoi rapporti. Scambio: i messaggi MS fra due stazioni che decodifichi vanno, cifrati, al destinatario se usa YA-MS o E-LAYER ANALYZER, attraverso tre server MQTT pubblici; tu ricevi quelli rivolti a te. Limiti: chiunque può pubblicare una chiave falsa per un nominativo o mandare messaggi finti, e il nominativo nascosto nell'argomento si ricava da un elenco di nominativi; si tratta comunque di messaggi radio."), true)));
 
             // aggiornamenti
-            CheckBox cChk = Ui.C(Lang.T("Controlla gli aggiornamenti all'avvio e ogni 30 minuti"), Station.Cfg.GetB("agg_controlla", true));
+            CheckBox cChk = Ui.C(Lang.T("Controlla gli aggiornamenti all'avvio e ogni 15 minuti"), Station.Cfg.GetB("agg_controlla", true));
             CheckBox cAuto = Ui.C(Lang.T("Aggiornamento automatico e silenzioso: scarica e installa la nuova versione senza chiedere"), Station.Cfg.GetB("agg_automatici", true));
             cChk.IsCheckedChanged += (s, e) => { Station.Cfg.Set("agg_controlla", cChk.IsChecked == true); cAuto.IsEnabled = cChk.IsChecked == true; Station.Save(); };
             cAuto.IsCheckedChanged += (s, e) => { Station.Cfg.Set("agg_automatici", cAuto.IsChecked == true); Station.Save(); };
