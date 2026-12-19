@@ -601,9 +601,12 @@ namespace ELA
                     bool ba = Geo.DistanceKmFast(x.LatS, x.LonS, bLat, bLon) < 20 && Geo.DistanceKmFast(x.LatD, x.LonD, aLat, aLon) < 20;
                     if ((ab || ba) && x.Utc > last) last = x.Utc;
                 }
+            // correzione (0.8.4): senza spot della coppia si mostra l'anno solo se il campo e' di un altro anno (caso datato o anno scelto),
+            // altrimenti la data e l'ora del calcolo
             double py = PresetYear();
+            bool other = !double.IsNaN(py) && (int)Math.Floor(py) != DateTime.UtcNow.Year;
             string when = last > DateTime.MinValue ? last.ToString("d MMMM yyyy HH:mm", CultureInfo.CurrentCulture) + " UTC"
-                : !double.IsNaN(py) ? Math.Floor(py).ToString(CultureInfo.InvariantCulture)
+                : other ? Math.Floor(py).ToString(CultureInfo.InvariantCulture)
                 : DateTime.UtcNow.ToString("d MMMM yyyy HH:mm", CultureInfo.CurrentCulture) + " UTC";
             string loc = double.IsNaN(cLat) ? "—" : Geo.LatLonToLoc(cLat, cLon, 4);
             string sub = double.IsNaN(bLat) ? Lang.F("{0} · centro {1}", when, loc) : Lang.F("{0} · {1:F0} km · centro {2}", when, Geo.DistanceKm(aLat, aLon, bLat, bLon), loc);
