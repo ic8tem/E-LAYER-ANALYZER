@@ -19,7 +19,7 @@ namespace ELA
     {
         public const double R = 6371.0;   // raggio della Terra sferica dell'atlante (km)
         // tolleranza in gradi: 1,5 come l'atlante (di partenza); 0,75 come K9SE o 3 dalle Impostazioni (richiesta dell'autore, 19/12/2026)
-        public static double Tol = 1.5;
+        public static double Tol = 0.75;   // tolleranza di partenza 0,75 gradi come K9SE (0.8.5, approvata dall'autore: striscia di 50 km di DL4MEA)
 
         public static Geo.V3 P(double lat, double lon, double hKm)
         {

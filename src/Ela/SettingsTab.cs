@@ -140,7 +140,7 @@ namespace ELA
 
             // tolleranza del F.A.I. (richiesta dell'autore, 19/12/2026): 0,75 come K9SE, 1,5 come l'atlante (di partenza), 3 gradi
             double[] tolV = { 0.75, 1.5, 3.0 };
-            double tol0 = Station.Cfg.GetD("fai_tolleranza", 1.5);
+            double tol0 = Station.Cfg.GetD("fai_tolleranza", 0.75);   // di partenza 0,75 gradi dalla 0.8.5
             ComboBox cTol = Ui.Combo(new[] { Lang.T("0,75° (K9SE, SE-PROP)"), Lang.T("1,5° (atlante FAI Europa)"), "3°" }, tol0 < 1 ? 0 : tol0 > 2 ? 2 : 1, 220);
             cTol.SelectionChanged += (s, e) => { double v = tolV[Math.Max(0, cTol.SelectedIndex)]; Station.Cfg.Set("fai_tolleranza", v); FaiAtlas.Tol = v; Station.Save(); };
             root.Children.Add(Section(Lang.T("Tolleranza del F.A.I."), Pal.Orange, cTol,

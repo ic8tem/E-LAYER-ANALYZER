@@ -30,7 +30,7 @@ namespace ELA
         readonly TextBox txtA, txtB;
         readonly NumericUpDown numH, numElev, numYear;
         readonly ComboBox cmbIso, cmbStep;
-        readonly CheckBox chkLeg, chkQtf;   // miglioria (0.8.4, richiesta dell'autore): legenda e puntamenti rosso-verde a scelta
+        readonly CheckBox chkLeg, chkQtf, chkAlfa;   // chkAlfa: etichette alfa come I3LDS (0.8.5, richiesta dell'autore)   // miglioria (0.8.4, richiesta dell'autore): legenda e puntamenti rosso-verde a scelta
         readonly CheckBox chkOval, chkRefr, chkAuSpots;
         readonly SelectableTextBlock txtRes;
         readonly TableView tSpots;
@@ -99,13 +99,15 @@ namespace ELA
             // opzioni della vista (richiesta dell'autore, 19/12/2026): legenda, puntamenti rosso-verde, passo delle linee a terra
             chkLeg = Ui.C(Lang.T("Legenda"), cf.GetB(pfx + "legenda", true));
             chkQtf = Ui.C(Lang.T("Puntamenti rosso-verde (QTF A e B)"), cf.GetB(pfx + "puntamenti", true));
+            chkAlfa = Ui.C(Lang.T("Etichette α (I3LDS)"), cf.GetB(pfx + "etichette_alfa", true));
             cmbStep = Ui.Combo(new[] { Lang.T("come l'atlante (1…5, 10, 15, 20°)"), "1°", "2°", "5°", "10°" }, (int)cf.GetD(pfx + "passo_linee", 0), 150);
             chkLeg.IsCheckedChanged += (s, e) => { map.ShowLegend = chkLeg.IsChecked == true; Save(); map.InvalidateVisual(); };
             chkQtf.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
+            chkAlfa.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
             cmbStep.SelectionChanged += (s, e) => Recalc();
             map.ShowLegend = chkLeg.IsChecked == true;
             numYear.ValueChanged += (s, e) => Recalc();
-            if (Station.Cfg != null) FaiAtlas.Tol = Math.Max(0.25, Math.Min(5, Station.Cfg.GetD("fai_tolleranza", 1.5)));
+            if (Station.Cfg != null) FaiAtlas.Tol = Math.Max(0.25, Math.Min(5, Station.Cfg.GetD("fai_tolleranza", 0.75)));
             cmbIso.SelectionChanged += (s, e) => Recalc();
             if (!aurora) chkRefr.IsVisible = false;
             chkAuSpots = Ui.C(Lang.T("Spot <AU>/<AUR> sulla mappa con il calcolo"), cf.GetB(pfx + "spot_mappa", true));
@@ -183,7 +185,7 @@ namespace ELA
             Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Quota km")), numH, Ui.L(Lang.T("Elev. min °")), numElev, aurora ? (Control)chkOval : cmbPreset, cmbSp, chkRefr), Dock.Top);
             // dalla 0.8.5 resta solo il plot delle isoflection loci di K9SE: lo scarto per la stazione A non ha senso (decisione dell'autore, 19/12/2026)
             if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear), Dock.Top);
-            if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
+            if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, chkAlfa, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
             else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
             TextBlock help = new TextBlock
             {
@@ -273,7 +275,7 @@ namespace ELA
             cf.Set(pfx + "ovale", chkOval.IsChecked == true);
             cf.Set(pfx + "rifrazione", chkRefr.IsChecked == true);
             if (!aurora) { cf.Set(pfx + "anno_igrf", Ui.V(numYear)); cf.Set(pfx + "linee_terra", Math.Max(0, cmbIso.SelectedIndex)); if (cmbStep != null) cf.Set(pfx + "passo_linee", Math.Max(0, cmbStep.SelectedIndex)); }
-            if (chkLeg != null) { cf.Set(pfx + "legenda", chkLeg.IsChecked == true); cf.Set(pfx + "puntamenti", chkQtf.IsChecked == true); }
+            if (chkLeg != null) { cf.Set(pfx + "legenda", chkLeg.IsChecked == true); cf.Set(pfx + "puntamenti", chkQtf.IsChecked == true); cf.Set(pfx + "etichette_alfa", chkAlfa.IsChecked == true); }
             cf.Set(pfx + "spot_mappa", chkAuSpots.IsChecked == true);
         }
 
@@ -808,6 +810,11 @@ namespace ELA
         }
         // tolleranza scelta nelle Impostazioni (richiesta dell'autore, 19/12/2026): i testi tradotti dicono 1,5 gradi (atlante),
         // qui si mette il valore in uso con lo stesso separatore decimale
+        // etichette alfa come I3LDS (DUBUS 3/86) e DL4MEA (DUBUS 1/87): alfa = 90 - c, i contorni vanno da 80 a 100
+        // (miglioria approvata dall'autore, 19/12/2026); la linea 0 e' alfa 90
+        bool AlfaOn => chkAlfa == null || chkAlfa.IsChecked == true;
+        string Alfa(double c, string fmt) => AlfaOn ? " (α " + (90 - c).ToString(fmt, CultureInfo.CurrentCulture) + "°)" : "";
+
         static string TolT(string t)
         {
             if (Math.Abs(FaiAtlas.Tol - 1.5) < 1e-9) return t;
@@ -849,7 +856,7 @@ namespace ELA
                     bool isB = !double.IsNaN(bLat) && Math.Abs(mk.Lat - bLat) < 1e-9 && Math.Abs(mk.Lon - bLon) < 1e-9 && mk.Label == bName;
                     if (!isA && !isB) continue;
                     double cS = FaiAtlas.C(sp, b, FaiAtlas.P(mk.Lat, mk.Lon, 0));
-                    if (k9) mk.Label += "  " + fv(cS);
+                    if (k9) mk.Label += "  " + fv(cS) + Alfa(cS, "0.0");
                     else if (isB) mk.Label += "  " + fv(-(cA + cS));
                 }
             }
@@ -866,7 +873,7 @@ namespace ELA
                     if (ll.Count > before && (!many || Array.IndexOf(IsoLv, lv[i]) >= 0))
                     {
                         MapLine m = ll[before + (ll.Count - before) / 3];
-                        map.Markers.Add(new MapMarker { Lat = m.Pts[0].Y, Lon = m.Pts[0].X, Radius = 0.1, Fill = c, Stroke = c, Label = lev.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "°", LabelColor = c });
+                        map.Markers.Add(new MapMarker { Lat = m.Pts[0].Y, Lon = m.Pts[0].X, Radius = 0.1, Fill = c, Stroke = c, Label = lev.ToString("+0;-0;0", CultureInfo.InvariantCulture) + "°" + (k9 ? Alfa(lev, "0") : ""), LabelColor = c });
                     }
                 }
             // K9SE: zone dei corrispondenti di A come un evidenziatore giallo (richiesta dell'autore, 19/12/2026):
@@ -885,12 +892,12 @@ namespace ELA
             // seconda colonna del fumetto: linee a terra (atlante: -x e +x sulla stessa riga)
             map.BoxItems.Add(new MapBoxItem { Kind = 9 });
             map.BoxItems.Add(new MapBoxItem { Kind = 3, Text = k9 ? Lang.T("Isoflection loci (K9SE): angolo dal punto di diffusione") : Lang.F("Scarto α1+α2−180° per {0} (atlante)", aName) });
-            BoxLine("0°", zero, 3, false);
+            BoxLine("0°" + (k9 && AlfaOn ? "  (α 90°)" : ""), zero, 3, false);
             foreach (double m in lv)
             {
                 if (many && Array.IndexOf(IsoLv, m) < 0) continue;
                 string v = m.ToString(CultureInfo.InvariantCulture);
-                if (k9) BoxLine("±" + v + "°", Vis(PairColorAny(m), light), 2, m >= 10);
+                if (k9) BoxLine("±" + v + "°" + (AlfaOn ? "  (α " + (90 - m).ToString(CultureInfo.InvariantCulture) + "° / " + (90 + m).ToString(CultureInfo.InvariantCulture) + "°)" : ""), Vis(PairColorAny(m), light), 2, m >= 10);
                 else map.BoxItems.Add(new MapBoxItem { Text = "−" + v + "° / +" + v + "°", Color = Vis(SignColorAny(m), light), Color2 = Vis(SignColorAny(-m), light), Kind = 1, Width = 2, Dashed = m >= 10 });
             }
             if (k9) map.BoxItems.Add(new MapBoxItem { Text = Lang.F("corrispondenti di {0}", aName), Color = Evid(light), Kind = 0 });
