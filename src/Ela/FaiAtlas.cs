@@ -18,7 +18,8 @@ namespace ELA
     public static class FaiAtlas
     {
         public const double R = 6371.0;   // raggio della Terra sferica dell'atlante (km)
-        public const double Tol = 1.5;    // tolleranza dell'atlante (gradi)
+        // tolleranza in gradi: 1,5 come l'atlante (di partenza); 0,75 come K9SE o 3 dalle Impostazioni (richiesta dell'autore, 19/12/2026)
+        public static double Tol = 1.5;
 
         public static Geo.V3 P(double lat, double lon, double hKm)
         {

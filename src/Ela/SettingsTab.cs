@@ -138,6 +138,14 @@ namespace ELA
             root.Children.Add(Section(Lang.T("Allerta F.A.I."), Pal.Orange, cFai,
                 Txt(Lang.T("Regole dell'articolo IC8FAX-IC8TEM (2011): da maggio a settembre, fra le 18 e le 24 ora locale, dopo una nube Es in 50, 70 o 144 MHz a 300-1300 km dalla tua stazione, se la linea di massima ricezione passa dove ci sono stazioni. F.A.I. in corso: spot F.A.I. negli ultimi 30 minuti."), true)));
 
+            // tolleranza del F.A.I. (richiesta dell'autore, 19/12/2026): 0,75 come K9SE, 1,5 come l'atlante (di partenza), 3 gradi
+            double[] tolV = { 0.75, 1.5, 3.0 };
+            double tol0 = Station.Cfg.GetD("fai_tolleranza", 1.5);
+            ComboBox cTol = Ui.Combo(new[] { Lang.T("0,75° (K9SE, SE-PROP)"), Lang.T("1,5° (atlante FAI Europa)"), "3°" }, tol0 < 1 ? 0 : tol0 > 2 ? 2 : 1, 220);
+            cTol.SelectionChanged += (s, e) => { double v = tolV[Math.Max(0, cTol.SelectedIndex)]; Station.Cfg.Set("fai_tolleranza", v); FaiAtlas.Tol = v; Station.Save(); };
+            root.Children.Add(Section(Lang.T("Tolleranza del F.A.I."), Pal.Orange, cTol,
+                Txt(Lang.T("Scarto massimo α1 + α2 − 180° perché un punto o una stazione siano coerenti nel F.A.I.: 0,75° come K9SE, 1,5° come l'atlante FAI Europa (di partenza), 3° più largo. Vale per la scia, le linee a terra, l'evidenziatore e i conteggi degli spot; l'aurora resta a 3°."), true)));
+
             // invii in rete della parte YA-MS (attivi di partenza, scelta dell'autore del 26/11/2026; impostazioni in config.ini)
             Config yc = MsCollector.Cfg;
             CheckBox cRel = Ui.C(Lang.T("Rimanda a PSKReporter le stazioni MS che decodifichi, se il programma digitale non lo fa"), yc == null || yc.GetB("psk_rimando", true));
