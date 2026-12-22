@@ -32,6 +32,7 @@ namespace ELA
         readonly ComboBox cmbIso, cmbStep;
         readonly CheckBox chkLeg, chkQtf, chkAlfa;   // chkAlfa: etichette alfa come I3LDS (0.8.5, richiesta dell'autore)   // miglioria (0.8.4, richiesta dell'autore): legenda e puntamenti rosso-verde a scelta
         readonly CheckBox chkOval, chkRefr, chkAuSpots;
+        readonly CheckBox chkCov, chkEll;   // 0.9.0 (approvate dall'autore il 19/12/2026): copertura della stazione A (DF5AI [109]) ed ellisse limite aurorale (Pocock 1990 [111])
         readonly SelectableTextBlock txtRes;
         readonly TableView tSpots;
         readonly TextBlock lblSw;
@@ -110,6 +111,10 @@ namespace ELA
             if (Station.Cfg != null) FaiAtlas.Tol = Math.Max(0.25, Math.Min(5, Station.Cfg.GetD("fai_tolleranza", 0.75)));
             cmbIso.SelectionChanged += (s, e) => Recalc();
             if (!aurora) chkRefr.IsVisible = false;
+            chkCov = Ui.C(Lang.T("Copertura della stazione A (DF5AI)"), cf.GetB(pfx + "copertura", false));
+            chkEll = Ui.C(Lang.T("Ellisse limite aurorale (Pocock)"), cf.GetB(pfx + "ellisse", true));
+            chkCov.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
+            chkEll.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
             chkAuSpots = Ui.C(Lang.T("Spot <AU>/<AUR> sulla mappa con il calcolo"), cf.GetB(pfx + "spot_mappa", true));
             chkAuSpots.IsCheckedChanged += (s, e) => Recalc();
             chkRefr.IsCheckedChanged += (s, e) => Recalc();
@@ -187,6 +192,7 @@ namespace ELA
             if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear), Dock.Top);
             if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, chkAlfa, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
             else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
+            Ui.Dock(right, aurora ? Ui.Row(chkCov, chkEll) : Ui.Row(chkCov), Dock.Top);   // 0.9.0
             TextBlock help = new TextBlock
             {
                 Text = Lang.T("A e B: nominativo (cercato in CALL3) e/o locator; A vuoto = la mia stazione. Clic sinistro sulla mappa = punto di riflessione da verificare (iso-riflessione); clic destro = posizione di B. \"Verifica il punto consigliato\" mostra le linee di iso-riflessione sullo scatter point proposto dal programma."),
@@ -277,6 +283,8 @@ namespace ELA
             if (!aurora) { cf.Set(pfx + "anno_igrf", Ui.V(numYear)); cf.Set(pfx + "linee_terra", Math.Max(0, cmbIso.SelectedIndex)); if (cmbStep != null) cf.Set(pfx + "passo_linee", Math.Max(0, cmbStep.SelectedIndex)); }
             if (chkLeg != null) { cf.Set(pfx + "legenda", chkLeg.IsChecked == true); cf.Set(pfx + "puntamenti", chkQtf.IsChecked == true); cf.Set(pfx + "etichette_alfa", chkAlfa.IsChecked == true); }
             cf.Set(pfx + "spot_mappa", chkAuSpots.IsChecked == true);
+            if (chkCov != null) cf.Set(pfx + "copertura", chkCov.IsChecked == true);
+            if (chkEll != null) cf.Set(pfx + "ellisse", chkEll.IsChecked == true);
         }
 
         // "NOMINATIVO LOCATOR", "LOCATOR" o "NOMINATIVO" -> coordinate
@@ -330,6 +338,8 @@ namespace ELA
             if (double.IsNaN(aLat)) impossible = Lang.T("Manca la stazione A: imposta il locator della stazione in alto o scrivilo nella casella Stazione A.");
             else if (cmbMode.SelectedIndex == 1) { if (aurora) Iso(sb); else IsoAtlas(sb); }
             else { if (aurora) Scia(sb); else SciaAtlas(sb); }
+            if (impossible == null && chkCov != null && chkCov.IsChecked == true) Coverage(sb);              // 0.9.0, DF5AI [109]
+            if (aurora && impossible == null && chkEll != null && chkEll.IsChecked == true) AuroraEllipse(sb);   // 0.9.0, Pocock [111]
             if (aurora && impossible == null) AuroraInfo(sb);
             if (aurora && impossible == null && chkAuSpots.IsChecked == true) AuroraSpots(sb);
             if (impossible != null)
@@ -1019,6 +1029,102 @@ namespace ELA
             sb.AppendLine();
             AuroraStation(sb, aLat, aLon, Station.AltKm, aName, Pal.Azure);
             if (!double.IsNaN(bLat)) AuroraStation(sb, bLat, bLon, 0, bName, Pal.Violet);
+            AuroraDoppler(sb);
+        }
+
+        // ------------------------------------------------------------ 0.9.0 (migliorie approvate dall'autore il 19/12/2026)
+
+        // Copertura della stazione A (V. Grassmann DF5AI, «FAI Radius» [109]; geometria del cono anche in Malaga 1986 [108]):
+        // tutti gli scatter point alla quota scelta visibili da A (entro l'orizzonte, elevazione minima) il cui cono di Bragg tocca
+        // la Terra, e l'unione delle loro curve di scatter = zona dove altre stazioni possono ricevere A. Gli azimut da A senza
+        // nessuno scatter point utile sono il settore escluso: li' il cono si apre verso lo spazio.
+        void Coverage(StringBuilder sb)
+        {
+            double Hk = H, minEl = Math.Max(0, Ui.V(numElev));
+            double tol = aurora ? 3.0 : FaiAtlas.Tol;   // aurora: eco entro 2-3 gradi (Lange-Hesse [12]); F.A.I.: tolleranza delle Impostazioni
+            double maxD = Geo.HalfHopKm(minEl, Hk, Geo.K);   // distanza al suolo dello scatter point all'elevazione minima (circa 1150 km a 105 km, DF5AI)
+            Geo.V3 tx = Geo.Ecef(aLat, aLon, 0);
+            HashSet<string> rx = new HashSet<string>();
+            int[] azOk = new int[36], azAll = new int[36];
+            int nSp = 0, nAll = 0; double far = 0;
+            for (double az = 0; az < 360; az += 6)
+                for (double d = 100; d <= maxD; d += 60)
+                {
+                    double la, lo; Geo.DestinationFast(aLat, aLon, az, d, out la, out lo);
+                    Geo.V3 sp = Geo.Ecef(la, lo, Hk), b = Geo.FieldDir(sp);
+                    double s1 = Math.Asin(Math.Max(-1, Math.Min(1, (sp - tx).Unit.Dot(b))));
+                    int bin = (int)(az / 10) % 36;
+                    azAll[bin]++; nAll++;
+                    bool any = false;
+                    for (double raz = 0; raz < 360; raz += 10)
+                    {
+                        double bestOff = 99, bLa = 0, bLo = 0;
+                        for (double rd = 30; rd <= maxD; rd += 30)
+                        {
+                            double ga, go; Geo.DestinationFast(la, lo, raz, rd, out ga, out go);
+                            // condizione di Bragg (k_out - k_in) . B = 0 come FieldAligned.BraggOffDeg; s2 usa il verso invertito (-k_out)
+                            double s2 = Math.Asin(Math.Max(-1, Math.Min(1, (sp - Geo.Ecef(ga, go, 0)).Unit.Dot(b))));
+                            double off = Math.Abs(s1 + s2) * Geo.R2D;
+                            if (off < bestOff) { bestOff = off; bLa = ga; bLo = go; }
+                        }
+                        if (bestOff > tol) continue;
+                        any = true;
+                        rx.Add(Geo.LatLonToLoc(bLa, bLo, 4));
+                        far = Math.Max(far, Geo.DistanceKmFast(aLat, aLon, bLa, bLo));
+                    }
+                    if (!any) continue;
+                    azOk[bin]++; nSp++;
+                    map.Markers.Add(new MapMarker { Lat = la, Lon = lo, Radius = 1.5, Fill = Pal.Green, Stroke = Pal.Green });
+                }
+            foreach (string q in rx)
+            {
+                double ca, co; if (!Geo.LocToLatLon(q, out ca, out co)) continue;
+                map.Cells.Add(new MapCell { Lat0 = ca - 0.5, Lon0 = co - 1, DLat = 1, DLon = 2, Fill = Pal.A(70, Pal.Azure), Tip = Lang.F("{0}: può ricevere {1} via {2}", q, aName, aurora ? "aurora" : "F.A.I.") });
+            }
+            List<string> excl = new List<string>();
+            for (int i = 0; i < 36; i++)
+            {
+                if (azAll[i] == 0 || azOk[i] > 0) continue;
+                int j = i; while (j + 1 < 36 && azAll[j + 1] > 0 && azOk[j + 1] == 0) j++;
+                excl.Add(Lang.F("{0}-{1}°", i * 10, (j + 1) * 10));
+                i = j;
+            }
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("puntini verdi: scatter point utili per A (DF5AI)"), Pal.Green));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("azzurro: zona dove altre stazioni possono ricevere A"), Pal.Azure));
+            sb.AppendLine(Lang.F("Copertura di {0} (DF5AI, «FAI Radius»): {1} scatter point utili su {2} visibili a {3:F0} km di quota (tolleranza {4:F2}°); {5} quadrati raggiungibili, fino a {6:F0} km.",
+                aName, nSp, nAll, Hk, tol, rx.Count, far));
+            sb.AppendLine(excl.Count == 0 ? Lang.T("Nessun settore di azimut escluso da A.")
+                : Lang.F("Azimut da A senza scatter utile (il cono si apre verso lo spazio): {0}.", string.Join(", ", excl)));
+            if (nSp == 0) sb.AppendLine(Lang.T("Da questa posizione il cono non tocca mai la Terra: niente F.A.I. né aurora per via terrestre (DF5AI; Malaga 1986: oltre circa 62° di latitudine geomagnetica)."));
+        }
+
+        // Ellisse limite aurorale (E. Pocock W3EP, «Practical Radio Aurora», QST marzo 1990 [111]): circa 2000 km lungo il meridiano
+        // geomagnetico e 4000 km in direzione est-ovest geomagnetica, centrata sulla stazione A: limite delle distanze in aurora.
+        void AuroraEllipse(StringBuilder sb)
+        {
+            double th = Geo.Bearing(aLat, aLon, Geo.PoleLat, Geo.PoleLon);   // direzione del meridiano geomagnetico
+            const double a = 2000, bk = 1000;                                    // semiassi est-ovest e nord-sud (km)
+            MapLine ln = new MapLine { Color = Pal.Orange, Width = 2, Dashed = true };
+            for (int t = 0; t <= 360; t += 4)
+            {
+                double x = a * Math.Cos(t * Geo.D2R), y = bk * Math.Sin(t * Geo.D2R);   // x: est geomagnetico, y: nord geomagnetico
+                double r = Math.Sqrt(x * x + y * y), brg = th + Math.Atan2(x, y) * Geo.R2D;
+                double la, lo; Geo.Destination(aLat, aLon, Geo.Norm360(brg), r, out la, out lo);
+                ln.Pts.Add(new Point(lo, la));
+            }
+            map.Lines.Add(ln);
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("tratteggio arancio: ellisse limite aurorale (Pocock 1990)"), Pal.Orange));
+            sb.AppendLine(Lang.T("Ellisse limite aurorale (Pocock 1990): circa 2000 km nord-sud e 4000 km est-ovest (geomagnetici) attorno alla stazione A; entrambe le stazioni devono stare entro circa 1100 km dal fronte aurorale e i contatti più lunghi sono est-ovest. I due estremi dell'ellisse non si lavorano nella stessa aurora."));
+        }
+
+        // Doppler atteso in aurora (Pocock 1990 [111]): delta f = 2 v f / c, correnti di elettroni 500-3000 m/s, velocita' equivalente
+        // per le stazioni circa la meta'; verso est di giorno, verso ovest la sera, inversione verso le 22 locali.
+        void AuroraDoppler(StringBuilder sb)
+        {
+            double h = EsClimate.LocalHour(aLon, DateTime.UtcNow);
+            Func<double, double, double> k = (f, v) => 2 * v * f * 1e6 / 3e8 / 1000.0;
+            sb.AppendLine(Lang.F("Doppler atteso (Pocock 1990): 50 MHz {0:F1}-{1:F1} kHz, 144 MHz {2:F1}-{3:F1} kHz, 432 MHz {4:F1}-{5:F1} kHz (tipico-massimo); ora locale di A {6:00}:{7:00}, inversione delle correnti verso le 22 locali.",
+                k(50, 1500), k(50, 3125), k(144, 1500), k(144, 3125), k(432, 1500), k(432, 3125), Math.Floor(h), Math.Floor((h % 1) * 60)));
         }
 
         // Puntamento consigliato di una stazione: lungo la sua linea di perpendicolarita' (eco con raggio perpendicolare a B)

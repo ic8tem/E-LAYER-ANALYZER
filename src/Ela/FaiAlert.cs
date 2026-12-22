@@ -6,6 +6,7 @@
 //  - F.A.I. POSSIBILE: nube Es (spot in singolo salto in 50, 70 o 144 MHz dell'ultima ora) in un'ora locale fra le 18 e le 24,
 //    nei mesi da maggio a settembre (da novembre a marzo nell'emisfero sud), a 300-1300 km dalla propria stazione, vista con
 //    l'elevazione minima, e con la linea di massima ricezione (scarto di Bragg entro 1°) che passa dove ci sono stazioni.
+// 0.9.0: spot Es degli ultimi 90 minuti e consiglio operativo di K4GFG [10] (QST gennaio 1982, letto in originale).
 // Luoghi noti dall'articolo: Ginevra (JN26-JN36), Budapest (JN97), Bruxelles (JO20), Albania (JN92), Corsica (JN41-JN42).
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,7 @@ namespace ELA
     public static class FaiAlert
     {
         public const double MinKm = 300, MaxKm = 1300, TolDeg = 1.0, Hkm = 105;
+        public const double AfterEsMin = 90;   // 0.9.0: finestra degli spot Es per il F.A.I. POSSIBILE (K4GFG [10], Pocock [35])
         public static int Level;                                  // 0 nulla, 1 possibile, 2 in corso
         public static string Text = "";
         public static List<FaiCandidate> Candidates = new List<FaiCandidate>();
@@ -49,7 +51,9 @@ namespace ELA
             if (Station.Valid && Season(now, Station.Lat))
             {
                 double minEl = Math.Max(0, EsModel.DefaultElevMin);
-                foreach (Spot s in SpotStore.Recent(60, x => x.HasBoth && x.EsCandidate && !x.IsTep && (x.Band == "6m" || x.Band == "4m" || x.Band == "2m")))
+                // 0.9.0: spot Es degli ultimi 90 minuti (prima 60): il F.A.I. dura da 30 a 60 minuti piu' dell'Es in 50 MHz e si continua
+                // almeno un'ora dopo la chiusura dei 6 m (K4GFG 1982 [10]); persiste un'ora o piu' dopo l'Es (Pocock 1988 [35])
+                foreach (Spot s in SpotStore.Recent(AfterEsMin, x => x.HasBoth && x.EsCandidate && !x.IsTep && (x.Band == "6m" || x.Band == "4m" || x.Band == "2m")))
                 {
                     double d = s.DistanceKm;
                     if (d < 400 || d > Precursors.MaxHopKm) continue;
@@ -94,6 +98,8 @@ namespace ELA
             foreach (FaiCandidate c in Candidates.Take(3))
                 l.Add(YAMS.Lang.F("F.A.I. POSSIBILE: nube Es su {0} ({1}), {2:F0} km, QTF {3:F0}°, ore {4:00}:{5:00} locali; linea di massima ricezione su {6}.",
                     c.Known.Length > 0 ? YAMS.Lang.T(c.Known) : c.Zone, Geo.LatLonToLoc(c.Lat, c.Lon, 4), c.Km, c.Az, Math.Floor(c.LocalHour), Math.Floor((c.LocalHour % 1) * 60), c.Partners));
+            // 0.9.0: come lavorarlo (K4GFG, QST gennaio 1982 [10]); il 53% vale con la nube Es nella zona giusta per il percorso
+            l.Add(YAMS.Lang.T("Come lavorarlo (K4GFG 1982): 4-5 minuti di trasmissione all'inizio di ogni mezz'ora, a sera inoltrata, e continuare almeno un'ora dopo la chiusura dei 50 MHz. Con l'Es a 50 MHz nella zona giusta per il percorso il F.A.I. a 144 MHz è comparso nel 53% delle serate (Florida-Texas, 1980)."));
             return string.Join("\n", l);
         }
     }

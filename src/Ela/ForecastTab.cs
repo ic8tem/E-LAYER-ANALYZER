@@ -160,7 +160,7 @@ namespace ELA
 
         static string F1(double v) { return double.IsNaN(v) ? "-" : v.ToString("F1", CultureInfo.CurrentCulture); }
         static Color Opaque(Color c) { return Color.FromRgb(c.R, c.G, c.B); }
-        static string TrendText(EsCloud c) { return c.Trend > 0 ? "▲ " + Lang.T("in formazione") : c.Trend < 0 ? "▼ " + Lang.T("in calo") : "● " + Lang.T("stabile"); }
+        static string TrendText(EsCloud c) { return (c.Trend > 0 ? "▲ " + Lang.T("in formazione") : c.Trend < 0 ? "▼ " + Lang.T("in calo") : "● " + Lang.T("stabile")) + (c.Persistent ? " ⏱" : ""); }   // 0.9.0: ⏱ nube persistente [103]
 
         void FillTables()
         {
@@ -234,6 +234,7 @@ namespace ELA
             foreach (double f in new[] { 4.0, 6.0, 8.5, 12.0, 17.0, 25.0 })
                 map.Legend.Add(new KeyValuePair<string, Color>(f < 5 ? "< 5 MHz" : f < 7 ? "5-7 MHz" : f < 10 ? "7-10 MHz" : f < 14 ? "10-14 MHz" : f < 20 ? "14-20 MHz" : "≥ 20 MHz", Opaque(EsTab.FoEsColor(f))));
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("▲ nube in formazione, ▼ in calo"), Pal.Orange));
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("⏱ nube persistente (almeno 12 minuti)"), Pal.Fore));   // 0.9.0 [103]
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("verde: primo salto utile; viola: doppio salto Es"), Pal.Violet));
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("tratteggio azzurro: tratta in condotto (tropo + Es)"), Pal.Azure));
             map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("giallo: arrivo sulla terra; anello grigio: arrivo in mare"), Pal.Yellow));
@@ -262,6 +263,13 @@ namespace ELA
             sb.AppendLine(EsForecast.KindName(h.Kind).ToUpperInvariant() + " – " + BandLabel);
             sb.AppendLine(Lang.F("Nube {0}: foEs {1:F1} MHz, {2}, {3} spot", c.Loc, c.BestFoEs, TrendText(c), c.Spots) + (!double.IsNaN(c.GiroFoEs) ? ", " + Lang.F("ionosonda {0} {1:F1} MHz", c.GiroName, c.GiroFoEs) : "") + ".");
             sb.AppendLine(Lang.F("Quando: {0}.", h.Window));
+            // 0.9.0: climatologia, ora locale della nube, persistenza e scala delle bande [103] [104] [106] [35]
+            if (!double.IsNaN(c.Prior))
+                sb.AppendLine(Lang.F("Climatologia sopra la nube: {0}, {1:F0}% del massimo; ora locale della nube {2}.", EsClimate.RegimeName(c.Regime), 100 * c.Prior,
+                    TimeSpan.FromHours(c.LocalHour).ToString(@"hh\:mm", CultureInfo.InvariantCulture)));
+            sb.AppendLine(c.Persistent ? Lang.F("Nube persistente: spot da {0:F0} minuti (Bailey 1955: un Es dura almeno 12 minuti).", c.PersistMin)
+                                       : Lang.F("Nube giovane: spot da {0:F0} minuti (sotto i 12 minuti potrebbero essere anche scie meteoriche lunghe).", c.PersistMin));
+            if (h.FMHz > 100 && !c.HasLowerBand) sb.AppendLine(Lang.T("Nessuno spot in 50 o 70 MHz su questa nube: in 144 MHz il punteggio è dimezzato (scala delle bande)."));
             if (h.Kind == HypKind.TropoEs)
             {
                 sb.AppendLine(Lang.F("Tratta in condotto dalla stazione ad A′ {0}: {1:F0} km ({2}).", Geo.LatLonToLoc(h.VLat, h.VLon, 6), h.TropoKm, h.DuctSource));

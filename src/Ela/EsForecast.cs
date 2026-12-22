@@ -35,8 +35,19 @@ namespace ELA
         public double GiroFoEs = double.NaN; public string GiroName = "";
         public HashSet<string> Bands = new HashSet<string>();
         public DateTime Last;
+        public DateTime First = DateTime.MaxValue;   // primo spot della nube nella finestra (0.9.0)
         public double SumW, SumLat, SumLon;
-        public double Score { get { return Math.Min(1, 0.6 * Math.Min(1, Spots / 4.0) + (Bands.Count > 1 ? 0.2 : 0) + (!double.IsNaN(GiroFoEs) ? 0.2 : 0) + (Spots == 0 && !double.IsNaN(GiroFoEs) ? 0.3 : 0)); } }
+        // 0.9.0 (migliorie approvate dall'autore il 18/12/2026, fonti [103] [104] [106] [35]):
+        public double Prior = double.NaN;            // climatologia relativa 0..1 sopra la nube (EsClimate.Prior)
+        public EsClimate.Regime Regime;              // medie latitudini, zona aurorale, zona equatoriale
+        public double LocalHour = double.NaN;        // ora locale della nube (punto medio), non UTC
+        // minuti fra il primo e l'ultimo spot: dai 12 minuti in su la nube e' «persistente» (criterio di Bailey 1955 [103])
+        public double PersistMin { get { return First == DateTime.MaxValue || Last < First ? 0 : (Last - First).TotalMinutes; } }
+        public bool Persistent { get { return PersistMin >= EsClimate.PersistMin; } }
+        // scala delle bande ([103], [35]): le bande alte stanno dentro le basse; c'e' la banda inferiore se la nube ha spot in 50 o 70 MHz
+        public bool HasLowerBand { get { return Bands.Contains("6m") || Bands.Contains("4m"); } }
+        public double Score { get { return Math.Min(1, 0.6 * Math.Min(1, Spots / 4.0) + (Bands.Count > 1 ? 0.2 : 0) + (!double.IsNaN(GiroFoEs) ? 0.2 : 0) + (Spots == 0 && !double.IsNaN(GiroFoEs) ? 0.3 : 0)
+            + (Persistent ? 0.1 : 0)); } }   // 0.9.0: piu' fiducia alla nube persistente [103]
         public double BestFoEs { get { return Math.Max(double.IsNaN(FoEs) ? 0 : FoEs, double.IsNaN(GiroFoEs) ? 0 : GiroFoEs); } }
         public string Loc { get { return Geo.LatLonToLoc(Lat, Lon, 4); } }
     }
@@ -98,7 +109,18 @@ namespace ELA
         static bool EsSpot(Spot x)
         {
             return x.HasBoth && x.EsCandidate && !EsModel.Ft8Isolated50(x) && !x.IsTep && !EsModel.IsAtlanticTropoCandidate(x)
-                && (x.Band == "10m" || x.Band == "8m" || x.Band == "6m" || x.Band == "4m" || (x.Band == "2m" && x.DistanceKm >= EsModel.MinKm144));
+                && (x.Band == "10m" || x.Band == "8m" || x.Band == "6m" || x.Band == "4m" || (x.Band == "2m" && x.DistanceKm >= EsModel.MinKm144))
+                && !AuroralSuspect(x);   // 0.9.0: cautela Es/aurora nella zona aurorale [103]
+        }
+
+        // 0.9.0: di sera nella zona aurorale, con Kp >= 4 o dentro l'ovale, lo spot non dice dove sta una nube Es (puo' essere aurora),
+        // salvo che lo spot dichiari <ES>
+        public static bool AuroralSuspect(Spot x)
+        {
+            if (!x.HasBoth || x.Prop == "ES") return false;
+            double la, lo;
+            Geo.IntermediateFast(x.LatS, x.LonS, x.LatD, x.LonD, 0.5, out la, out lo);
+            return EsClimate.AuroralCaution(la, lo, x.Utc);
         }
 
         public static List<EsCloud> Clouds(double H, DateTime now, IEnumerable<Spot> spots, bool giro)
@@ -125,6 +147,7 @@ namespace ELA
                 c.RadiusKm = Math.Max(c.RadiusKm, Math.Min(EsModel.CloudMatchKm, Geo.DistanceKmFast(c.Lat, c.Lon, m.Lat, m.Lon)));
                 c.Spots++; c.Bands.Add(t.Item2.Band);
                 if (t.Item2.Utc > c.Last) c.Last = t.Item2.Utc;
+                if (t.Item2.Utc < c.First) c.First = t.Item2.Utc;   // 0.9.0: persistenza [103]
                 bool recent = (now - t.Item2.Utc).TotalMinutes <= RecentMin;
                 if (recent) c.FoEs = double.IsNaN(c.FoEs) ? t.Item1.FoEsMin : Math.Max(c.FoEs, t.Item1.FoEsMin);
                 else c.FoEsOld = double.IsNaN(c.FoEsOld) ? t.Item1.FoEsMin : Math.Max(c.FoEsOld, t.Item1.FoEsMin);
@@ -136,6 +159,7 @@ namespace ELA
                 else if (c.New) c.Trend = c.Spots >= 2 ? 1 : 0;
                 else c.Trend = c.FoEs > c.FoEsOld + 0.5 ? 1 : c.FoEs < c.FoEsOld - 0.5 ? -1 : 0;
             }
+            foreach (EsCloud c in res) SetClimate(c, now);
             if (giro)
                 foreach (GiroStation st in Giro.Stations)
                 {
@@ -145,8 +169,26 @@ namespace ELA
                     EsCloud c = res.OrderBy(x => Geo.DistanceKmFast(x.Lat, x.Lon, st.Lat, st.Lon)).FirstOrDefault(x => Geo.DistanceKmFast(x.Lat, x.Lon, st.Lat, st.Lon) <= 400);
                     if (c == null) { c = new EsCloud { Id = res.Count + 1, Lat = st.Lat, Lon = st.Lon, RadiusKm = 200, Last = when }; res.Add(c); }
                     if (double.IsNaN(c.GiroFoEs) || fo > c.GiroFoEs) { c.GiroFoEs = fo; c.GiroName = st.Name; }
+                    if (double.IsNaN(c.Prior)) SetClimate(c, now);
                 }
             return res;
+        }
+
+        // 0.9.0: climatologia e ora locale della nube (punto medio) [103] [104] [106] [35]
+        static void SetClimate(EsCloud c, DateTime now)
+        {
+            c.Prior = EsClimate.Prior(c.Lat, c.Lon, now, out c.Regime);
+            c.LocalHour = EsClimate.LocalHour(c.Lon, now);
+        }
+
+        // 0.9.0: fattore del punteggio dell'ipotesi. Climatologia leggera (gli spot osservati contano di piu': 0,8 + 0,2 x clima);
+        // scala delle bande: in 144 MHz senza spot in 50 o 70 MHz sulla stessa nube il punteggio si dimezza ([103]: a 107,8 MHz
+        // solo eventi dentro eventi piu' lunghi a 50 MHz; [35]: l'Es a 144 MHz si osserva meno di un decimo delle volte che a 50 MHz)
+        public static double ClimateLadderFactor(EsCloud c, double f)
+        {
+            double k = double.IsNaN(c.Prior) ? 1 : 0.8 + 0.2 * c.Prior;
+            if (f > 100 && !c.HasLowerBand) k *= 0.5;
+            return k;
         }
 
         // ---------------------------------------------------------------- ipotesi dal QTH
@@ -200,7 +242,7 @@ namespace ELA
             Geo.Destination(sLat, sLon, az, hop, out h.LandLat, out h.LandLon);
             h.LandOnLand = Chains.HasOperators(h.LandLat, h.LandLon, 150);
             h.LossDb = Fsl(SlantKm(hop, H), f) + Gamma1(hop, f, fo);
-            h.Score = c.Score * MufFactor(h.MufMHz, f);
+            h.Score = c.Score * MufFactor(h.MufMHz, f) * ClimateLadderFactor(c, f);   // 0.9.0
             h.Window = Window(c);
             return h;
         }
@@ -233,7 +275,8 @@ namespace ELA
                 Geo.Destination(h1.LandLat, h1.LandLon, azOut, hop2, out h.Land2Lat, out h.Land2Lon);
                 h.Land2OnLand = Chains.HasOperators(h.Land2Lat, h.Land2Lon, 150);
                 h.LossDb = Fsl(SlantKm(h1.HopKm, H) + SlantKm(hop2, H), f) + Gamma1(h1.HopKm, f, h1.Cloud.BestFoEs) + Gamma1(hop2, f, fo2);
-                h.Score = 0.6 * Math.Min(h1.Cloud.Score, c2.Score) * Math.Min(MufFactor(h1.MufMHz, f), MufFactor(muf2, f));
+                h.Score = 0.6 * Math.Min(h1.Cloud.Score, c2.Score) * Math.Min(MufFactor(h1.MufMHz, f), MufFactor(muf2, f))
+                    * Math.Min(ClimateLadderFactor(h1.Cloud, f), ClimateLadderFactor(c2, f));   // 0.9.0
                 h.Window = Window(c2.Trend > h1.Cloud.Trend ? c2 : h1.Cloud);
                 if (best == null || h.Score > best.Score) best = h;
             }
