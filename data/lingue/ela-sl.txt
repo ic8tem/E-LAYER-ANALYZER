@@ -1,0 +1,1231 @@
+# E-LAYER ANALYZER - slovenski (sl) prevod. UTF-8.
+# One entry per line: <Italian key><TAB><translation>. Keys are listed in ela-chiavi.txt (same folder).
+# In both columns the two characters \n mean a line break. Keep the placeholders {0}, {1}, ... (with their format, e.g. {0:F1}).
+# Lines starting with # are comments. Missing entries are shown in Italian.
+# 0.7.0
+Salva solo gli spot da 28 MHz in su (consigliato con RBN e PSKReporter)	Shrani samo spote od 28 MHz navzgor (priporočeno z RBN in PSKReporter)
+Sessioni telnet	Seje telnet
+Tutte	Vsi
+Tutte le fonti	Vsi viri
+Apri la cartella degli spot	Odpri mapo s spoti
+Fonte	Vir
+Banda	Pas
+Loc DX	Lok. DX
+Loc spotter	Lok. spotterja
+Commento	Komentar
+Spot raccolti	Zbrani spoti
+Cerca	Išči
+Ricarica	Znova naloži
+Importa un nuovo CALL3.TXT...	Uvozi nov CALL3.TXT...
+Nominativo	Klicni znak
+prova	preizkus
+{0} spot in memoria, {1} mostrati	Spoti v pomnilniku: {0}, prikazani: {1}
+non trovato	ni najdeno
+  {0:F0} km, az {1:F0}°	  {0:F0} km, az {1:F0}°
+Archivio CALL3 (formato JTDX/WSJT: NOMINATIVO,LOCATOR,,,)	Baza CALL3 (format JTDX/WSJT: KLICNI ZNAK,LOKATOR,,,)
+File: {0}	Datoteka: {0}
+Caricamento in corso...	Nalaganje...
+Nominativi caricati: {0:N0}	Naloženi klicni znaki: {0:N0}
+Data del file: {0}	Datum datoteke: {0}
+Locator imparati dagli spot (data/call3_nuovi.txt): {0}	Lokatorji, pridobljeni iz spotov (data/call3_nuovi.txt): {0}
+Errore: {0}	Napaka: {0}
+Intestazione del file:	Glava datoteke:
+Gli spot senza locator nel commento prendono il locator da questo archivio; i locator a 6 caratteri letti nei commenti (es. JN70CN<ES>JO62QM) vengono aggiunti a call3_nuovi.txt.	Spoti brez lokatorja v komentarju dobijo lokator iz te baze; 6-mestni lokatorji, prebrani v komentarjih (npr. JN70CN<ES>JO62QM), se dodajo v call3_nuovi.txt.
+Nuovo file CALL3.TXT	Nova datoteka CALL3.TXT
+nominativo	klicni znak
+comandi dopo il login, separati da ;	ukazi po prijavi, ločeni s ;
+Riconnetti	Znova poveži
+Connetti all'avvio	Poveži ob zagonu
+Connetti	Poveži
+Disconnetti	Prekini povezavo
+Non connesso	Ni povezave
+comando da inviare (es. sh/dx 20)	ukaz za pošiljanje (npr. sh/dx 20)
+Invia	Pošlji
+Host	Gostitelj
+Porta	Vrata
+Login	Prijava
+Scrivi il nominativo (in alto o nel campo Login) prima di connettere.	Pred povezovanjem vpiši klicni znak (zgoraj ali v polje Prijava).
+righe {0}, spot salvati {1}	vrstice {0}, shranjeni spoti {1}
+per {0}	za {0}
+Applica	Uporabi
+Locator	Lokator
+Quota m	Višina m
+SPORADIC-E	SPORADIC-E
+F.A.I.	F.A.I.
+METEOR SCATTER	METEOR SCATTER
+AURORA	AURORA
+DATA COLLECTION	DATA COLLECTION
+LOG ADIF	LOG ADIF
+Fonti citate dal programma, linguetta per linguetta	Viri, ki jih navaja program, po zavihkih
+DOCUMENTO TECNICO	TEHNIČNI DOKUMENT
+Come il programma calcola: formule e fonti a ogni passo	Kako program računa: formule in viri pri vsakem koraku
+CALL3: {0:N0} nominativi{1}   Spot in memoria: {2}   Modello magnetico: {3}	CALL3: klicni znaki {0:N0}{1}   Spoti v pomnilniku: {2}   Magnetni model: {3}
+caricamento	nalaganje
+Locator non valido (4, 6 o 8 caratteri, es. JN70CN).	Neveljaven lokator (4, 6 ali 8 znakov, npr. JN70CN).
+ultimi {0} min	zadnjih {0} min
+Primi salti (salti uguali)	Prvi skoki (enaki skoki)
+Primo salto corto entro	Kratek prvi skok do
+Nubi Es sui quadrati Maidenhead	Oblaki Es na kvadratih Maidenhead
+Europa	Evropa
+Mondo	Svet
+Salti	Skoki
+Quadrato	Kvadrat
+MUF mia	Moj MUF
+Spot Es	Spoti Es
+Nubi Es (quadrati)	Oblaki Es (kvadrati)
+Bande	Pasovi
+Quota Es km	Višina Es km
+Elev. min °	Min. elev. °
+Dettagli (clic su uno spot, su una nube o sulla mappa)	Podrobnosti (klikni spot, oblak ali zemljevid)
+{0} spot Es ({1} multi-salto), {2} quadrati con nubi stimate.	Spoti Es: {0} (z več skoki: {1}), kvadrati z ocenjenimi oblaki: {2}.
+MUF più alta per {0}: {1:F0} MHz via {2} (az {3:F0}°).	Najvišji MUF za {0}: {1:F0} MHz prek {2} (az {3:F0}°).
+corto 	kratek 
+10 m / 6 m / 4 m / 2 m: verde, azzurro, viola, arancio	10 m / 6 m / 4 m / 2 m: zelena, svetlo modra, vijolična, oranžna
+■ giallo: punto medio (singolo salto)	■ rumena: srednja točka (enojni skok)
+■ primo salto dello spotter (salti uguali)	■ prvi skok spotterja (enaki skoki)
+■ primo salto del DX (salti uguali)	■ prvi skok postaje DX (enaki skoki)
+○ primo salto corto (ipotesi IC8TEM)	○ kratek prvi skok (domneva IC8TEM)
+cerchio verde: portata del singolo salto dalla mia stazione	zeleni krog: doseg enojnega skoka z moje postaje
+Nubi: foEs minima <5 / 7 / 10 / 14 / 20 / >20 MHz = blu, azzurro, verde, giallo, arancio, rosso	Oblaki: najmanjši foEs <5 / 7 / 10 / 14 / 20 / >20 MHz = modra, svetlo modra, zelena, rumena, oranžna, rdeča
+{0} {1} MHz  {2} ({3}) -> {4} ({5})	{0} {1} MHz  {2} ({3}) -> {4} ({5})
+Commento: {0}	Komentar: {0}
+Distanza {0:F0} km - {1} (tabella IK3XTV)	Razdalja {0:F0} km - {1} (tabela IK3XTV)
+Salti uguali: {0} x {1:F0} km, elevazione {2:F1}°, sec(φ) = {3:F2}, foEs ≥ {4:F1} MHz	Enaki skoki: {0} x {1:F0} km, elevacija {2:F1}°, sec(φ) = {3:F2}, foEs ≥ {4:F1} MHz
+punto medio	srednja točka
+1° salto di {0}	1. skok postaje {0}
+salto intermedio {0}	vmesni skok {0}
+  {0}: {1}  ({2:F1}°, {3:F1}°)	  {0}: {1}  ({2:F1}°, {3:F1}°)
+Primo salto corto ({0:F0} km, esperienza IC8TEM): foEs ≥ {1:F1} MHz	Kratek prvi skok ({0:F0} km, izkušnje IC8TEM): foEs ≥ {1:F1} MHz
+Azimut: {0} -> {1}: {2:F0}°   {1} -> {0}: {3:F0}°	Azimut: {0} -> {1}: {2:F0}°   {1} -> {0}: {3:F0}°
+Punto {0} ({1:F2}°, {2:F2}°) come possibile nube Es a {3:F0} km di quota	Točka {0} ({1:F2}°, {2:F2}°) kot možen oblak Es na višini {3:F0} km
+Dalla mia stazione: azimut {0:F0}°, distanza {1:F0} km, elevazione {2:F1}°	Z moje postaje: azimut {0:F0}°, razdalja {1:F0} km, elevacija {2:F1}°
+Salto di {0:F0} km ({1}); sec(φ) = {2:F2}	Skok {0:F0} km ({1}); sec(φ) = {2:F2}
+foEs necessaria: 28 MHz {0:F1}   50 MHz {1:F1}   70 MHz {2:F1}   144 MHz {3:F1} MHz	Potreben foEs: 28 MHz {0:F1}   50 MHz {1:F1}   70 MHz {2:F1}   144 MHz {3:F1} MHz
+Il punto è sotto l'orizzonte della stazione a questa quota.	Točka je na tej višini pod obzorjem postaje.
+Nube stimata nel quadrato {0}: foEs ≥ {1:F1} MHz da {2} spot ({3})	Ocenjeni oblak v kvadratu {0}: foEs ≥ {1:F1} MHz, število spotov {2} ({3})
+Clic su uno spot della tabella, su una nube o su un punto della mappa.	Klikni spot v tabeli, oblak ali točko na zemljevidu.
+Gli spot arrivano dalle sessioni telnet della linguetta DATA COLLECTION; i locator mancanti si cercano in CALL3.	Spoti prihajajo iz sej telnet v zavihku DATA COLLECTION; manjkajoči lokatorji se iščejo v CALL3.
+Tabella IK3XTV: singolo salto 500-650 / 1500-2000 / 2200-2400 km (minima / ottimale / massima); doppio 2800-3000 / 3200-4000 / 4400-5000 km; triplo ottimale 4800-6400, massima 6900 km.	Tabela IK3XTV: enojni skok 500-650 / 1500-2000 / 2200-2400 km (najmanjša / optimalna / največja); dvojni 2800-3000 / 3200-4000 / 4400-5000 km; trojni optimalna 4800-6400, največja 6900 km.
+Multi-salto: l'autore (IC8TEM) ha esperienza di primo salto corto, entro i 1200 km dal proprio QTH.	Več skokov: avtor (IC8TEM) ima izkušnje s kratkim prvim skokom, do 1200 km od svojega QTH.
+L'E-sporadico non si applica ai 432 MHz: non esistono collegamenti Es documentati in 70 cm (record ARRL: Es solo su 50 e 144 MHz; MUF dell'Es fino a circa 150-200 MHz). Gli spot in 432 MHz non vengono analizzati qui.	Sporadični E ne velja za 432 MHz: na 70 cm ni dokumentiranih zvez Es (rekordi ARRL: Es samo na 50 in 144 MHz; MUF sloja Es do približno 150-200 MHz). Spoti na 432 MHz se tukaj ne analizirajo.
+Apri file ADIF...	Odpri datoteko ADIF...
+Scarica da LoTW...	Prenesi z LoTW...
+Togliere tutti i file ADIF aperti e il report LoTW scaricato?	Odstranim vse odprte datoteke ADIF in preneseno poročilo LoTW?
+Stato	Stanje
+Nominativi	Klicni znaki
+Propagazione	Razširjanje valov
+Quadrato scelto (clic sulla mappa o sulla tabella)	Izbrani kvadrat (klik na zemljevid ali v tabelo)
+Quadrati della banda	Kvadrati pasu
+{0}: {1} QSO, {2} quadrati lavorati, {3} confermati ({4} via LoTW). File aperti: {5}; report LoTW: {6}.	{0}: QSO {1}, delani kvadrati {2}, potrjeni {3} (prek LoTW {4}). Odprte datoteke: {5}; poročilo LoTW: {6}.
+no	ne
+Nota: l'E-sporadico non si applica ai 432 MHz (vedi Documento tecnico).	Opomba: sporadični E ne velja za 432 MHz (glej Tehnični dokument).
+lavorato, non confermato	delano, ni potrjeno
+confermato con QSL	potrjeno s kartico QSL
+confermato via LoTW	potrjeno prek LoTW
+Clic su un quadrato della mappa o della tabella.	Klikni kvadrat na zemljevidu ali v tabeli.
+{0}: nessun QSO in questa banda.	{0}: na tem pasu ni QSO.
+{0}: {1} QSO - {2}	{0}: {1} QSO - {2}
+  ({0:F0} km, az {1:F0}°)	  ({0:F0} km, az {1:F0}°)
+Scarica da LoTW	Prenesi z LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Zapomni si uporabniško ime (geslo se nikoli ne shrani)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locator del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Prenesejo se vsi QSO, naloženi na LoTW, s podrobnostmi potrditev (lokator druge postaje). Pri velikih dnevnikih lahko LoTW potrebuje nekaj minut.
+Scarica	Prenesi
+Annulla	Prekliči
+Nome utente LoTW	Uporabniško ime LoTW
+Password LoTW	Geslo LoTW
+Solo nominativo (facoltativo)	Samo klicni znak (neobvezno)
+Inserisci nome utente e password di LoTW.	Vnesi uporabniško ime in geslo za LoTW.
+Collegamento a LoTW in corso...	Povezovanje z LoTW...
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW je zavrnil dostop: preveri uporabniško ime in geslo.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Nepričakovan odgovor LoTW (ni datoteka ADIF). Poskusi pozneje.
+Errore di collegamento: {0}	Napaka povezave: {0}
+Carico la mappa (Natural Earth)...	Nalaganje zemljevida (Natural Earth)...
+Scia (coppia A-B)	Sled (par A-B)
+Iso-riflessione (punto)	Izorefleksija (točka)
+Verifiche...	Preverjanja...
+Scatter noti...	Znane točke sipanja...
+Ovale aurorale (NOAA OVATION)	Avroralni oval (NOAA OVATION)
+Rifrazione (raggio terrestre 4/3)	Lom (polmer Zemlje 4/3)
+Verifica il punto consigliato	Preveri priporočeno točko
+Vista	Pogled
+Stazione A	Postaja A
+Stazione B	Postaja B
+Quota km	Višina km
+A e B: nominativo (cercato in CALL3) e/o locator; A vuoto = la mia stazione. Clic sinistro sulla mappa = punto di riflessione da verificare (iso-riflessione); clic destro = posizione di B. "Verifica il punto consigliato" mostra le linee di iso-riflessione sullo scatter point proposto dal programma.	A in B: klicni znak (poišče se v CALL3) in/ali lokator; prazen A = moja postaja. Levi klik na zemljevid = točka odboja za preverjanje (izorefleksija); desni klik = položaj postaje B. »Preveri priporočeno točko« pokaže črte izorefleksije na točki sipanja, ki jo predlaga program.
+Scarica NOAA adesso	Prenesi NOAA zdaj
+Meteorologia spaziale (NOAA SWPC)	Vesoljsko vreme (NOAA SWPC)
+Spot aurora (AU)	Spoti avrore (AU)
+Spot F.A.I.	Spoti F.A.I.
+Risultati	Rezultati
+quota {0:F0} km	višina {0:F0} km
+Manca la stazione A: imposta il locator della stazione in alto o scrivilo nella casella Stazione A.	Manjka postaja A: nastavi lokator postaje zgoraj ali ga vpiši v polje Postaja A.
+Calcolo non possibile	Izračun ni mogoč
+Imposta la stazione B (nominativo, locator o clic sulla mappa).	Nastavi postajo B (klicni znak, lokator ali klik na zemljevid).
+Deviazione dalla condizione di riflessione	Odstopanje od pogoja odboja
+Scia degli scatter point possibili {0} - {1} ({2:F0} km), quota {3:F0} km	Sled možnih točk sipanja {0} - {1} ({2:F0} km), višina {3:F0} km
+Celle del luogo entro 2,5°: {0} (passo {1}°); entrambe le stazioni vedono il punto sopra {2:F1}° di elevazione{3}.	Celice območja do 2,5°: {0} (korak {1}°); obe postaji vidita točko nad {2:F1}° elevacije{3}.
+, con la rifrazione (4/3)	, z lomom (4/3)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione di riflessione entro 2,5°.	Po modelu nobena točka na višini {0:F0} km, ki jo vidita obe postaji ({1} in {2}), ne izpolnjuje pogoja odboja do 2,5°.
+Scatter point più probabile (deviazione minima e tratta più corta):	Najverjetnejša točka sipanja (najmanjše odstopanje in najkrajša pot):
+  {0}  ({1:F2}°, {2:F2}°)  deviazione {3:F2}°	  {0}  ({1:F2}°, {2:F2}°)  odstopanje {3:F2}°
+  {0}: QTF {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km	  {0}: QTF {1:F0}°, elevacija {2:F1}°, razdalja {3:F0} km
+  Inclinazione magnetica nel punto: {0:F1}°	  Magnetna inklinacija v točki: {0:F1}°
+{0}: QTF {1:F0}°  el {2:F0}°	{0}: QTF {1:F0}°  el {2:F0}°
+  La scia passa a {0:F0} km dallo scatter noto {1}.	  Sled poteka {0:F0} km od znane točke sipanja {1}.
+Riquadro in alto a destra: QTF ed elevazione verso ogni punto della scia, rosso = A, verde = B (più intenso = deviazione minore).	Okvir zgoraj desno: QTF in elevacija proti vsaki točki sledi, rdeča = A, zelena = B (močnejša barva = manjše odstopanje).
+Clic sinistro sulla mappa per scegliere il punto di riflessione da verificare, oppure "Verifica il punto consigliato".	Z levim klikom na zemljevid izberi točko odboja za preverjanje ali uporabi »Preveri priporočeno točko«.
+Il punto di riflessione {0} è sotto l'orizzonte di {1} alla quota di {2:F0} km (elevazione {3:F1}°).	Točka odboja {0} je pod obzorjem postaje {1} na višini {2:F0} km (elevacija {3:F1}°).
+{0}: azimut {1:F0}°  elevazione {2:F0}°	{0}: azimut {1:F0}°  elevacija {2:F0}°
+Iso-riflessione: deviazione dalla condizione di riflessione	Izorefleksija: odstopanje od pogoja odboja
+Punto di riflessione {0} ({1:F2}°, {2:F2}°) a {3:F0} km di quota	Točka odboja {0} ({1:F2}°, {2:F2}°) na višini {3:F0} km
+{0}: azimut {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km, contorno K9SE {4:+0.0;-0.0}°	{0}: azimut {1:F0}°, elevacija {2:F1}°, razdalja {3:F0} km, kontura K9SE {4:+0.0;-0.0}°
+{0}: azimut {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km	{0}: azimut {1:F0}°, elevacija {2:F1}°, razdalja {3:F0} km
+SODDISFACENTE (entro 1°)	ZADOVOLJIVO (do 1°)
+ACCETTABILE (entro 2,5°, tolleranza di Lange-Hesse ±2-3°)	SPREJEMLJIVO (do 2,5°, toleranca po Lange-Hesseju ±2-3°)
+NON SODDISFACENTE (oltre 2,5°)	NEZADOVOLJIVO (nad 2,5°)
+Deviazione della coppia {0} - {1}: {2:F2}°  ->  {3}	Odstopanje para {0} - {1}: {2:F2}°  ->  {3}
+Scatter point consigliato dal programma: {0} (deviazione {1:F2}°), a {2:F0} km da questo punto.	Točka sipanja, ki jo priporoča program: {0} (odstopanje {1:F2}°), {2:F0} km od te točke.
+Imposta la stazione B (o clic destro sulla mappa) per il verdetto sulla coppia.	Nastavi postajo B (ali desno klikni zemljevid) za oceno para.
+Inclinazione magnetica nel punto: {0:F1}°	Magnetna inklinacija v točki: {0:F1}°
+Ricevono la stazione A attraverso questo punto le stazioni sulla linea 0° (rossa); le linee ±1, ±2, ±4, ±8, ±16° dicono di quanto si scostano le altre. Clic sinistro su un altro punto per verificarlo.	Postajo A prek te točke sprejemajo postaje na črti 0° (rdeča); črte ±1, ±2, ±4, ±8, ±16° povedo, za koliko odstopajo druge. Z levim klikom na drugo točko jo preveriš.
+Cerchio verde: orizzonte delle stazioni alla quota dello strato; cerchio rosso: zona da cui il punto di riflessione è visibile.	Zeleni krog: obzorje postaj na višini sloja; rdeči krog: območje, s katerega je točka odboja vidna.
+{0}: latitudine geomagnetica (dipolo) {1:F1}°	{0}: geomagnetna širina (dipol) {1:F1}°
+  confine equatoriale dell'ovale (≥10 %) alla sua longitudine: {0:F0}° N	  ekvatorialna meja ovala (≥10 %) na njeni zemljepisni dolžini: {0:F0}° N
+  puntamento consigliato: azimut {0:F0}°, elevazione {1:F1}°, distanza {2:F0} km, probabilità ovale {3:F0} %	  priporočena smer: azimut {0:F0}°, elevacija {1:F1}°, razdalja {2:F0} km, verjetnost ovala {3:F0} %
+{0} QTF {1:F0}°	{0} QTF {1:F0}°
+  la linea di perpendicolarità (puntini) non entra nell'ovale: aurora radio improbabile adesso (regola pratica: partire da circa 45°, tra nord ed est).	  črta pravokotnosti (pike) ne sega v oval: radijska avrora je zdaj malo verjetna (praktično pravilo: začni pri približno 45°, med severom in vzhodom).
+Kp {0}   Bz {1} nT   vento {2} km/s   densità {3} p/cm³	Kp {0}   Bz {1} nT   veter {2} km/s   gostota {3} p/cm³
+Ovale: {0}   ultimo scaricamento: {1}	Oval: {0}   zadnji prenos: {1}
+Kp planetario (ultimi 3 giorni, ogni 3 ore)	Planetarni Kp (zadnji 3 dnevi, vsake 3 ure)
+QTF A: rosso	QTF A: rdeča
+QTF B: verde	QTF B: zelena
+sotto la distanza minima dell'Es (tropo o Es a MUF molto alta)	pod najmanjšo razdaljo za Es (tropo ali Es z zelo visokim MUF)
+singolo salto, vicino alla distanza minima	enojni skok, blizu najmanjše razdalje
+singolo salto	enojni skok
+singolo salto, distanza ottimale	enojni skok, optimalna razdalja
+singolo salto, vicino alla distanza massima	enojni skok, blizu največje razdalje
+tra singolo e doppio salto (zona di passaggio)	med enojnim in dvojnim skokom (prehodno območje)
+doppio salto	dvojni skok
+doppio salto, distanza ottimale	dvojni skok, optimalna razdalja
+doppio salto, vicino alla distanza massima	dvojni skok, blizu največje razdalje
+triplo salto	trojni skok
+triplo salto, distanza ottimale	trojni skok, optimalna razdalja
+triplo salto, vicino alla distanza massima	trojni skok, blizu največje razdalje
+oltre il triplo salto (ipotesi di salti multipli o Es + F2)	več kot trojni skok (domneva o več skokih ali Es + F2)
+DX cluster a scelta	DX cluster po izbiri
+Cluster scelto dall'utente. Su ON0DXK le bande VHF sono filtrate: abilitale con set/filter dxbm/pass 6 (poi 4, 2...). Altro esempio: hamqth.com 7300.	Cluster po izbiri uporabnika. Na ON0DXK so pasovi VHF filtrirani: omogoči jih s set/filter dxbm/pass 6 (nato 4, 2...). Drug primer: hamqth.com 7300.
+Reverse Beacon Network	Reverse Beacon Network
+RBN: porta 7000 = CW e RTTY, porta 7001 = FT8. Login con il solo nominativo.	RBN: vrata 7000 = CW in RTTY, vrata 7001 = FT8. Prijava samo s klicnim znakom.
+Cluster con PSKReporter	Cluster s PSKReporter
+Cluster di DM4X con gli spot di PSKReporter (dm4x.ddns.net, porta 8500). In alternativa HamAlert (hamalert.org 7300, serve un account con i trigger).	Cluster DM4X s spoti PSKReporter (dm4x.ddns.net, vrata 8500). Druga možnost je HamAlert (hamalert.org 7300, potreben je račun s sprožilci).
+Tutti i modi di propagazione	Vse vrste razširjanja
+ES - E-sporadico	ES - sporadični E
+FAI	FAI
+AUR / AUE - aurora	AUR / AUE - avrora
+MS - meteor scatter	MS - meteor scatter
+TR - tropo	TR - tropo
+EME	EME
+F2	F2
+senza PROP_MODE	brez PROP_MODE
+28 MHz (10 m)	28 MHz (10 m)
+40 MHz (8 m)	40 MHz (8 m)
+50 MHz (6 m)	50 MHz (6 m)
+5 m	5 m
+70 MHz (4 m)	70 MHz (4 m)
+144 MHz (2 m)	144 MHz (2 m)
+222 MHz (1,25 m)	222 MHz (1,25 m)
+432 MHz (70 cm)	432 MHz (70 cm)
+902 MHz (33 cm)	902 MHz (33 cm)
+1296 MHz (23 cm)	1296 MHz (23 cm)
+2,3 GHz (13 cm)	2,3 GHz (13 cm)
+3,4 GHz (9 cm)	3,4 GHz (9 cm)
+5,7 GHz (6 cm)	5,7 GHz (6 cm)
+10 GHz (3 cm)	10 GHz (3 cm)
+24 GHz (1,25 cm)	24 GHz (1,25 cm)
+Indirizzo mancante	Manjka naslov
+Disconnesso	Povezava prekinjena
+Nuovo tentativo tra 30 s	Nov poskus čez 30 s
+Chiuso	Zaprto
+Manca il nominativo per il login	Manjka klicni znak za prijavo
+FONTE	VIR
+RILIEVO	PREVERJANJE
+SCELTA	IZBIRA
+igrf14.csv mancante: uso il dipolo	igrf14.csv manjka: uporabljam dipol
+igrf14.csv incompleto: uso il dipolo	igrf14.csv ni popoln: uporabljam dipol
+Carica ADIF	Naloži ADIF
+Scarica ADIF	Odstrani ADIF
+Escludi i QSO con un altro PROP_MODE (TR, MS, FAI, AUR, EME...)	Izključi QSO z drugim PROP_MODE (TR, MS, FAI, AUR, EME...)
+Escludi i QSO sotto i 500 km	Izključi QSO pod 500 km
+Skip per settori	Skip po sektorjih
+Tratte	Poti
+Giornata	Dan
+km max	km max
+Multi-salto	Več skokov
+km min - max	km min - max
+Calcoli proposti	Predlagani izračuni
+QSO per giornata	QSO po dnevih
+Orari della giornata (clic: QSO di quell'ora)	Ure dneva (klik: QSO v tisti uri)
+Stazione al centro	Postaja v središču
+Log ADIF da analizzare (anche di un'altra stazione)	Dnevnik ADIF za analizo (tudi druge postaje)
+Leggo {0}...	Berem {0}...
+Nessun log caricato	Naložen ni noben dnevnik
+Carica un log ADIF (anche di un'altra stazione): il programma trova la posizione di trasmissione (MY_GRIDSQUARE, oppure il locator scritto qui sopra) e quelle di ricezione (GRIDSQUARE), divide i QSO per giornata e per ora e propone i calcoli dell'E-sporadico e del multi-salto.	Naloži dnevnik ADIF (tudi druge postaje): program najde položaj oddaje (MY_GRIDSQUARE ali lokator, vpisan zgoraj) in položaje sprejema (GRIDSQUARE), razdeli QSO po dnevih in urah ter predlaga izračune za sporadični E in več skokov.
+{0}: {1} record, {2} QSO analizzati; esclusi: {3} senza locator, {4} di altre bande (432 MHz compreso: l'E-sporadico non si applica), {5} con altro PROP_MODE, {6} sotto i 500 km.	{0}: zapisi {1}, analizirani QSO {2}; izključeni: {3} brez lokatorja, {4} na drugih pasovih (tudi 432 MHz: sporadični E tam ne velja), {5} z drugim PROP_MODE, {6} pod 500 km.
+Tutta la giornata	Ves dan
+BENCHMARK Es	BENCHMARK Es
+■ primo salto della stazione / ○ primo salto corto	■ prvi skok postaje / ○ kratek prvi skok
+■ primo salto del corrispondente	■ prvi skok druge postaje
+arco arancio: skip (QSO più vicino del settore)	oranžni lok: skip (najbližji QSO v sektorju)
+settore verde: distanze raggiunte	zeleni sektor: dosežene razdalje
+rosso: spostamento orario delle nubi (baricentro dei punti medi)	rdeča: premik oblakov po urah (težišče srednjih točk)
+Nessun QSO nella selezione.	V izboru ni QSO.
+{0} da {1} ({2}), quota Es {3:F0} km	{0} iz {1} ({2}), višina Es {3:F0} km
+Giornata {0}	Dan {0}
+Giornata {0}, ore {1:00}:00-{1:00}:59 UTC	Dan {0}, ure {1:00}:00-{1:00}:59 UTC
+{0} QSO: {1} singolo salto, {2} doppio, {3} triplo, {4} oltre (tabella IK3XTV). Bande: {5}.	{0} QSO: enojni skok {1}, dvojni {2}, trojni {3}, več {4} (tabela IK3XTV). Pasovi: {5}.
+QSO scelto: {0} {1} - {2} ({3}) {4} MHz	Izbrani QSO: {0} {1} - {2} ({3}) {4} MHz
+1. Skip per settori di azimut (10°): QSO più vicino = bordo della zona di silenzio, più lontano = portata	1. Skip po sektorjih azimuta (10°): najbližji QSO = rob mrtve cone, najbolj oddaljeni = doseg
+  az {0:000}-{1:000}°: skip {2,5:F0} km ({3}, {4} MHz)   max {5,5:F0} km ({6})   {7} QSO	  az {0:000}-{1:000}°: skip {2,5:F0} km ({3}, {4} MHz)   max {5,5:F0} km ({6})   {7} QSO
+2. foEs stimata (legge della secante, foEs ≥ f / sec φ): il singolo salto più corto di ogni banda dà la stima più alta	2. Ocenjeni foEs (zakon sekansa, foEs ≥ f / sec φ): najkrajši enojni skok na vsakem pasu da najvišjo oceno
+  {0}: {1} a {2:F0} km, sec(φ) = {3:F2} -> foEs ≥ {4:F1} MHz	  {0}: {1} na {2:F0} km, sec(φ) = {3:F2} -> foEs ≥ {4:F1} MHz
+  Stima per la selezione: foEs ≥ {0:F1} MHz ({1}). MUF attesa con questa foEs: {2:F0} MHz a 1000 km, {3:F0} MHz a 1500 km, {4:F0} MHz a 2000 km, {5:F0} MHz a 2400 km.	  Ocena za izbor: foEs ≥ {0:F1} MHz ({1}). Pričakovani MUF s tem foEs: {2:F0} MHz na 1000 km, {3:F0} MHz na 1500 km, {4:F0} MHz na 2000 km, {5:F0} MHz na 2400 km.
+  Con questa foEs i 144 MHz non si aprono in singolo salto.	  S tem foEs se 144 MHz v enojnem skoku ne odpre.
+  Con questa foEs i 144 MHz si aprono in singolo salto oltre circa {0:F0} km (skip in 2 m).	  S tem foEs se 144 MHz v enojnem skoku odpre nad približno {0:F0} km (skip na 2 m).
+  Nessun QSO in singolo salto nella selezione.	  V izboru ni QSO z enojnim skokom.
+3. Nubi Es stimate (quadrati Maidenhead dei punti di riflessione)	3. Ocenjeni oblaki Es (kvadrati Maidenhead točk odboja)
+  {0}: {1} QSO, foEs ≥ {2:F1} MHz, az {3:F0}°, {4:F0} km ({5})	  {0}: {1} QSO, foEs ≥ {2:F1} MHz, az {3:F0}°, {4:F0} km ({5})
+4. Multi-salto: primo salto della stazione confrontato con le nubi viste in singolo salto entro ±30 min (entro 300 km = confermato)	4. Več skokov: prvi skok postaje v primerjavi z oblaki, vidnimi v enojnem skoku v ±30 min (do 300 km = potrjeno)
+  {0} {1} {2:F0} km, {3} salti: salti uguali {4} ({5}), primo salto corto {6} ({7})	  {0} {1} {2:F0} km, skoki {3}: enaki skoki {4} ({5}), kratek prvi skok {6} ({7})
+nessuna nube vicina	v bližini ni oblaka
+nube a {0:F0} km	oblak na {0:F0} km
+  Confermati: salti uguali {0} su {1}, primo salto corto {2} su {1}.	  Potrjeni: enaki skoki {0} od {1}, kratek prvi skok {2} od {1}.
+5. Spostamento delle nubi ora per ora (baricentro dei punti medi dei singoli salti)	5. Premik oblakov iz ure v uro (težišče srednjih točk enojnih skokov)
+  {0:00}Z -> {1:00}Z: {2} -> {3}, {4:F0} km verso {5:F0}°, {6:F0} km/h ({7:F0} m/s)	  {0:00}Z -> {1:00}Z: {2} -> {3}, {4:F0} km proti {5:F0}°, {6:F0} km/h ({7:F0} m/s)
+I calcoli sono indicativi: un QSO dice che la tratta era aperta, non dove stava esattamente la nube.	Izračuni so okvirni: QSO pove, da je bila pot odprta, ne pa, kje točno je bil oblak.
+Azimutale - singolo salto	Azimutni - enojni skok
+Azimutale - distanza massima (multi-salto)	Azimutni - največja razdalja (več skokov)
+Rettangolare	Pravokotni
+Mappa	Zemljevid
+{0:N0} km: minima del singolo salto	{0:N0} km: najmanjša za enojni skok
+{0:N0}-{1:N0} km: ottimale	{0:N0}-{1:N0} km: optimalna
+{0:N0} km: massima del singolo salto	{0:N0} km: največja za enojni skok
+{0:N0} km: massima del doppio salto	{0:N0} km: največja za dvojni skok
+{0:N0} km: massima del triplo salto	{0:N0} km: največja za trojni skok
+  {0}: {1}   {2}: {3}	  {0}: {1}   {2}: {3}
+{0:F0} km, az {1:F0}° dal centro	{0:F0} km, az {1:F0}° od središča
+Raggio {0:N0} km dal centro ({1})	Polmer {0:N0} km od središča ({1})
+Distanza massima	Največja razdalja
+{0:N0} km dal centro	{0:N0} km od središča
+Escludi i QSO sotto i 500 km (900 km in 144 MHz)	Izključi QSO pod 500 km (900 km na 144 MHz)
+{0}: {1} record, {2} QSO analizzati; esclusi: {3} senza locator, {4} di altre bande (432 MHz compreso: l'E-sporadico non si applica), {5} con altro PROP_MODE, {6} sotto i 500 km (900 km in 144 MHz).	{0}: zapisi {1}, analizirani QSO {2}; izključeni: {3} brez lokatorja, {4} na drugih pasovih (tudi 432 MHz: sporadični E tam ne velja), {5} z drugim PROP_MODE, {6} pod 500 km (900 km na 144 MHz).
+144 MHz: {0} spot sotto i 900 km scartati, {1} in attesa di conferma (regola IC8TEM).	144 MHz: zavrženi spoti pod 900 km: {0}, čakajo na potrditev: {1} (pravilo IC8TEM).
+Regola dell'autore (IC8TEM) per i 144 MHz: distanza minima dell'E-sporadico sopra i 900 km; uno spot da solo non si disegna; si disegna se entro 5 minuti arriva un secondo spot con la nube nello stesso posto (punti di riflessione entro 300 km) o se nei dintorni c'è uno spot in 50 MHz di salto corto (entro 1200 km, nei 15 minuti).	Avtorjevo pravilo (IC8TEM) za 144 MHz: najmanjša razdalja za sporadični E je nad 900 km; posamezen spot se ne izriše; izriše se, če v 5 minutah prispe drugi spot z oblakom na istem mestu (točke odboja do 300 km) ali če je v okolici spot s kratkim skokom na 50 MHz (do 1200 km, v 15 minutah).
+QSO ({0} di {1} visibili)	QSO (vidnih {0} od {1})
+In tabella i {0} visibili sulla mappa.	V tabeli so prikazani QSO, vidni na zemljevidu: {0}.
+Filtro locale: scarta le righe del cluster sotto 27990,0 kHz e sopra 145 MHz (non mostrate e non memorizzate)	Lokalni filter: zavrzi vrstice clustra pod 27990,0 kHz in nad 145 MHz (se ne prikažejo in ne shranijo)
+scartate fuori da 27990 kHz - 145 MHz: {0}	zavržene zunaj 27990 kHz - 145 MHz: {0}
+Spot <AU>/<AUR> sulla mappa con il calcolo	Spoti <AU>/<AUR> na zemljevidu z izračunom
+Spot di aurora delle ultime {0} ore sulla mappa ({1}):	Spoti avrore na zemljevidu, zadnje ure: {0} ({1}):
+  {0} {1} - {2}: nessuno scatter point entro 2,5° per il modello	  {0} {1} - {2}: po modelu ni točke sipanja do 2,5°
+  {0} {1} - {2} {3} MHz: scatter {4} (dev. {5:F1}°), {1} QTF {6:F0}° el {7:F0}°, {2} QTF {8:F0}° el {9:F0}°	  {0} {1} - {2} {3} MHz: sipanje {4} (odst. {5:F1}°), {1} QTF {6:F0}° el {7:F0}°, {2} QTF {8:F0}° el {9:F0}°
+○ arancio: scatter point calcolato per uno spot <AU>/<AUR>	○ oranžna: izračunana točka sipanja za spot <AU>/<AUR>
+Stazione 2	Postaja 2
+foEs	foEs
+Primo salto corto entro 1200 km	Kratek prvi skok do 1200 km
+Torna a giorno e orario	Nazaj na dan in uro
+Stazione 1	Postaja 1
+Giorno	Dan
+dalle	od
+alle	do
+Dettagli (mouse vicino a una tratta, clic sinistro = QSO nei dintorni)	Podrobnosti (miška blizu poti, levi klik = QSO v okolici)
+QSO multi-salto in 50 MHz	QSO z več skoki na 50 MHz
+Carica il log ADIF di una stazione: la linguetta mostra i QSO in 50 MHz multi-salto (oltre 3100 km, regola dell'autore), giorno per giorno e nell'orario scelto, sulla mappa di Mercatore.	Naloži dnevnik ADIF postaje: zavihek pokaže QSO z več skoki na 50 MHz (nad 3100 km, avtorjevo pravilo), dan za dnem in v izbranem času, na Mercatorjevem zemljevidu.
+{0}: {1} ({2}), {3} QSO in 50 MHz, {4} multi-salto; esclusi: {5} senza locator, {6} di altre bande o con altro PROP_MODE.	{0}: {1} ({2}), QSO na 50 MHz {3}, z več skoki {4}; izključeni: {5} brez lokatorja, {6} na drugih pasovih ali z drugim PROP_MODE.
+Transequatoriali (TEP) esclusi: {0}.	Izključene transekvatorialne zveze (TEP): {0}.
+{0} QSO del file con il corrispondente entro {1:F0} km da {2}.	QSO v datoteki z drugo postajo do {1:F0} km od {2}: {0}.
+{0} QSO multi-salto in 50 MHz nel giorno e nell'orario scelti.	QSO z več skoki na 50 MHz v izbranem dnevu in času: {0}.
+Dintorni di {0} (tutte le giornate)	Okolica {0} (vsi dnevi)
+QSO nei dintorni	QSO v okolici
+Vuoi vedere tutti i QSO del file ADIF che hanno la posizione terminale entro {0:F0} km da {1}?	Želiš videti vse QSO iz datoteke ADIF, ki imajo končno točko do {0:F0} km od {1}?
+BENCHMARK 50 MHz	BENCHMARK 50 MHz
+dintorni di {0}	okolica {0}
+foEs ≥ {0:F1}	foEs ≥ {0:F1}
+(4 caratteri: manca in CALL3)	(4 znaki: ni v CALL3)
+{0}  {1}  {2:F0} km, {3} salti	{0}  {1}  {2:F0} km, skoki: {3}
+tratte colorate dalla foEs minima	poti, obarvane po najmanjšem foEs
+stazione 1: {0}	postaja 1: {0}
+stazione 2: {0}	postaja 2: {0}
+mouse vicino a una tratta: ingrandita con il WWL; clic sinistro: QSO entro 150 km	miška blizu poti: povečana z WWL; levi klik: QSO do 150 km
+cerchio arancio: {0:F0} km attorno al punto scelto	oranžni krog: {0:F0} km okoli izbrane točke
+Avvicina il mouse a una tratta per ingrandirla e leggere il quadrato WWL a 6 caratteri; con il clic sinistro puoi vedere tutti i QSO del file con il corrispondente entro 150 km.	Približaj miško poti, da jo povečaš in prebereš 6-mestni kvadrat WWL; z levim klikom lahko vidiš vse QSO iz datoteke z drugo postajo do 150 km.
+{0}  {1} ({2}) - {3} ({4})  {5} MHz	{0}  {1} ({2}) - {3} ({4})  {5} MHz
+Salti uguali: {0} x {1:F0} km	Enaki skoki: {0} x {1:F0} km
+  salto {0}: {1}	  skok {0}: {1}
+Primo salto corto (1200 km, esperienza IC8TEM): {0}, foEs ≥ {1:F1} MHz	Kratek prvi skok (1200 km, izkušnje IC8TEM): {0}, foEs ≥ {1:F1} MHz
+Primo salto corto (1200 km, esperienza IC8TEM): {0}	Kratek prvi skok (1200 km, izkušnje IC8TEM): {0}
+{0} spot transequatoriali (TEP) esclusi.	Izključeni transekvatorialni spoti (TEP): {0}.
+SINTESI DELLE SCELTE DI CALCOLO	POVZETEK IZBIR PRI IZRAČUNU
+MANUALE D'USO	UPORABNIŠKI PRIROČNIK
+Come si usa il programma, linguetta per linguetta	Kako se uporablja program, zavihek za zavihkom
+RELAZIONE TECNICA	TEHNIČNO POROČILO
+Le scelte che hanno portato alla realizzazione del programma	Odločitve, ki so pripeljale do izdelave programa
+Nota: l'E-sporadico non si applica ai 432 MHz (vedi Sintesi delle scelte di calcolo).	Opomba: sporadični E ne velja za 432 MHz (glej Povzetek izbir pri izračunu).
+Comandi dopo il login	Ukazi po prijavi
+Filtri degli spot	Filtri spotov
+La raccolta dei dati è una sola per tutto il programma: ogni spot ricevuto dalle sessioni telnet passa per questi filtri e va alle linguette di ciascun modo di propagazione.	Zbiranje podatkov je eno samo za ves program: vsak spot, prejet iz sej telnet, gre skozi te filtre in nato v zavihke posameznih vrst razširjanja.
+Il filtro del meteor scatter è nella linguetta METEOR SCATTER.	Filter za meteor scatter je v zavihku METEOR SCATTER.
+Meteor scatter	Meteor scatter
+E-sporadico	Sporadični E
+Aurora	Avrora
+Prova dei filtri	Preizkus filtrov
+Filtro degli spot di E-sporadico	Filter spotov sporadičnega E
+Scritte di altra propagazione	Oznake drugega razširjanja
+Gli spot che contengono una di queste scritte tra < > non entrano nell'E-sporadico: servono al meteor scatter, all'aurora o al tropo.	Spoti, ki vsebujejo eno od teh oznak med < >, ne gredo v sporadični E: namenjeni so za meteor scatter, avroro ali tropo.
+Sono esclusi anche gli spot riconosciuti come meteor scatter dal filtro della sottolinguetta Meteor scatter, e quelli con il modo dichiarato MS, FAI, AU, TR, EME o TEP.	Izključeni so tudi spoti, ki jih filter podzavihka Meteor scatter prepozna kot meteor scatter, in spoti z navedenim načinom MS, FAI, AU, TR, EME ali TEP.
+Regola dei 144 MHz (regola dell'autore)	Pravilo za 144 MHz (avtorjevo pravilo)
+Applica la regola: in 144 MHz l'E-sporadico vale oltre la distanza minima, e uno spot da solo non si disegna finché non è confermato	Uporabi pravilo: na 144 MHz sporadični E velja nad najmanjšo razdaljo, posamezen spot pa se ne izriše, dokler ni potrjen
+Distanza minima in 144 MHz (km)	Najmanjša razdalja na 144 MHz (km)
+Conferma con un secondo spot in 144 MHz sulla stessa nube:	Potrditev z drugim spotom na 144 MHz na istem oblaku:
+entro (minuti)	v (minutah)
+nube entro (km)	oblak do (km)
+Oppure con uno spot in 50 MHz di salto corto nei dintorni:	Ali s spotom kratkega skoka na 50 MHz v okolici:
+salto corto fino a (km)	kratek skok do (km)
+Regola transequatoriale (regola dell'autore)	Transekvatorialno pravilo (avtorjevo pravilo)
+Verso l'Africa (Madagascar compreso; senza Canarie, Madeira, Capo Verde e penisola arabica) e il Sud America, se il punto medio cade nella fascia di inclinazione magnetica indicata il collegamento è transequatoriale, salvo che lo spot dichiari ES	Proti Afriki (vključno z Madagaskarjem; brez Kanarskih otokov, Madeire, Zelenortskih otokov in Arabskega polotoka) in Južni Ameriki je zveza transekvatorialna, če srednja točka pade v navedeni pas magnetne inklinacije, razen če spot navaja ES
+fascia di inclinazione ± (gradi)	pas inklinacije ± (stopinje)
+Ripristina le regole dell'autore	Obnovi avtorjeva pravila
+I filtri valgono per la linguetta SPORADIC-E e per i due BENCHMARK; i valori si salvano nelle impostazioni.	Filtri veljajo za zavihek SPORADIC-E in za oba BENCHMARK; vrednosti se shranijo v nastavitve.
+Filtro degli spot di F.A.I.	Filter spotov F.A.I.
+Uno spot è di F.A.I. se il modo dichiarato è FAI oppure se il testo contiene una di queste parole (anche senza < >, in maiuscolo o minuscolo):	Spot je F.A.I., če je navedeni način FAI ali če besedilo vsebuje eno od teh besed (tudi brez < >, z velikimi ali malimi črkami):
+Spot sulla mappa degli ultimi (minuti)	Spoti na zemljevidu iz zadnjih (minut)
+Gli spot di F.A.I. si disegnano nella linguetta F.A.I. insieme al calcolo dello scatter point.	Spoti F.A.I. se izrišejo v zavihku F.A.I. skupaj z izračunom točke sipanja.
+Filtro degli spot di aurora	Filter spotov avrore
+Uno spot è di aurora se il modo dichiarato è AU oppure se il testo contiene una di queste parole, con o senza < >, in maiuscolo o minuscolo (regola dell'autore: AU e AUR):	Spot je avrora, če je navedeni način AU ali če besedilo vsebuje eno od teh besed, z < > ali brez, z velikimi ali malimi črkami (avtorjevo pravilo: AU in AUR):
+Gli spot di aurora non entrano nell'E-sporadico e si disegnano nella linguetta AURORA con il calcolo dello scatter point e il puntamento delle due stazioni.	Spoti avrore ne gredo v sporadični E in se izrišejo v zavihku AURORA z izračunom točke sipanja in smermi anten obeh postaj.
+Scrivi o incolla una riga del cluster: il programma mostra come la classificano i filtri.	Vpiši ali prilepi vrstico clustra: program pokaže, kako jo razvrstijo filtri.
+La riga non è uno spot (deve iniziare con DX de).	Vrstica ni spot (začeti se mora z DX de).
+Banda: {0}   frequenza: {1:F1} kHz	Pas: {0}   frekvenca: {1:F1} kHz
+Filtro locale: riga scartata (fuori dalla gamma 27990 kHz - 145 MHz)	Lokalni filter: vrstica zavržena (zunaj območja 27990 kHz - 145 MHz)
+Locator: {0} - {1}	Lokator: {0} - {1}
+Distanza: {0:F0} km	Razdalja: {0:F0} km
+Propagazione dichiarata: {0}	Navedeno razširjanje: {0}
+Meteor scatter: {0}	Meteor scatter: {0}
+Aurora: {0}	Avrora: {0}
+F.A.I.: {0}	F.A.I.: {0}
+Transequatoriale: {0}	Transekvatorialno: {0}
+(scartato: sotto {0:F0} km in 144 MHz)	(zavržen: pod {0:F0} km na 144 MHz)
+(in 144 MHz si disegna solo con una conferma)	(na 144 MHz se izriše samo s potrditvijo)
+E-sporadico: {0}	Sporadični E: {0}
+Il proprio nominativo: si usa per il login ai cluster e per riconoscere i propri spot.	Tvoj klicni znak: uporablja se za prijavo v clustre in za prepoznavanje tvojih spotov.
+Locator della stazione (4, 6 o 8 caratteri): è il centro delle mappe e il punto di partenza dei calcoli.	Lokator postaje (4, 6 ali 8 znakov): je središče zemljevidov in izhodišče izračunov.
+Quota dell'antenna sul livello del mare, in metri: serve al calcolo dell'orizzonte radio.	Višina antene nad morjem v metrih: potrebna je za izračun radijskega obzorja.
+Conferma nominativo, locator e quota e aggiorna tutte le linguette.	Potrdi klicni znak, lokator in višino ter posodobi vse zavihke.
+E-sporadico in diretta dagli spot dei cluster: salti, nubi e foEs su mappa azimutale centrata sulla stazione.	Sporadični E v živo iz spotov clustrov: skoki, oblaki in foEs na azimutnem zemljevidu s središčem na postaji.
+Analisi di un log ADIF (anche di altre stazioni) per giornate e ore: salti, settori e nubi dell'E-sporadico.	Analiza dnevnika ADIF (tudi drugih postaj) po dnevih in urah: skoki, sektorji in oblaki sporadičnega E.
+Multi-salto in 50 MHz (oltre 3100 km) dai log ADIF di una o due stazioni, su mappa di Mercatore a centro libero.	Več skokov na 50 MHz (nad 3100 km) iz dnevnikov ADIF ene ali dveh postaj, na Mercatorjevem zemljevidu s prostim središčem.
+Field Aligned Irregularities: scatter point di una coppia di stazioni con il campo magnetico IGRF-14.	Field Aligned Irregularities: točka sipanja za par postaj z magnetnim poljem IGRF-14.
+Il programma YA-MS completo: efficienza degli sciami, radar meteorici, traffico MS in diretta.	Celoten program YA-MS: izkoristek rojev, meteorski radarji, promet MS v živo.
+Aurora radio: ovale NOAA, indice Kp, scatter point e puntamento delle due stazioni.	Radijska avrora: oval NOAA, indeks Kp, točka sipanja in smeri anten obeh postaj.
+Sessioni telnet con i DX cluster, spot raccolti, archivio CALL3 e filtri degli spot di tutti i modi.	Seje telnet z DX clustri, zbrani spoti, baza CALL3 in filtri spotov za vse vrste razširjanja.
+Quadrati lavorati e confermati per banda, da un file ADIF o dal report di LoTW.	Delani in potrjeni kvadrati po pasovih, iz datoteke ADIF ali poročila LoTW.
+Articoli, pagine, modelli e dati usati dal programma, con i rimandi numerati.	Članki, strani, modeli in podatki, ki jih uporablja program, z oštevilčenimi sklici.
+Formule e scelte di calcolo, con le fonti e le regole dell'autore.	Formule in izbire pri izračunu, z viri in avtorjevimi pravili.
+Come si usa il programma, linguetta per linguetta.	Kako se uporablja program, zavihek za zavihkom.
+Le scelte che hanno portato alla realizzazione del programma.	Odločitve, ki so pripeljale do izdelave programa.
+Ipotesi dei salti tutti uguali: i punti di riflessione dividono la tratta in parti uguali.	Domneva o enakih skokih: točke odboja razdelijo pot na enake dele.
+Ipotesi dell'autore: nel multi-salto il primo salto si chiude entro la distanza indicata dal proprio QTH.	Avtorjeva domneva: pri več skokih se prvi skok konča znotraj navedene razdalje od tvojega QTH.
+Raccoglie i punti di riflessione in nubi sui quadrati di 4 caratteri e ne stima la foEs minima.	Združi točke odboja v oblake na 4-mestnih kvadratih in oceni njihov najmanjši foEs.
+Quota dello strato E sporadico usata nella geometria dei salti (di partenza 105 km).	Višina sloja sporadičnega E, uporabljena v geometriji skokov (privzeto 105 km).
+Elevazione minima dell'antenna: limita la lunghezza massima di un salto.	Najmanjša elevacija antene: omejuje največjo dolžino skoka.
+Vista della mappa: azimutale per il singolo salto, azimutale con distanza massima regolabile per il multi-salto, oppure rettangolare.	Pogled zemljevida: azimutni za enojni skok, azimutni z nastavljivo največjo razdaljo za več skokov ali pravokotni.
+Riporta la mappa sull'Europa.	Vrne zemljevid na Evropo.
+Mostra tutto il mondo.	Pokaže ves svet.
+Raggio della mappa azimutale: chilometri dal centro fino al bordo.	Polmer azimutnega zemljevida: kilometri od središča do roba.
+Legge un log ADIF: il centro della mappa si ricava dal MY_GRIDSQUARE dei QSO.	Prebere dnevnik ADIF: središče zemljevida se določi iz MY_GRIDSQUARE v QSO.
+Toglie il log caricato e pulisce la mappa.	Odstrani naloženi dnevnik in počisti zemljevid.
+Sotto queste distanze il collegamento è più probabilmente tropo o aircraft scatter.	Pod temi razdaljami je zveza verjetneje tropo ali aircraft scatter.
+Raggruppa i QSO per direzione e mostra lo skip di ogni settore.	Združi QSO po smereh in pokaže skip vsakega sektorja.
+Disegna le linee dei collegamenti.	Izriše črte zvez.
+Stazione del log: il centro della mappa.	Postaja iz dnevnika: središče zemljevida.
+Giornata del log da mostrare.	Dan iz dnevnika za prikaz.
+Ora UTC di inizio.	Začetni čas UTC.
+Ora UTC di fine.	Končni čas UTC.
+Mostra la foEs minima stimata nei punti di riflessione.	Pokaže ocenjeni najmanjši foEs v točkah odboja.
+Primo log ADIF (colore azzurro).	Prvi dnevnik ADIF (svetlo modra).
+Secondo log ADIF, da confrontare con il primo (colore viola).	Drugi dnevnik ADIF za primerjavo s prvim (vijolična).
+Esce dalla vista dei dintorni e torna alla giornata e all'orario scelti.	Zapusti pogled okolice in se vrne na izbrani dan in čas.
+Ipotesi dell'autore: nel multi-salto il primo salto si chiude entro 1200 km dal QTH.	Avtorjeva domneva: pri več skokih se prvi skok konča do 1200 km od QTH.
+Prima stazione: nominativo e locator.	Prva postaja: klicni znak in lokator.
+Seconda stazione: nominativo e locator.	Druga postaja: klicni znak in lokator.
+Quota delle irregolarità (F.A.I. circa 110 km, aurora circa 105 km).	Višina nepravilnosti (F.A.I. približno 110 km, avrora približno 105 km).
+Scatter trail: il punto più probabile; Iso-riflessione: verifica di un punto scelto con un clic.	Sled: najverjetnejša točka; Izorefleksija: preverjanje točke, izbrane s klikom.
+Calcola lo scatter point per le due stazioni.	Izračuna točko sipanja za obe postaji.
+Applica la rifrazione troposferica con il raggio terrestre equivalente di 4/3.	Upošteva troposferski lom z ekvivalentnim polmerom Zemlje 4/3.
+Controlla la condizione di riflessione nel punto proposto.	Preveri pogoj odboja v predlagani točki.
+Sfuma sulla mappa la probabilità di aurora secondo la NOAA.	Na zemljevidu osenči verjetnost avrore po podatkih NOAA.
+Scarica subito ovale aurorale, indice Kp e vento solare (di norma ogni 5 minuti).	Takoj prenese avroralni oval, indeks Kp in sončev veter (običajno vsakih 5 minut).
+Disegna gli spot di aurora recenti con il loro scatter point calcolato.	Izriše nedavne spote avrore z izračunano točko sipanja.
+Indirizzo del cluster telnet.	Naslov clustra telnet.
+Porta telnet del cluster.	Vrata telnet clustra.
+Nominativo per l'accesso; se vuoto si usa quello della barra in alto.	Klicni znak za prijavo; če je prazno, se uporabi tisti iz zgornje vrstice.
+Comandi inviati al cluster dopo l'accesso, separati da punto e virgola (per esempio i filtri di banda).	Ukazi, poslani clustru po prijavi, ločeni s podpičjem (na primer filtri pasov).
+Apre la sessione telnet.	Odpre sejo telnet.
+Chiude la sessione telnet.	Zapre sejo telnet.
+Riapre da sola la sessione dopo una caduta della linea.	Po izpadu linije sam znova odpre sejo.
+Apre la sessione all'avvio del programma.	Odpre sejo ob zagonu programa.
+Invia al cluster il comando scritto nella casella.	Pošlje clustru ukaz, vpisan v polje.
+Apre la cartella con gli spot salvati (un file CSV al giorno).	Odpre mapo s shranjenimi spoti (ena datoteka CSV na dan).
+Rilegge l'archivio CALL3.	Znova prebere bazo CALL3.
+Sostituisce l'archivio nominativo-locator con un file CALL3.TXT più recente.	Zamenja bazo klicnih znakov in lokatorjev z novejšo datoteko CALL3.TXT.
+Cerca il nominativo nell'archivio CALL3.	Poišče klicni znak v bazi CALL3.
+Sessione da cui arriva lo spot: cluster, RBN o PSKReporter.	Seja, iz katere prihaja spot: cluster, RBN ali PSKReporter.
+Mostra solo gli spot di questa banda.	Pokaže samo spote tega pasu.
+Riporta i valori di partenza, cioè le regole dell'autore.	Povrne privzete vrednosti, torej avtorjeva pravila.
+In 144 MHz l'E-sporadico vale solo oltre questa distanza (regola dell'autore: 900 km).	Na 144 MHz sporadični E velja samo nad to razdaljo (avtorjevo pravilo: 900 km).
+Tempo massimo tra lo spot e la sua conferma.	Najdaljši čas med spotom in njegovo potrditvijo.
+Distanza massima tra i punti di riflessione perché due spot siano sulla stessa nube.	Največja razdalja med točkama odboja, da sta dva spota na istem oblaku.
+Lunghezza massima di un salto corto in 50 MHz che conferma lo spot in 144 MHz.	Največja dolžina kratkega skoka na 50 MHz, ki potrdi spot na 144 MHz.
+Fascia attorno all'equatore magnetico in cui il punto medio rende la tratta transequatoriale.	Pas okoli magnetnega ekvatorja, v katerem srednja točka naredi pot transekvatorialno.
+Periodo degli spot disegnati sulla mappa.	Obdobje spotov, izrisanih na zemljevidu.
+Legge un file ADIF dal computer.	Prebere datoteko ADIF z računalnika.
+Scarica il report dei QSO da LoTW (servono nome utente e password, che non viene salvata).	Prenese poročilo o QSO z LoTW (potrebna sta uporabniško ime in geslo, ki se ne shrani).
+Nome utente di Logbook of The World.	Uporabniško ime za Logbook of The World.
+Password di LoTW: si usa solo per questo scaricamento e non viene mai salvata.	Geslo za LoTW: uporabi se samo za ta prenos in se nikoli ne shrani.
+Salva il documento in formato Word nella lingua scelta.	Shrani dokument v formatu Word v izbranem jeziku.
+Apre il documento in Word o nel programma predefinito.	Odpre dokument v Wordu ali v privzetem programu.
+Regole dei 28 e 50 MHz (regole dell'autore)	Pravila za 28 in 50 MHz (avtorjeva pravila)
+Distanza minima in 28 e 50 MHz (km)	Najmanjša razdalja na 28 in 50 MHz (km)
+Il bandplan non è un criterio esclusivo: in 50 MHz uno spot nella finestra del meteor scatter resta nell'E-sporadico, salvo modo digitale MS o <MS>	Bandplan ni izključno merilo: na 50 MHz spot v oknu za meteor scatter ostane v sporadičnem E, razen pri digitalnem načinu MS ali <MS>
+possibile (finestra MS del bandplan)	možno (okno MS v bandplanu)
+(scartato: entro {0:F0} km in 28 e 50 MHz)	(zavržen: do {0:F0} km na 28 in 50 MHz)
+In 28 e 50 MHz un collegamento entro questa distanza non è E-sporadico (regola dell'autore: 450 km).	Na 28 in 50 MHz zveza znotraj te razdalje ni sporadični E (avtorjevo pravilo: 450 km).
+Azimutale	Azimutna
+Mercatore	Mercatorjeva
+Spot	Spoti
+Dati di propagazione	Podatki o razširjanju
+Regole dei 28 e 50 MHz (regole dell'autore e IK3XTV)	Pravila za 28 in 50 MHz (pravila avtorja in IK3XTV)
+In 28 MHz la distanza minima segue IK3XTV (lo skip si accorcia al diminuire della frequenza): con la stessa nube corrisponde a {0:F0} km (legge della secante).	Na 28 MHz najmanjša razdalja sledi IK3XTV (skip se krajša z nižanjem frekvence): pri istem oblaku ustreza {0:F0} km (zakon sekansa).
+Distanza minima in 50 MHz (km)	Najmanjša razdalja na 50 MHz (km)
+(scartato: entro {0:F0} km in {1})	(zavržen: do {0:F0} km na {1})
+Dati solari e condizioni VHF di N0NBH (hamqsl.com, dati VHF di DXrobot e Make More Miles on VHF), Bz e vento solare della NOAA, attività meteorica del giorno (RMOB) da Make More Miles on VHF. I dati si scaricano al massimo una volta l'ora, come chiede N0NBH, e la loro sintesi compare sulle mappe di SPORADIC-E, F.A.I. e AURORA per il continente scelto nella barra delle linguette.	Sončni podatki in razmere VHF od N0NBH (hamqsl.com, podatki VHF iz DXrobot in Make More Miles on VHF), Bz in sončev veter od NOAA, današnja meteorska aktivnost (RMOB) iz Make More Miles on VHF. Podatki se prenesejo največ enkrat na uro, kot zahteva N0NBH, njihov povzetek pa se prikaže na zemljevidih SPORADIC-E, F.A.I. in AURORA za celino, izbrano v vrstici zavihkov.
+Aggiorna adesso	Posodobi zdaj
+N0NBH - condizioni VHF	N0NBH - razmere VHF
+Bz per l'aurora - NOAA SWPC, vento solare in tempo reale (DSCOVR/ACE)	Bz za avroro - NOAA SWPC, sončev veter v realnem času (DSCOVR/ACE)
+È la fonte migliore per il Bz: misura del campo magnetico interplanetario nel punto L1, ogni minuto, circa 30-60 minuti prima che il vento solare arrivi alla Terra. Un Bz negativo (verso sud) e persistente favorisce l'aurora.	To je najboljši vir za Bz: meritev medplanetarnega magnetnega polja v točki L1, vsako minuto, približno 30-60 minut preden sončev veter doseže Zemljo. Negativen (proti jugu) in vztrajen Bz je ugoden za avroro.
+Meteor scatter - attività meteorica del giorno (RMOB, Make More Miles on VHF)	Meteor scatter - današnja meteorska aktivnost (RMOB, Make More Miles on VHF)
+Il grafico riporta i conteggi medi degli osservatori radio di meteore (RMOB) e si aggiorna ogni ora. Gli sciami, l'efficienza e il traffico meteor scatter in diretta sono nella linguetta METEOR SCATTER (YA-MS).	Graf prikazuje povprečna štetja radijskih opazovalcev meteorjev (RMOB) in se posodobi vsako uro. Roji, izkoristek in promet meteor scatter v živo so v zavihku METEOR SCATTER (YA-MS).
+Scarico i dati di propagazione...	Prenašam podatke o razširjanju...
+Nessun dato N0NBH: premi Aggiorna adesso (serve la rete).	Ni podatkov N0NBH: pritisni Posodobi zdaj (potrebna je povezava).
+Aggiornato: {0}	Posodobljeno: {0}
+Flusso solare {0}   macchie {1}   indice A {2}   indice K {3}   raggi X {4}	Sončev tok {0}   pege {1}   indeks A {2}   indeks K {3}   rentgenski žarki {4}
+Vento solare {0} km/s   campo magnetico (Bz) {1} nT   aurora {2}   latitudine aurorale {3}°	Sončev veter {0} km/s   magnetno polje (Bz) {1} nT   avrora {2}   avroralna širina {3}°
+Continente scelto: {0}	Izbrana celina: {0}
+Nessun dato NOAA: si scarica con la linguetta AURORA (ogni 5 minuti).	Ni podatkov NOAA: prenesejo se z zavihkom AURORA (vsakih 5 minut).
+Bz {0} nT   Bt {1} nT   vento {2} km/s   densità {3} p/cm³   ({4:HH:mm} UTC)	Bz {0} nT   Bt {1} nT   veter {2} km/s   gostota {3} p/cm³   ({4:HH:mm} UTC)
+Ultimo scaricamento: {0:HH:mm} UTC	Zadnji prenos: {0:HH:mm} UTC
+Continente: sposta le mappe di Mercatore sul continente scelto e sceglie i dati previsionali (E-skip di N0NBH per Europa e Nord America).	Celina: premakne Mercatorjeve zemljevide na izbrano celino in izbere napovedne podatke (E-skip od N0NBH za Evropo in Severno Ameriko).
+{0}: spot fino a {1:F1} MHz, foEs ≥ {2:F1} MHz, MUF probabile fino a {3:F0} MHz	{0}: spoti do {1:F1} MHz, foEs ≥ {2:F1} MHz, verjetni MUF do {3:F0} MHz
+Nord America	Severna Amerika
+Sud America	Južna Amerika
+Africa	Afrika
+Asia	Azija
+Oceania	Oceanija
+E-skip Europa: {0}   6 m: {1}   4 m: {2}	E-skip Evropa: {0}   6 m: {1}   4 m: {2}
+E-skip Nord America: {0}	E-skip Severna Amerika: {0}
+E-skip: N0NBH pubblica solo Europa e Nord America	E-skip: N0NBH objavlja samo Evropo in Severno Ameriko
+Aurora VHF: {0}   aurora {1} (lat {2}°)	Avrora VHF: {0}   avrora {1} (šir. {2}°)
+N0NBH ({0})	N0NBH ({0})
+SFI {0}   K {1}   A {2}	SFI {0}   K {1}   A {2}
+NOAA RTSW: Bz {0} nT   Bt {1} nT   vento {2} km/s	NOAA RTSW: Bz {0} nT   Bt {1} nT   veter {2} km/s
+In 50 MHz un collegamento entro questa distanza non è E-sporadico (regola dell'autore: 450 km); in 28 MHz la distanza minima si ricava da questa seguendo IK3XTV.	Na 50 MHz zveza znotraj te razdalje ni sporadični E (avtorjevo pravilo: 450 km); na 28 MHz se najmanjša razdalja izpelje iz te po IK3XTV.
+Band Closed	Pas zaprt
+50MHz ES	50 MHz Es
+70MHz ES	70 MHz Es
+144MHz ES	144 MHz Es
+High MUF	Visok MUF
+High LAT AUR	Avrora, visoke širine
+Mid LAT AUR	Avrora, srednje širine
+144 MHz verso Canarie, Madeira e Azzorre: {0} spot Es + tropo confermati, {1} in attesa di un secondo spot sulla stessa nube.	144 MHz proti Kanarskim otokom, Madeiri in Azorom: potrjeni spoti Es + tropo: {0}, čakajo na drugi spot na istem oblaku: {1}.
+144 MHz Es + tropo verso Canarie, Madeira, Azzorre (tratteggio: tropo)	144 MHz Es + tropo proti Kanarskim otokom, Madeiri, Azorom (črtkano: tropo)
+dubbio: {0:F0} km, oltre i {1:F0} km tipici dell'aurora	dvomljivo: {0:F0} km, nad {1:F0} km, značilnimi za avroro
+improbabile (Kp ≤ 2)	malo verjetno (Kp ≤ 2)
+probabile	verjetno
+possibile	možno
+improbabile	malo verjetno
+Probabilità di aurora nello scatter point: {0} (ovale NOAA {1} %, Kp {2})	Verjetnost avrore v točki sipanja: {0} (oval NOAA {1} %, Kp {2})
+QTF tipico verso S-SE (emisfero sud); scarto dal percorso diretto {0:F0}°	Značilni QTF proti J-JV (južna polobla); odmik od neposredne poti {0:F0}°
+QTF tipico tra N e NE (0-50°), che si sposta verso N durante l'evento (G3WPO, G0ISW); scarto dal percorso diretto {0:F0}°	Značilni QTF med S in SV (0-50°), ki se med dogodkom pomika proti S (G3WPO, G0ISW); odmik od neposredne poti {0:F0}°
+Doppler fino a 2 kHz in 144 MHz, minore in 50 MHz (G3WPO); i 50 MHz sono favoriti rispetto ai 144 (G0ISW). FT8 spesso non decodifica: meglio CW/SSB o Q65 con sottomodi larghi (K7CW).	Doppler do 2 kHz na 144 MHz, manjši na 50 MHz (G3WPO); 50 MHz ima prednost pred 144 (G0ISW). FT8 pogosto ne dekodira: bolje CW/SSB ali Q65 s širokimi podnačini (K7CW).
+Spot di aurora-E (Au-E) sul percorso diretto ({0}):	Spoti avrora-E (Au-E) na neposredni poti ({0}):
+  {0} {1} - {2} {3} MHz, {4:F0} km	  {0} {1} - {2} {3} MHz, {4:F0} km
+verde: aurora-E (Au-E) sul percorso diretto	zelena: avrora-E (Au-E) na neposredni poti
+Scatter point preferito a {0:F0}-{1:F0} km da ciascuna stazione, quota circa 110 km, perpendicolarità entro ±3° (Lange-Hesse).	Najugodnejša točka sipanja je {0:F0}-{1:F0} km od vsake postaje, višina približno 110 km, pravokotnost do ±3° (Lange-Hesse).
+Lo scatter point proposto è fuori dall'intervallo 370-1100 km di Lange-Hesse per almeno una stazione: è possibile, ma meno probabile.	Predlagana točka sipanja je vsaj za eno postajo zunaj Lange-Hessejevega območja 370-1100 km: možna je, a manj verjetna.
+Aurora - altre misure (Kyoto, Bureau of Meteorology, SuperDARN)	Avrora - druge meritve (Kyoto, Bureau of Meteorology, SuperDARN)
+Indice Dst di Kyoto (tempeste geomagnetiche: con Dst sotto -50 nT l'ovale scende verso sud); per l'emisfero sud le allerte aurora del Bureau of Meteorology australiano, con una chiave gratuita da chiedere su sws-data.sws.bom.gov.au/register. L'indice AE di Kyoto e la convezione SuperDARN si aprono nel browser.	Indeks Dst iz Kyota (geomagnetne nevihte: pri Dst pod -50 nT se oval spusti proti jugu); za južno poloblo opozorila o avrori avstralskega Bureau of Meteorology z brezplačnim ključem, ki ga dobiš na sws-data.sws.bom.gov.au/register. Indeks AE iz Kyota in konvekcija SuperDARN se odpreta v brskalniku.
+Indice AE (Kyoto)	Indeks AE (Kyoto)
+Convezione SuperDARN	Konvekcija SuperDARN
+Chiave API BoM	Ključ API BoM
+Dst di Kyoto non ancora scaricato.	Dst iz Kyota še ni prenesen.
+allerta aurora: K aus {0}, latitudini {1}, fino a {2} UTC	opozorilo o avrori: K aus {0}, širine {1}, do {2} UTC
+sorveglianza aurora dal {0}: K aus {1} ({2})	spremljanje avrore od {0}: K aus {1} ({2})
+previsione aurora: K aus {0}, latitudini {1} ({2})	napoved avrore: K aus {0}, širine {1} ({2})
+tempesta intensa	močna nevihta
+tempesta moderata	zmerna nevihta
+debole disturbo	šibka motnja
+quiete	mirno
+Dst {0:F0} nT ({1}, {2:HH} UTC, Kyoto)	Dst {0:F0} nT ({1}, {2:HH} UTC, Kyoto)
+BoM: {0}	BoM: {0}
+K Australia {0}	K Avstralija {0}
+BoM: nessuna allerta aurora	BoM: ni opozoril o avrori
+probabile (allerta aurora BoM)	verjetno (opozorilo o avrori BoM)
+probabile (tempesta, Dst ≤ -100 nT)	verjetno (nevihta, Dst ≤ -100 nT)
+possibile (tempesta, Dst ≤ -50 nT)	možno (nevihta, Dst ≤ -50 nT)
+REAL-TIME	REAL-TIME
+Controllo dell'ora in corso	Preverjanje časa poteka
+Ora allineata con {0} (scarto del PC {1:+0.000;-0.000} s, controllo delle {2}); si ricontrolla ogni 5 minuti.	Čas usklajen z {0} (odmik računalnika {1:+0.000;-0.000} s, preverjeno ob {2}); znova se preveri vsakih 5 minut.
+L'orologio del PC è stato corretto.	Ura računalnika je bila popravljena.
+Nessun server NTP ha risposto (controllo delle {0}); si riprova tra 5 minuti con altri server.	Noben strežnik NTP se ni odzval (preverjanje ob {0}); nov poskus čez 5 minut z drugimi strežniki.
+ALLERTA (solo notizia statistica): {0} - {1} in 50 MHz a {2:F0} km, oltre gli 11000 km; il QSO di riferimento è HZ1SK-K4MOG, 11460 km con almeno sei salti (EI7GL [56]).	OPOZORILO (samo statistični podatek): {0} - {1} na 50 MHz, {2:F0} km, nad 11000 km; referenčni QSO je HZ1SK-K4MOG, 11460 km z najmanj šestimi skoki (EI7GL [56]).
+Kp {0}: campo perturbato, E-sporadico meno probabile (oltre il 90% delle aperture con Kp ≤ 3, IK3XTV-IZ3ESV [51])	Kp {0}: moteno polje, sporadični E manj verjeten (več kot 90% odprtij pri Kp ≤ 3, IK3XTV-IZ3ESV [51])
+QTF tipico verso S-SE (emisfero sud; in 50 MHz fino a circa 2000 km sulle tratte est-ovest, ANVDG [55]); scarto dal percorso diretto {0:F0}°	Značilni QTF proti J-JV (južna polobla; na 50 MHz do približno 2000 km na poteh vzhod-zahod, ANVDG [55]); odmik od neposredne poti {0:F0}°
+Ora solare nello scatter point {0}: dentro le 4 ore dalla mezzanotte locale, la fascia con la maggior parte delle riflessioni aurorali (Reeve [52]).	Sončni čas v točki sipanja {0}: znotraj 4 ur od lokalne polnoči, v času z večino avroralnih odbojev (Reeve [52]).
+Ora solare nello scatter point {0}: fuori dalle 4 ore dalla mezzanotte locale (Reeve [52]); l'aurora resta possibile nel pomeriggio e in serata durante le tempeste (G3WPO).	Sončni čas v točki sipanja {0}: zunaj 4 ur od lokalne polnoči (Reeve [52]); avrora je med nevihtami še vedno možna popoldne in zvečer (G3WPO).
+Spot di aurora-E (Au-E) sul percorso diretto, segnali più deboli e stabili dopo l'aurora (G0ISW [33], SM2CEW-SM0FOB [54]): {0}	Spot avrora-E (Au-E) na neposredni poti, šibkejši in stabilnejši signali po avrori (G0ISW [33], SM2CEW-SM0FOB [54]): {0}
+E-sporadico: la vista in diretta (REAL-TIME) e i due banchi di prova sui log ADIF (BENCHMARK Es e BENCHMARK 50 MHz).	Sporadični E: pogled v živo (REAL-TIME) in dva preizkusa na dnevnikih ADIF (BENCHMARK Es in BENCHMARK 50 MHz).
+E-sporadico in diretta dagli spot dei cluster: salti, nubi e foEs su mappa azimutale centrata sulla stazione o di Mercatore.	Sporadični E v živo iz spotov clustrov: skoki, oblaki in foEs na azimutnem zemljevidu s središčem na postaji ali na Mercatorjevem.
+Livello	Raven
+Regione	Regija
+Ipotesi	Domneva
+Precursori multi-salto	Znanilci več skokov
+corto {0:F0} km	kratek {0:F0} km
+uguali	enaki
+Multi-salto: {0} allerte e {1} precursori (sottolinguetta Precursori multi-salto).	Več skokov: opozorila {0}, znanilci {1} (podzavihek Znanilci več skokov).
+blu elettrico, scritta TEP: Es che può agganciare il TEP (non si può sapere dallo spot)	električno modra, oznaka TEP: Es, ki se lahko sklopi s TEP (iz spota tega ni mogoče vedeti)
+tratteggio rosso / giallo: allerta / precursore del multi-salto	rdeče / rumeno črtkano: opozorilo / znanilec več skokov
+● verde: nube attiva sul punto di salto; ○ grigio: zona senza osservatori; ○ rosso: nessuna nube	● zelena: aktiven oblak na točki skoka; ○ siva: območje brez opazovalcev; ○ rdeča: ni oblaka
+{0}: {1} in {2}, {3:F0} km, azimut {4:F0}°	{0}: {1} na {2}, {3:F0} km, azimut {4:F0}°
+Ipotesi: primo salto corto di {0:F0} km, poi salti uguali (tabella IK3XTV).	Domneva: kratek prvi skok {0:F0} km, nato enaki skoki (tabela IK3XTV).
+Ipotesi: {0} salti uguali di {1:F0} km (tabella IK3XTV).	Domneva: enaki skoki, {0} x {1:F0} km (tabela IK3XTV).
+Primo salto corto (entro 1200 km): c'è una nube attiva ({0:F0} km).	Kratek prvi skok (do 1200 km): obstaja aktiven oblak ({0:F0} km).
+Primo salto corto (entro 1200 km): nessuna nube attiva trovata.	Kratek prvi skok (do 1200 km): ni najdenega aktivnega oblaka.
+nube con foEs ≥ {0:F1} MHz a {1:F0} km (spot {2} - {3} {4} MHz)	oblak s foEs ≥ {0:F1} MHz na {1:F0} km (spot {2} - {3} {4} MHz)
+zona osservata, nessuna nube	opazovano območje, ni oblaka
+zona senza osservatori	območje brez opazovalcev
+  salto {0} ({1:F0} km): {2}, foEs necessaria {3:F1} MHz - {4}	  skok {0} ({1:F0} km): {2}, potreben foEs {3:F1} MHz - {4}
+144 MHz: è solo un possibile doppio salto; le due nubi devono restare attive insieme.	144 MHz: to je samo možen dvojni skok; oba oblaka morata ostati aktivna hkrati.
+Le allerte guardano solo le tratte trasversali (est-ovest), escludono il TEP e usano gli spot in singolo salto degli ultimi 30 minuti in tutto il mondo (EI7GL, Takata).	Opozorila upoštevajo samo prečne poti (vzhod-zahod), izključujejo TEP in uporabljajo spote z enojnim skokom iz zadnjih 30 minut po vsem svetu (EI7GL, Takata).
+Tratta che attraversa l'equatore magnetico lungo il meridiano magnetico, più lunga o più asimmetrica di un TEP puro: l'Es può agganciare il TEP (ombra del TEP). Dallo spot non si può sapere: la tratta resta tra gli spot Es, in blu elettrico.	Pot, ki prečka magnetni ekvator vzdolž magnetnega poldnevnika ter je daljša ali bolj asimetrična od čistega TEP: Es se lahko sklopi s TEP (senca TEP). Iz spota tega ni mogoče vedeti: pot ostane med spoti Es, v električno modri barvi.
+ALLERTA	OPOZORILO
+PRECURSORE	ZNANILEC
+Giappone	Japonska
+Corea	Koreja
+Cina orientale	Vzhodna Kitajska
+Filippine	Filipini
+Guam e Marianne	Guam in Mariani
+Indonesia	Indonezija
+Australia settentrionale	Severna Avstralija
+Australia orientale	Vzhodna Avstralija
+Nuova Zelanda	Nova Zelandija
+India	Indija
+Penisola arabica	Arabski polotok
+Asia centrale	Srednja Azija
+Siberia orientale	Vzhodna Sibirija
+Europa occidentale	Zahodna Evropa
+Europa orientale	Vzhodna Evropa
+Scandinavia	Skandinavija
+Africa occidentale	Zahodna Afrika
+Africa australe	Južni del Afrike
+Caraibi	Karibi
+America centrale	Srednja Amerika
+Messico	Mehika
+Nord America orientale	Vzhodna Severna Amerika
+Nord America centrale	Osrednja Severna Amerika
+Nord America occidentale	Zahodna Severna Amerika
+Canada settentrionale	Severna Kanada
+Alaska	Aljaska
+Hawaii	Havaji
+Sud America settentrionale	Severni del Južne Amerike
+Brasile	Brazilija
+Cono sud	Južni stožec
+Allerte del multi-salto in 28 e 50 MHz (in 144 MHz solo il doppio salto): nubi Es attive negli altri continenti sui punti di salto delle tratte trasversali dalla mia stazione.	Opozorila o več skokih na 28 in 50 MHz (na 144 MHz samo dvojni skok): aktivni oblaki Es na drugih celinah v točkah skoka prečnih poti z moje postaje.
+Intervallo di QTF lungo la scia (deviazione ≤ 1,5°, 370-1100 km da entrambe le stazioni):	Območje QTF vzdolž sledi (odstopanje ≤ 1,5°, 370-1100 km od obeh postaj):
+Intervallo di QTF lungo la scia (deviazione ≤ 1,5°):	Območje QTF vzdolž sledi (odstopanje ≤ 1,5°):
+  {0}: da {1} a {2}   {3}: da {4} a {5}	  {0}: od {1} do {2}   {3}: od {4} do {5}
+  Il punto più probabile privilegia la tratta più corta; l'aurora può arrivare da tutto l'intervallo (caso di verifica K8GU [57]).	  Najverjetnejša točka daje prednost najkrajši poti; avrora lahko pride iz celotnega območja (preizkusni primer K8GU [57]).
+QTF {0} {1}-{2}	QTF {0} {1}-{2}
+Quota dello strato E sporadico usata nella geometria dei salti (di partenza 110 km).	Višina sloja sporadičnega E, uporabljena v geometriji skokov (privzeto 110 km).
+Elevazione minima dell'antenna (di partenza 1°): limita la lunghezza massima di un salto; si calcola con la rifrazione troposferica (raggio terrestre 4/3).	Najmanjša elevacija antene (privzeto 1°): omejuje največjo dolžino skoka; izračuna se s troposferskim lomom (polmer Zemlje 4/3).
+● giallo sfocato: centro del salto, dove si presume la nube Es	● zamegljena rumena: sredina skoka, kjer se domneva oblak Es
+Tutti i log ({0} QSO)	Vsi dnevniki ({0} QSO)
+data non nota	datum ni znan
+QTF corr.	QTF dr. p.
+Esito	Izid
+Log	Dnevnik
+tolleranza 3°, rifrazione 4/3, IGRF-14	toleranca 3°, lom 4/3, IGRF-14
+Riepilogo	Povzetek
+Dettagli del QSO scelto	Podrobnosti izbranega QSO
+QSO di aurora (dati del banco di prova)	QSO prek avrore (podatki preizkusa)
+Calcolo in corso…	Računanje…
+non spiegato	ni pojasnjen
+spiegato, oltre 2000 km	pojasnjen, nad 2000 km
+spiegato, 370-1100 km	pojasnjen, 370-1100 km
+spiegato, fuori finestra	pojasnjen, zunaj okna
+Nessun dato: manca il file data/aurora_benchmark.txt.	Ni podatkov: manjka datoteka data/aurora_benchmark.txt.
+QSO: {0}; spiegati dal modello (scatter point entro 3°): {1} ({2:F0}%)	QSO: {0}; pojasnjeni z modelom (točka sipanja do 3°): {1} ({2:F0}%)
+con lo scatter point a 370-1100 km da entrambe le stazioni (Lange-Hesse): {0} ({1:F0}%)	s točko sipanja 370-1100 km od obeh postaj (Lange-Hesse): {0} ({1:F0}%)
+oltre i 2000 km (dubbi per il programma): {0}	nad 2000 km (za program dvomljivi): {0}
+{0} {1} ({2}): QTF calcolato della stazione da {3:F0}° a {4:F0}°, mediana {5:F0}°	{0} {1} ({2}): izračunani QTF postaje od {3:F0}° do {4:F0}°, mediana {5:F0}°
+Distanza dichiarata e calcolata dai locator: scarto massimo {0:F0} km.	Navedena razdalja in razdalja, izračunana iz lokatorjev: največja razlika {0:F0} km.
+I log non riportano il puntamento: il confronto è sulla geometria (esiste lo scatter point?), non sul QTF.	Dnevniki ne navajajo smeri antene: primerjava velja za geometrijo (ali točka sipanja obstaja?), ne za QTF.
+Fonte: {0} {1}, {2}	Vir: {0} {1}, {2}
+● azzurro: corrispondenti; ■ verde: stazione del log	● svetlo modra: druge postaje; ■ zelena: postaja iz dnevnika
+scatter point: verde 370-1100 km, giallo fuori finestra, arancio QSO oltre 2000 km	točka sipanja: zelena 370-1100 km, rumena zunaj okna, oranžna QSO nad 2000 km
+rosso: nessuno scatter point entro 3° (QSO non spiegato dal modello)	rdeča: ni točke sipanja do 3° (QSO, ki ga model ne pojasni)
+Clic su un QSO della tabella.	Klikni QSO v tabeli.
+{0} {1}Z  {2} {3} - {4} {5}, {6:F0} km (dichiarati {7:F0})	{0} {1}Z  {2} {3} - {4} {5}, {6:F0} km (navedeno {7:F0})
+Il modello non trova scatter point entro 3°: QSO non spiegato (tratta troppo corta o geometria sfavorevole).	Model ne najde točke sipanja do 3°: QSO ni pojasnjen (prekratka pot ali neugodna geometrija).
+Scatter point {0} (dev. {1:F1}°), celle del luogo {2}	Točka sipanja {0} (odst. {1:F1}°), celice območja {2}
+  {0}: QTF {1:F0}° el {2:F1}°, {3:F0} km	  {0}: QTF {1:F0}° el {2:F1}°, {3:F0} km
+Percorso diretto {0:F0}°: scarto del QTF {1:F0}°	Neposredna pot {0:F0}°: odmik QTF {1:F0}°
+BENCHMARK AURORA	BENCHMARK AURORA
+  Il punto più probabile privilegia la tratta più corta; l'aurora può arrivare da tutto l'intervallo.	  Najverjetnejša točka daje prednost najkrajši poti; avrora lahko pride iz celotnega območja.
+Doppler fino a 2 kHz in 144 MHz, minore in 50 MHz (G3WPO); i 50 MHz sono favoriti rispetto ai 144 (G0ISW). FT8 spesso non decodifica: meglio CW/SSB o Q65 con sottomodi larghi (K7CW; Q65-30D in 144 MHz, PE1ITR [61]); il segnale è largo e spostato, serve il RIT o lo split.	Doppler do 2 kHz na 144 MHz, manjši na 50 MHz (G3WPO); 50 MHz ima prednost pred 144 (G0ISW). FT8 pogosto ne dekodira: bolje CW/SSB ali Q65 s širokimi podnačini (K7CW; Q65-30D na 144 MHz, PE1ITR [61]); signal je širok in premaknjen, potreben je RIT ali split.
+Calcolo in diretta dagli spot dei cluster e dai dati in tempo reale (in SPORADIC-E: salti, nubi e foEs; in AURORA: scatter point e puntamenti).	Izračun v živo iz spotov clustrov in podatkov v realnem času (v SPORADIC-E: skoki, oblaki in foEs; v AURORA: točka sipanja in smeri anten).
+Aurora radio: il calcolo in diretta (REAL-TIME) e il banco di prova sui QSO reali (BENCHMARK AURORA).	Radijska avrora: izračun v živo (REAL-TIME) in preizkus na resničnih QSO (BENCHMARK AURORA).
+Banco di prova del modello dell'aurora su QSO reali pubblicati (EI5FK 2003-2005, PA0O): quanti ne spiega il modello e dove cade lo scatter point.	Preizkus modela avrore na objavljenih resničnih QSO (EI5FK 2003-2005, PA0O): koliko jih model pojasni in kam pade točka sipanja.
+È disponibile la versione {0} (in uso: {1}): clic per aggiornare.	Na voljo je različica {0} (v uporabi: {1}): klikni za posodobitev.
+Versione in uso: clic per controllare gli aggiornamenti su GitHub.	Različica v uporabi: klikni za preverjanje posodobitev na GitHubu.
+Aggiornamento del programma	Posodobitev programa
+Controlla gli aggiornamenti all'avvio e ogni 15 minuti	Preveri posodobitve ob zagonu in vsakih 15 minut
+Impossibile controllare gli aggiornamenti: GitHub non risponde o manca la connessione a internet.	Posodobitev ni mogoče preveriti: GitHub se ne odziva ali ni internetne povezave.
+È disponibile la versione {0} (in uso: {1}).	Na voljo je različica {0} (v uporabi: {1}).
+«Aggiorna ora» scarica il pacchetto per questo computer, chiude il programma, sostituisce i file e lo riavvia. Impostazioni, spot raccolti e call3.txt restano.	»Posodobi zdaj« prenese paket za ta računalnik, zapre program, zamenja datoteke in ga znova zažene. Nastavitve, zbrani spoti in call3.txt ostanejo.
+La versione in uso ({0}) è la più recente.	Različica v uporabi ({0}) je najnovejša.
+Aggiorna ora	Osveži zdaj
+Più tardi	Pozneje
+Salta questa versione	Preskoči to različico
+Pagina della release	Stran izdaje
+Chiudi	Zapri
+Scaricamento: {0:0}%	Prenos: {0:0}%
+Nella release {0} manca il pacchetto per questo computer ({1}): scaricalo a mano dalla pagina della release.	V izdaji {0} manjka paket za ta računalnik ({1}): prenesi ga ročno s strani izdaje.
+La cartella del programma ({0}) non è scrivibile: aggiorna con il pacchetto di installazione dalla pagina della release.	V mapo programa ({0}) ni mogoče pisati: posodobi z namestitvenim paketom s strani izdaje.
+Estrazione dei file...	Razširjanje datotek...
+Il pacchetto scaricato non contiene il programma.	Preneseni paket ne vsebuje programa.
+Aggiornamento dei file della cartella data...	Posodabljanje datotek v mapi data...
+Aggiornamento non riuscito: {0}	Posodobitev ni uspela: {0}
+File mancanti	Manjkajoče datoteke
+Mancano {0} file del programma: alcune funzioni o documenti potrebbero non funzionare.	Manjkajo datoteke programa ({0}): nekatere funkcije ali dokumenti morda ne bodo delovali.
+... e altri {0}	... in še {0}
+«Scarica da GitHub» li riprende dalla versione {0} pubblicata su GitHub; in alternativa reinstalla il programma.	»Prenesi z GitHuba« jih znova prenese iz različice {0}, objavljene na GitHubu; lahko pa program znova namestiš.
+Scarica da GitHub	Prenesi z GitHuba
+Scaricamento in corso...	Prenašanje...
+Scaricati {0} di {1}...	Preneseno {0} od {1}...
+Scaricati {0} file. Riavvia il programma per usarli.	Prenesene datoteke: {0}. Za uporabo znova zaženi program.
+Scaricati {0} file, {1} non disponibili: reinstalla il programma dalla pagina delle release.	Prenesene datoteke: {0}, nedosegljive: {1}; znova namesti program s strani izdaj.
+spiegato, nella finestra	pojasnjen, v oknu
+con lo scatter point nella finestra di Lange-Hesse di entrambe le stazioni, spostata con l'inclinazione IGRF-14: {0} ({1:F0}%)	s točko sipanja v Lange-Hessejevem oknu obeh postaj, premaknjenem z inklinacijo IGRF-14: {0} ({1:F0}%)
+con la finestra fissa 370-1100 km (Lange-Hesse, 54° geomagnetici), per confronto: {0} ({1:F0}%)	s fiksnim oknom 370-1100 km (Lange-Hesse, 54° geomagnetno), za primerjavo: {0} ({1:F0}%)
+scatter point: verde nella finestra di Lange-Hesse, giallo fuori finestra, arancio QSO oltre 2000 km	točka sipanja: zelena v Lange-Hessejevem oknu, rumena zunaj okna, oranžna QSO nad 2000 km
+Finestra di Lange-Hesse: {0}; {1}	Lange-Hessejevo okno: {0}; {1}
+Kp {0}: campo perturbato (solo un avviso: nel log in 50 MHz di IC8TEM l'E-sporadico non cala con Kp > 3; IK3XTV-IZ3ESV [51], Tang e altri [64])	Kp {0}: moteno polje (samo opozorilo: v dnevniku IC8TEM na 50 MHz sporadični E pri Kp > 3 ne upade; IK3XTV-IZ3ESV [51], Tang in drugi [64])
+{0} {1:F0}-{2:F0} km (inclinazione {3:F1}°)	{0} {1:F0}-{2:F0} km (inklinacija {3:F1}°)
+{0} {1:F0}-{2:F0} km (finestra fissa)	{0} {1:F0}-{2:F0} km (fiksno okno)
+Intervallo di QTF lungo la scia (deviazione ≤ 1,5°, dentro la finestra di Lange-Hesse di entrambe le stazioni):	Območje QTF vzdolž sledi (odstopanje ≤ 1,5°, v Lange-Hessejevem oknu obeh postaj):
+Finestra dello scatter point (Lange-Hesse: 370-1100 km a 54° geomagnetici, spostata con l'inclinazione IGRF-14 di ogni stazione): {0}; {1}. Quota circa 110 km, perpendicolarità entro ±3°.	Okno točke sipanja (Lange-Hesse: 370-1100 km pri 54° geomagnetno, premaknjeno z inklinacijo IGRF-14 vsake postaje): {0}; {1}. Višina približno 110 km, pravokotnost do ±3°.
+Lo scatter point proposto è fuori dalla finestra di Lange-Hesse per almeno una stazione: è possibile, ma meno probabile.	Predlagana točka sipanja je vsaj za eno postajo zunaj Lange-Hessejevega okna: možna je, a manj verjetna.
+Filtro locale: scarta le righe del cluster sotto 27990,0 kHz e sopra 145 MHz (non mostrate e non memorizzate); in 430-440 MHz passano solo gli spot di aurora	Lokalni filter: zavrzi vrstice clustra pod 27990,0 kHz in nad 145 MHz (se ne prikažejo in ne shranijo); na 430-440 MHz gredo skozi samo spoti avrore
+La raccolta dei dati è una sola per tutto il programma: ogni spot ricevuto in DATA COLLECTION passa per questi filtri e va alle linguette di ciascun modo di propagazione.	Zbiranje podatkov je eno samo za ves program: vsak spot, prejet v DATA COLLECTION, gre skozi te filtre in nato v zavihke posameznih vrst razširjanja.
+Regole dei 28, 40, 50 e 70 MHz (regole dell'autore e IK3XTV)	Pravila za 28, 40, 50 in 70 MHz (pravila avtorja in IK3XTV)
+In 40 MHz (8 m) la distanza minima si ricava allo stesso modo ({0:F0} km) e valgono solo le distanze entro il primo salto della geometria dello strato E ({1:F0} km).	Na 40 MHz (8 m) se najmanjša razdalja izpelje enako ({0:F0} km), veljajo pa samo razdalje znotraj prvega skoka po geometriji sloja E ({1:F0} km).
+in 70 MHz (km)	na 70 MHz (km)
+FT8 e FT4 in 70 MHz vanno all'E-sporadico anche dentro la finestra del meteor scatter del bandplan (70,154 MHz è la frequenza dell'FT8).	FT8 in FT4 na 70 MHz gresta v sporadični E tudi znotraj okna za meteor scatter v bandplanu (70,154 MHz je frekvenca FT8).
+FT8 e FT4 in 50 MHz: E-sporadico solo se fanno parte di una nube, cioè se c'è un altro spot in 50 MHz con il punto medio vicino; uno spot isolato va al meteor scatter	FT8 in FT4 na 50 MHz: sporadični E samo, če sta del oblaka, torej če obstaja drug spot na 50 MHz z bližnjo srednjo točko; osamljen spot gre v meteor scatter
+punto medio entro (km)	srednja točka do (km)
+Q65 e JT65 in 144 MHz sono EME e non entrano nell'E-sporadico, salvo <ES> nel testo.	Q65 in JT65 na 144 MHz sta EME in ne gresta v sporadični E, razen če je v besedilu <ES>.
+sì	da
+Filtro locale: riga scartata (fuori dalla gamma 27990 kHz - 145 MHz; in 430-440 MHz passano solo gli spot di aurora)	Lokalni filter: vrstica zavržena (zunaj območja 27990 kHz - 145 MHz; na 430-440 MHz gredo skozi samo spoti avrore)
+(scartato: oltre il primo salto, {0:F0} km, in 40 MHz)	(zavržen: nad prvim skokom, {0:F0} km, na 40 MHz)
+(scartato: Q65 o JT65 in 144 MHz = EME)	(zavržen: Q65 ali JT65 na 144 MHz = EME)
+(FT8/FT4 in 50 MHz senza un altro spot entro {0:F0} min con il punto medio entro {1:F0} km: meteor scatter)	(FT8/FT4 na 50 MHz brez drugega spota v {0:F0} min s srednjo točko do {1:F0} km: meteor scatter)
+scartate dal filtro locale: {0}	zavržene z lokalnim filtrom: {0}
+IMPOSTAZIONI	NASTAVITVE
+8 m (40 MHz): giallo, solo entro il primo salto	8 m (40 MHz): rumena, samo znotraj prvega skoka
+Generali	Splošno
+Smistamento degli spot	Razvrščanje spotov
+Impostazioni generali	Splošne nastavitve
+Sono gli stessi dati della riga in alto: valgono per tutte le linguette, anche per METEOR SCATTER.	To so isti podatki kot v zgornji vrstici: veljajo za vse zavihke, tudi za METEOR SCATTER.
+Aspetto	Videz
+Lingua	Jezik
+La dimensione del carattere vale per tutto il programma, dall'85 al 140 %, come in YA-MS. Lingua e tema ricostruiscono la finestra: le impostazioni e gli spot restano.	Velikost pisave velja za ves program, od 85 do 140 %, kot v YA-MS. Jezik in tema znova zgradita okno: nastavitve in spoti ostanejo.
+Mappe e dati previsionali	Zemljevidi in napovedni podatki
+Continente	Celina
+Sposta le mappe di Mercatore sul continente scelto e sceglie i dati previsionali (E-skip di N0NBH per Europa e Nord America). È lo stesso menu della barra delle linguette.	Premakne Mercatorjeve zemljevide na izbrano celino in izbere napovedne podatke (E-skip od N0NBH za Evropo in Severno Ameriko). To je isti meni kot v vrstici zavihkov.
+Il programma controlla l'ora con i server NTP all'avvio e ogni 5 minuti e usa l'ora corretta nei calcoli. Su Windows, con i diritti di amministratore, corregge anche l'orologio del PC. Se la scritta in alto è NTP:FAILED, la rete blocca la porta UDP 123.	Program preveri čas s strežniki NTP ob zagonu in vsakih 5 minut ter v izračunih uporablja pravilen čas. V sistemu Windows s skrbniškimi pravicami popravi tudi uro računalnika. Če zgoraj piše NTP:FAILED, omrežje blokira vrata UDP 123.
+Aggiornamento automatico e silenzioso: scarica e installa la nuova versione senza chiedere	Samodejna in tiha posodobitev: prenese in namesti novo različico brez vprašanja
+Controlla adesso	Preveri zdaj
+Versione in uso: {0}	Različica v uporabi: {0}
+Apri la cartella dei dati	Odpri mapo s podatki
+Dati	Podatki
+Tutti i dati del programma stanno nella cartella data accanto al programma (niente in AppData). Gli spot raccolti si cancellano alla chiusura del programma. La chiave API del Bureau of Meteorology si inserisce in DATA COLLECTION, Dati di propagazione.	Vsi podatki programa so v mapi data poleg programa (nič v AppData). Zbrani spoti se ob zaprtju programa izbrišejo. Ključ API Bureau of Meteorology se vpiše v DATA COLLECTION, Podatki o razširjanju.
+NTP:OK - differenza tra l'ora dei server e quella del PC: {0:+0.00;-0.00;0.00} s	NTP:OK - razlika med časom strežnikov in časom računalnika: {0:+0.00;-0.00;0.00} s
+NTP:FAILED - nessun server NTP raggiungibile: il programma usa l'orologio del PC.	NTP:FAILED - noben strežnik NTP ni dosegljiv: program uporablja uro računalnika.
+Ogni spot ricevuto in DATA COLLECTION (cluster, RBN, PSKReporter, WSJT-X) si controlla con le regole nell'ordine della tabella: la prima che vale decide la linguetta. A destra i filtri di ciascun modo, con i valori modificabili e la prova di una riga del cluster.	Vsak spot, prejet v DATA COLLECTION (cluster, RBN, PSKReporter, WSJT-X), se preveri s pravili po vrstnem redu tabele: prvo, ki velja, določi zavihek. Desno so filtri posameznih vrst razširjanja s spremenljivimi vrednostmi in preizkusom vrstice clustra.
+Se lo spot...	Če spot...
+Valori	Vrednosti
+va a	gre v
+nessuna linguetta	noben zavihek
+è fuori dalla gamma del filtro locale	je zunaj območja lokalnega filtra
+sotto 27990 kHz o sopra 145 MHz; in 430-440 MHz solo aurora	pod 27990 kHz ali nad 145 MHz; na 430-440 MHz samo avrora
+filtro locale spento	lokalni filter izklopljen
+scartato	zavržen
+contiene AUE, AU-E o AURORAL E	vsebuje AUE, AU-E ali AURORAL E
+contiene una parola dell'aurora (o modo AU)	vsebuje besedo za avroro (ali način AU)
+contiene una parola del F.A.I. (o modo FAI)	vsebuje besedo za F.A.I. (ali način FAI)
+ha un modo del meteor scatter o <MS>	ima način za meteor scatter ali <MS>
+cade in una finestra MS del bandplan	pade v okno MS bandplana
+in 50 MHz non esclusiva	na 50 MHz ni izključno
+FT8 e FT4 in 50 e 70 MHz esclusi	FT8 in FT4 na 50 in 70 MHz izključena
+è FT8 o FT4 in 50 MHz senza nube	je FT8 ali FT4 na 50 MHz brez oblaka
+nessun altro spot entro {0:F0} min con il punto medio entro {1:F0} km	ni drugega spota v {0:F0} min s srednjo točko do {1:F0} km
+regola spenta	pravilo izklopljeno
+meteor scatter (non E-sporadico)	meteor scatter (ni sporadični E)
+è Q65 o JT65 in 144 MHz	je Q65 ali JT65 na 144 MHz
+salvo <ES> nel testo	razen če je v besedilu <ES>
+EME: scartato	EME: zavržen
+contiene una scritta di altra propagazione	vsebuje oznako drugega razširjanja
+non E-sporadico	ni sporadični E
+è transequatoriale	je transekvatorialen
+fascia di inclinazione ± {0:F0}°	pas inklinacije ± {0:F0}°
+non E-sporadico (TEP)	ni sporadični E (TEP)
+è in 28 MHz	je na 28 MHz
+da {0:F0} km	od {0:F0} km
+è in 40 MHz	je na 40 MHz
+da {0:F0} a {1:F0} km (primo salto)	od {0:F0} do {1:F0} km (prvi skok)
+è in 50 MHz	je na 50 MHz
+è in 70 MHz	je na 70 MHz
+è in 144 MHz	je na 144 MHz
+oltre {0:F0} km, con conferma	nad {0:F0} km, s potrditvijo
+non rientra in nessuna regola (tropo, 432 MHz, HF...)	ne ustreza nobenemu pravilu (tropo, 432 MHz, HF...)
+resta in Spot raccolti	ostane v Zbrani spoti
+Il programma è installato con il pacchetto {0}: per aggiornarlo scarica il pacchetto nuovo dalla pagina della release e installalo come il primo.	Program je nameščen s paketom {0}: za posodobitev prenesi nov paket s strani izdaje in ga namesti tako kot prvega.
+L'aggiornamento automatico vale per l'installatore e lo zip di Windows, l'app del Mac, gli archivi .tar.gz e l'AppImage. Con i pacchetti di sistema (.deb, .rpm, Arch, Slackware) il programma non si aggiorna da solo: segnala la versione nuova, che si installa scaricando il pacchetto nuovo dalla pagina delle Release. Se la cartella del programma non è scrivibile, il programma lo dice e la nuova versione va scaricata a mano.	Samodejna posodobitev velja za namestitveni program in zip za Windows, aplikacijo za Mac, arhive .tar.gz in AppImage. S sistemskimi paketi (.deb, .rpm, Arch, Slackware) se program ne posodobi sam: javi novo različico, ki jo namestiš tako, da preneseš nov paket s strani izdaj. Če v mapo programa ni mogoče pisati, program to sporoči in novo različico je treba prenesti ročno.
+Salto in 50 MHz tra {0:F0} e {1:F0} km: la nube può aprire i 144 MHz (regola dell'autore)	Skok na 50 MHz med {0:F0} in {1:F0} km: oblak lahko odpre 144 MHz (avtorjevo pravilo)
+Quadrati: spot fino a 29 / 51 / 71 / 145 MHz = verde, giallo, arancio, rosso; lampeggia se la MUF probabile raggiunge una banda più alta (rosso, 144 MHz: salto in 50 MHz tra 450 e 500 km)	Kvadrati: spoti do 29 / 51 / 71 / 145 MHz = zelena, rumena, oranžna, rdeča; utripa, če verjetni MUF doseže višji pas (rdeča, 144 MHz: skok na 50 MHz med 450 in 500 km)
+epoca {0}	epoha {0}
+Clicca una riga per leggerla per intero.	Klikni vrstico, da jo prebereš v celoti.
+Campo magnetico: IGRF-14 dell'anno di ciascun QSO (epoche storiche 1900-2030); con la data non nota, il campo di oggi.	Magnetno polje: IGRF-14 za leto vsakega QSO (zgodovinske epohe 1900-2030); če datum ni znan, današnje polje.
+Campo magnetico: quello di oggi (manca il file data/igrf14_storico.csv).	Magnetno polje: današnje (manjka datoteka data/igrf14_storico.csv).
+IGRF-14 dell'anno {0:F0} (caso di verifica)	IGRF-14 za leto {0:F0} (preizkusni primer)
+Chiaro (IP-TRX-CTRL)	Svetla (IP-TRX-CTRL)
+Notte (IP-TRX-CTRL)	Noč (IP-TRX-CTRL)
+Nero (IP-TRX-CTRL)	Črna (IP-TRX-CTRL)
+Blu	Modra
+Viola	Vijolična
+Verde	Zelena
+Dentro E-LAYER ANALYZER carattere, colorazione, lingua e aggiornamenti si scelgono nella linguetta IMPOSTAZIONI di E-LAYER ANALYZER e valgono anche per METEOR SCATTER.	V programu E-LAYER ANALYZER se pisava, barvna shema, jezik in posodobitve izberejo v zavihku NASTAVITVE programa E-LAYER ANALYZER in veljajo tudi za METEOR SCATTER.
+IONOSONDE	IONOSONDE
+NUBI Es NEL TEMPO	OBLAKI Es SKOZI ČAS
+Aggiorna da solo ogni 15 minuti	Posodobi samodejno vsakih 15 minut
+Mostra anche le ionosonde senza dati recenti	Pokaži tudi ionosonde brez nedavnih podatkov
+Codice	Koda
+Ionosonda	Ionosonda
+Spot foEs≥	Spot foEs≥
+Distanza dalla propria stazione	Razdalja od tvoje postaje
+Ora dell'ultimo ionogramma	Čas zadnjega ionograma
+Frequenza critica dello strato E sporadico (MHz)	Kritična frekvenca sloja sporadičnega E (MHz)
+Frequenza critica dello strato F2 (MHz)	Kritična frekvenca sloja F2 (MHz)
+MUF a 3000 km dello strato F2 (MHz)	MUF sloja F2 na 3000 km (MHz)
+foEs minima ricavata dagli spot Es degli ultimi 30 minuti con un punto di riflessione vicino alla ionosonda	Najmanjši foEs, izpeljan iz spotov Es zadnjih 30 minut s točko odboja blizu ionosonde
+Dati: GIRO, Global Ionosphere Radio Observatory (Reinisch e Galkin 2011), licenza CC BY-NC-SA 4.0, solo uso non commerciale. Servizio lgdc.uml.edu/fastchar/getbest, come in MUF Muncher di DM6AX.	Podatki: GIRO, Global Ionosphere Radio Observatory (Reinisch in Galkin 2011), licenca CC BY-NC-SA 4.0, samo za nekomercialno uporabo. Storitev lgdc.uml.edu/fastchar/getbest, kot v MUF Muncher avtorja DM6AX.
+Ultime 24 ore della ionosonda scelta	Zadnjih 24 ur izbrane ionosonde
+MUF dell'E-sporadico e bande (legge della secante)	MUF sporadičnega E in pasovi (zakon sekansa)
+Spot entro km	Spoti do km
+Clic su una ionosonda (tabella o mappa) per il grafico e la MUF dell'E-sporadico.	Klikni ionosondo (tabela ali zemljevid) za graf in MUF sporadičnega E.
+Scarico i dati delle ionosonde GIRO...	Prenašam podatke ionosond GIRO...
+Nessun dato ancora: i dati arrivano alla prima apertura della linguetta e poi ogni 15 minuti.	Podatkov še ni: prispejo ob prvem odprtju zavihka in nato vsakih 15 minut.
+Ionosonde con un ionogramma negli ultimi 90 minuti: {0} su {1}.	Ionosonde z ionogramom v zadnjih 90 minutah: {0} od {1}.
+Ultimo aggiornamento {0}.	Zadnja posodobitev {0}.
+Senza risposta: {0}.	Brez odgovora: {0}.
+Ultimo errore: {0}	Zadnja napaka: {0}
+IONOSONDE GIRO - ultima foEs (MHz)	IONOSONDE GIRO - zadnji foEs (MHz)
+foEs della ionosonda	foEs ionosonde
+grigio: nessun dato recente (anello: oltre 90 minuti)	siva: ni nedavnih podatkov (obroč: nad 90 minut)
+cerchio giallo: spot entro {0:F0} km dalla ionosonda scelta	rumeni krog: spoti do {0:F0} km od izbrane ionosonde
+Nessuna ionosonda scelta.	Izbrana ni nobena ionosonda.
+{0:F0} km dalla stazione	{0:F0} km od postaje
+Nessuna foEs negli ultimi 90 minuti: niente E-sporadico sopra la ionosonda, oppure la ionosonda non trasmette.	V zadnjih 90 minutah ni foEs: nad ionosondo ni sporadičnega E ali pa ionosonda ne oddaja.
+foEs {0:F1} MHz alle {1:HH:mm} UTC.	foEs {0:F1} MHz ob {1:HH:mm} UTC.
+MUF dell'E-sporadico per un salto con la riflessione sopra la ionosonda (quota {0:F0} km):	MUF sporadičnega E za skok z odbojem nad ionosondo (višina {0:F0} km):
+{0:F0} km: MUF {1:F1} MHz	{0:F0} km: MUF {1:F1} MHz
+nessuna banda	noben pas
+Per i 50 MHz a 2000 km serve una foEs di almeno {0:F1} MHz; per i 144 MHz a 2000 km almeno {1:F1} MHz.	Za 50 MHz na 2000 km je potreben foEs vsaj {0:F1} MHz; za 144 MHz na 2000 km vsaj {1:F1} MHz.
+Spot Es degli ultimi 30 minuti con un punto di riflessione entro {0:F0} km: {1}; foEs minima ricavata dagli spot {2:F1} MHz.	Spoti Es zadnjih 30 minut s točko odboja do {0:F0} km: {1}; najmanjši foEs, izpeljan iz spotov, {2:F1} MHz.
+Gli spot chiedono più della foEs misurata: la nube può essere lontana dalla verticale della ionosonda, oppure la ionosonda è arrivata al limite del suo campo di frequenza (6,5-10 MHz secondo Chartier 2022) e la foEs vera è più alta.	Spoti zahtevajo več od izmerjenega foEs: oblak je lahko daleč od navpičnice ionosonde ali pa je ionosonda dosegla mejo svojega frekvenčnega območja (6,5-10 MHz po Chartierju 2022) in je pravi foEs višji.
+La foEs della ionosonda vale per la verticale della stazione; i valori sono letti in automatico dagli ionogrammi (ARTIST) e possono avere errori. La MUF usa la stessa legge della secante della linguetta REAL-TIME.	foEs ionosonde velja za navpičnico postaje; vrednosti se samodejno odčitajo iz ionogramov (ARTIST) in lahko vsebujejo napake. MUF uporablja isti zakon sekansa kot zavihek REAL-TIME.
+{0} minuti	{0} minut
+{0:F0}° x {0:F0}°	{0:F0}° x {0:F0}°
+Passi precedenti sbiaditi	Prejšnji koraki zbledeli
+Collegamenti	Zveze
+Spot della sessione	Spoti seje
+Carica log ADIF o spot CSV	Naloži dnevnik ADIF ali spote CSV
+Esporta gli spot della sessione (CSV)	Izvozi spote seje (CSV)
+Cella	Celica
+Angolo sud-ovest della cella (latitudine, longitudine) e locator del centro	Jugozahodni vogal celice (širina, dolžina) in lokator središča
+La foEs minima più alta fra i collegamenti che riflettono nella cella (MHz)	Najvišji najmanjši foEs med zvezami z odbojem v celici (MHz)
+Densità elettronica minima dello strato, 1,24e10 x foEs^2 elettroni al metro cubo	Najmanjša elektronska gostota sloja, 1,24e10 x foEs^2 elektronov na kubični meter
+Collegamenti con un punto di riflessione nella cella in questo passo	Zveze s točko odboja v celici v tem koraku
+celle	celice
+Bande MHz	Pasovi MHz
+Celle del passo (clic per i collegamenti della cella)	Celice koraka (klikni za zveze celice)
+foEs minima più alta e celle attive, passo per passo	najvišji najmanjši foEs in aktivne celice, korak za korakom
+Sintesi	Povzetek
+spot della sessione	spoti seje
+Log ADIF o file di spot CSV del programma	Dnevnik ADIF ali datoteka spotov CSV programa
+Esportati {0} spot in {1}.	Izvoženi spoti: {0}, v {1}.
+{0}: {1} spot o QSO, {2} collegamenti E-sporadico usati.	{0}: spoti ali QSO {1}, uporabljene zveze sporadičnega E {2}.
+Esclusi: {0} di altre bande, {1} non E-sporadico o senza locator, {2} sotto la distanza minima, {3} FT8/FT4 isolati in 50 MHz, {4} transequatoriali.	Izključeni: {0} na drugih pasovih, {1} niso sporadični E ali so brez lokatorja, {2} pod najmanjšo razdaljo, {3} osamljeni FT8/FT4 na 50 MHz, {4} transekvatorialni.
+NUBI Es NEL TEMPO - foEs minima per cella (metodo di Chartier 2022)	OBLAKI Es SKOZI ČAS - najmanjši foEs po celicah (metoda Chartier 2022)
+foEs minima della cella	najmanjši foEs celice
+{0} minuti prima: foEs ≥ {1:F1} MHz	{0} minut prej: foEs ≥ {1:F1} MHz
+foEs ≥ {0:F1} MHz, NmE ≥ {1:0.00E+0} el/m³	foEs ≥ {0:F1} MHz, NmE ≥ {1:0.00E+0} el/m³
+{0} collegamenti, bande {1} MHz	zveze: {0}, pasovi {1} MHz
+Nessun collegamento E-sporadico nella sorgente scelta. Con gli spot della sessione, la mappa si riempie mentre arrivano gli spot (premi di nuovo "Spot della sessione" per aggiornare); in alternativa carica un log ADIF o un file di spot CSV esportato in precedenza.	V izbranem viru ni zvez sporadičnega E. S spoti seje se zemljevid polni, ko spoti prihajajo (za osvežitev znova pritisni »Spoti seje«); lahko pa naložiš dnevnik ADIF ali prej izvoženo datoteko spotov CSV.
+Dal {0:yyyy-MM-dd HH:mm} al {1:yyyy-MM-dd HH:mm} UTC: {2} passi di {3} minuti, {4} con almeno una cella.	Od {0:yyyy-MM-dd HH:mm} do {1:yyyy-MM-dd HH:mm} UTC: koraki {2} po {3} minut, z vsaj eno celico {4}.
+Valore più alto: foEs ≥ {0:F1} MHz (NmE ≥ {1:0.00E+0} el/m³) nella cella {2} alle {3:HH:mm} UTC.	Najvišja vrednost: foEs ≥ {0:F1} MHz (NmE ≥ {1:0.00E+0} el/m³) v celici {2} ob {3:HH:mm} UTC.
+Passo mostrato: {0} celle, foEs minima più alta {1:F1} MHz.	Prikazani korak: celice {0}, najvišji najmanjši foEs {1:F1} MHz.
+Passo mostrato: nessun collegamento.	Prikazani korak: ni zvez.
+Cella {0}: il valore viene da {1} - {2}, {3:F3} MHz, {4:F0} km, {5} salti, sec φ {6:F2}.	Celica {0}: vrednost izhaja iz {1} - {2}, {3:F3} MHz, {4:F0} km, skoki {5}, sec φ {6:F2}.
+Metodo (Chartier, Hanley ed Emmons 2022): ogni collegamento dice che nel punto di riflessione la foEs è almeno f / sec φ; la cella prende il valore più alto del passo. È un limite inferiore: la nube può essere più densa e più estesa di quanto mostrano i collegamenti. Celle vuote vogliono dire nessun collegamento, non assenza di E-sporadico.	Metoda (Chartier, Hanley in Emmons 2022): vsaka zveza pove, da je v točki odboja foEs vsaj f / sec φ; celica dobi najvišjo vrednost koraka. To je spodnja meja: oblak je lahko gostejši in obsežnejši, kot kažejo zveze. Prazne celice pomenijo, da ni zvez, ne pa, da ni sporadičnega E.
+La modalità compatta, per i notebook da 13-15 pollici, accorcia i riquadri di altezza fissa e nasconde le righe di spiegazione; in METEOR SCATTER ripiega all'avvio le righe dei comandi e accorcia la fascia degli orizzonti, come in YA-MS. Automatica: si accende quando la finestra è alta meno di 850 pixel.	Strnjeni način za prenosnike s 13-15 palci skrajša okvire s fiksno višino in skrije vrstice s pojasnili; v METEOR SCATTER ob zagonu zloži vrstice z ukazi in skrajša pas obzorij, kot v YA-MS. Samodejno: vklopi se, ko je okno nižje od 850 pikslov.
+Carica spot CSV	Naloži spote CSV
+Togli gli spot CSV	Odstrani spote CSV
+Verifica le catene	Preveri verige
+Rigioca sulle aperture multi-salto della stazione 1 la regola delle catene a salti corti (SPORADIC-E, Precursori multi-salto): nubi dagli spot CSV e dai QSO dei log.	Na odprtjih z več skoki postaje 1 znova odigra pravilo verig s kratkimi skoki (SPORADIC-E, Znanilci več skokov): oblaki iz spotov CSV in iz QSO v dnevnikih.
+Spot CSV tolti.	Spoti CSV odstranjeni.
+Spot CSV esportati dal programma (NUBI Es NEL TEMPO)	Spoti CSV, izvoženi iz programa (OBLAKI Es SKOZI ČAS)
+Spot CSV caricati: {0} (+{1}).	Naloženi spoti CSV: {0} (+{1}).
+Carica prima il log ADIF della stazione 1.	Najprej naloži dnevnik ADIF postaje 1.
+Verifica in corso...	Preverjanje poteka...
+Nessuna apertura multi-salto della stazione 1 nel log.	V dnevniku ni odprtij z več skoki postaje 1.
+Verifica delle catene a salti corti: {0} aperture multi-salto della stazione 1 (primo QSO oltre 3100 km per giorno e settore di 30°), dal {1:yyyy-MM-dd} al {2:yyyy-MM-dd}.	Preverjanje verig s kratkimi skoki: odprtja z več skoki postaje 1: {0} (prvi QSO nad 3100 km na dan in sektor 30°), od {1:yyyy-MM-dd} do {2:yyyy-MM-dd}.
+Nubi da {0} spot e QSO ({1} dai file CSV).	Oblaki iz spotov in QSO: {0} (iz datotek CSV {1}).
+Nelle due ore prima, nella stessa direzione (±20°): ALLERTA {0} ({1:F0}%), PRECURSORE {2} ({3:F0}%), solo il primo salto corto {4} ({5:F0}%), nulla {6} ({7:F0}%).	V dveh urah prej, v isti smeri (±20°): OPOZORILO {0} ({1:F0}%), ZNANILEC {2} ({3:F0}%), samo kratek prvi skok {4} ({5:F0}%), nič {6} ({7:F0}%).
+Anticipo mediano di ALLERTA e PRECURSORE: {0:F0} minuti.	Mediana časovne prednosti za OPOZORILO in ZNANILEC: {0:F0} minut.
+ALLERTE e PRECURSORI dal QTH nei giorni del log: {0}; senza QSO multi-salto nelle due ore dopo: {1} ({2:F0}%, ma la stazione poteva anche non essere in aria).	OPOZORILA in ZNANILCI s QTH v dneh iz dnevnika: {0}; brez QSO z več skoki v dveh urah zatem: {1} ({2:F0}%, vendar postaja morda tudi ni bila v etru).
+Senza file di spot CSV le nubi vengono solo dai QSO del log: l'ultimo salto corto, lontano, quasi non si vede. Per una verifica vera carica gli spot esportati da NUBI Es NEL TEMPO.	Brez datotek spotov CSV oblaki izhajajo samo iz QSO v dnevniku: zadnji, oddaljeni kratki skok se skoraj ne vidi. Za pravo preverjanje naloži spote, izvožene iz OBLAKI Es SKOZI ČAS.
+CERCA LA NUBE	POIŠČI OBLAK
+{0:F0} min prima	{0:F0} min prej
+... e altre {0}.	... in še {0}.
+dal QTH	s QTH
+cerca la nube	poišči oblak
+corridoio, ti riguarda	koridor, zadeva te
+corridoio	koridor
+ALLERTA multi-salto in 50 MHz ({0}): {1}, {2:F0} km. Clic per aprire i precursori.	OPOZORILO o več skokih na 50 MHz ({0}): {1}, {2:F0} km. Klikni, da odpreš znanilce.
+Mostra	Prikaži
+ALLERTA multi-salto in 50 MHz	OPOZORILO o več skokih na 50 MHz
+{0}: {1}, {2:F0} km, azimut {3:F0}°	{0}: {1}, {2:F0} km, azimut {3:F0}°
+Nubi forti per il salto corto in 50 MHz: {0}.	Močni oblaki za kratek skok na 50 MHz: {0}.
+■ arancione: nube forte, regge un salto corto in 50 MHz (foEs in MHz)	■ oranžna: močan oblak, omogoča kratek skok na 50 MHz (foEs v MHz)
+catena a salti corti: linea piena, cerchio = zona d'estremità; azzurro = cerca la nube	veriga s kratkimi skoki: polna črta, krog = končno območje; svetlo modra = poišči oblak
+salto corto finale? foEs ≥ {0:F1}	končni kratek skok? foEs ≥ {0:F1}
+{0}, foEs ≥ {1:F1} MHz, {2} ({3:F0} min fa)	{0}, foEs ≥ {1:F1} MHz, {2} (pred {3:F0} min)
+{0} - catena a salti corti ({1}): {2}	{0} - veriga s kratkimi skoki ({1}): {2}
+Primo salto corto di {0:F0} km dalla tua stazione su una nube forte: {1}	Kratek prvi skok {0:F0} km s tvoje postaje na močnem oblaku: {1}
+Nessuna seconda nube forte lungo l'azimut {0:F0}°: il salto corto finale dovrebbe stare in una di queste zone (foEs ≥ {1:F1} MHz):	Vzdolž azimuta {0:F0}° ni drugega močnega oblaka: končni kratek skok bi moral biti v enem od teh območij (foEs ≥ {1:F1} MHz):
+dopo {0} salti centrali: {1}	po srednjih skokih ({0}): {1}
+ionosonda GIRO a {0:F0} km senza foEs recente	ionosonda GIRO na {0:F0} km brez nedavnega foEs
+ionosonda GIRO a {0:F0} km: foEs {1:F1} MHz	ionosonda GIRO na {0:F0} km: foEs {1:F1} MHz
+Distanza {0:F0} km, azimut {1:F0}°: salto corto {2:F0} km + {3} salti centrali da {4:F0} km + salto corto {5:F0} km	Razdalja {0:F0} km, azimut {1:F0}°: kratek skok {2:F0} km + srednji skoki {3} x {4:F0} km + kratek skok {5:F0} km
+1) Primo salto corto, MUF ≥ 50 MHz: nube forte {0}	1) Prvi kratek skok, MUF ≥ 50 MHz: močan oblak {0}
+2) Ultimo salto corto, MUF ≥ 50 MHz: nube forte {0}	2) Zadnji kratek skok, MUF ≥ 50 MHz: močan oblak {0}
+3) Salti centrali: nessuno, le due nubi sono consecutive.	3) Srednji skoki: jih ni, oblaka sta zaporedna.
+nube con foEs ≥ {0:F1} MHz a {1:F0} km (spot {2} - {3})	oblak s foEs ≥ {0:F1} MHz na {1:F0} km (spot {2} - {3})
+nube con foEs ≥ {0:F1} MHz a {1:F0} km (ionosonda)	oblak s foEs ≥ {0:F1} MHz na {1:F0} km (ionosonda)
+3) Salto centrale {0} ({1:F0} km): {2}, foEs necessaria {3:F1} MHz - {4}	3) Srednji skok {0} ({1:F0} km): {2}, potreben foEs {3:F1} MHz - {4}
+Zona d'arrivo: {0}, entro circa {1:F0} km	Območje prihoda: {0}, do približno {1:F0} km
+Zone d'estremità: {0} e {1}, entro circa {2:F0} km	Končni območji: {0} in {1}, do približno {2:F0} km
+La tua stazione è a {0:F0} km da una zona d'estremità: ti riguarda.	Tvoja postaja je {0:F0} km od končnega območja: zadeva te.
+La tua stazione è a {0:F0} km dalla zona d'estremità più vicina.	Tvoja postaja je {0:F0} km od najbližjega končnega območja.
+Avviso in alto quando nasce un'ALLERTA multi-salto in 50 MHz che riguarda la mia stazione	Obvestilo zgoraj, ko nastane OPOZORILO o več skokih na 50 MHz, ki zadeva mojo postajo
+Anche con una finestra	Tudi z oknom
+Catene multi-salto in 50 MHz	Verige z več skoki na 50 MHz
+L'avviso riguarda le catene con il primo salto corto dalla tua stazione e i corridoi con un'estremità entro 1200 km da te, quando tutte e tre le condizioni ci sono (ALLERTA): primo e ultimo salto corto con MUF intorno ai 50 MHz e salti centrali coperti. La stessa catena non si ripete prima di un'ora. Clic sulla scritta in alto: si apre SPORADIC-E, Precursori multi-salto.	Obvestilo zadeva verige s kratkim prvim skokom s tvoje postaje in koridorje z enim koncem do 1200 km od tebe, ko so izpolnjeni vsi trije pogoji (OPOZORILO): prvi in zadnji kratek skok z MUF okoli 50 MHz in pokriti srednji skoki. Ista veriga se ne ponovi prej kot v eni uri. S klikom na napis zgoraj se odpre SPORADIC-E, Znanilci več skokov.
+Carica spot CSV o ADIF	Naloži spote CSV ali ADIF
+Togli gli spot CSV e ADIF	Odstrani spote CSV in ADIF
+Spot CSV esportati dal programma o log ADIF di altre stazioni	Spoti CSV, izvoženi iz programa, ali dnevniki ADIF drugih postaj
+Condizioni dell'autore (IC8TEM): primo e ultimo salto corto (500-1200 km) con MUF intorno ai 50 MHz, che chiedono una foEs di 11-21 MHz; i salti centrali fino a 2200 km chiedono circa 9,3 MHz. Nubi degli ultimi 30 minuti: a parità di livello vengono prima le più recenti. Le catene valgono in tutte le direzioni, anche nord-sud; il TEP resta escluso.	Avtorjevi pogoji (IC8TEM): prvi in zadnji kratek skok (500-1200 km) z MUF okoli 50 MHz, ki zahtevata foEs 11-21 MHz; srednji skoki do 2200 km zahtevajo približno 9,3 MHz. Oblaki zadnjih 30 minut: pri enaki ravni so najprej najnovejši. Verige veljajo v vseh smereh, tudi sever-jug; TEP ostane izključen.
+Carica spot, ADIF o ALL.TXT	Naloži spote, ADIF ali ALL.TXT
+Togli le sorgenti delle nubi	Odstrani vire oblakov
+Spot CSV del programma, log ADIF o decodifiche ALL.TXT (JTDX, WSJT-X) di altre stazioni	Spoti CSV programa, dnevniki ADIF ali dekodiranja ALL.TXT (JTDX, WSJT-X) drugih postaj
+Nubi da {0} spot, QSO e decodifiche ({1} dalle sorgenti caricate).	Oblaki iz spotov, QSO in dekodiranj: {0} (iz naloženih virov {1}).
+Senza sorgenti caricate le nubi vengono solo dai QSO del log: l'ultimo salto corto, lontano, quasi non si vede. Per una verifica vera carica gli spot esportati da NUBI Es NEL TEMPO, i log ADIF o le decodifiche ALL.TXT di altre stazioni, meglio se lontane.	Brez naloženih virov oblaki izhajajo samo iz QSO v dnevniku: zadnji, oddaljeni kratki skok se skoraj ne vidi. Za pravo preverjanje naloži spote, izvožene iz OBLAKI Es SKOZI ČAS, dnevnike ADIF ali dekodiranja ALL.TXT drugih, po možnosti oddaljenih postaj.
+Distanza {0:F0} km, azimut {1:F0}°: salto corto {2:F0} km + salto corto {3:F0} km	Razdalja {0:F0} km, azimut {1:F0}°: kratek skok {2:F0} km + kratek skok {3:F0} km
+dopo 1 salto centrale: {0}	po 1 srednjem skoku: {0}
+Distanza {0:F0} km, azimut {1:F0}°: salto corto {2:F0} km + 1 salto centrale da {3:F0} km + salto corto {4:F0} km	Razdalja {0:F0} km, azimut {1:F0}°: kratek skok {2:F0} km + 1 srednji skok {3:F0} km + kratek skok {4:F0} km
+nube con foEs ≥ {0:F1} MHz sul punto di salto (spot {1} - {2})	oblak s foEs ≥ {0:F1} MHz na točki skoka (spot {1} - {2})
+nube con foEs ≥ {0:F1} MHz sul punto di salto (ionosonda)	oblak s foEs ≥ {0:F1} MHz na točki skoka (ionosonda)
+nube con foEs ≥ {0:F1} MHz sul punto di salto (spot {1} - {2} {3} MHz)	oblak s foEs ≥ {0:F1} MHz na točki skoka (spot {1} - {2} {3} MHz)
+Proiezione del mio segnale in 6 m	Odtis mojega signala na 6 m
+Proiezione del tuo segnale in 50 MHz: atterra solo in mare aperto o dove non ci sono stazioni ({0} quadrati).	Odtis tvojega signala na 50 MHz: pade samo na odprto morje ali tja, kjer ni postaj (kvadrati: {0}).
+Proiezione del tuo segnale in 50 MHz: {0} quadrati con stazioni, fino a {1:F0} km; zone (salti): {2}. Non mostrati {3} quadrati in mare aperto o senza stazioni.	Odtis tvojega signala na 50 MHz: kvadrati s postajami {0}, do {1:F0} km; območja (skoki): {2}. Neprikazani kvadrati na odprtem morju ali brez postaj: {3}.
+● rosa: dove atterra il tuo segnale in 50 MHz sulle nubi stimate (2-5 salti, solo dove ci sono stazioni)	● rožnata: kam pade tvoj signal na 50 MHz prek ocenjenih oblakov (2-5 skokov, samo kjer so postaje)
+Punti rosa: dove atterra il tuo segnale in 50 MHz dopo 2-5 salti, sopra le nubi stimate negli ultimi 30 minuti dagli spot di tutte le bande (28-144 MHz). Primo salto corto 500-1200 km, poi salti fino a 2200 km. Si mostrano solo i quadrati dove ci sono stazioni (CALL3 e spot): in mare aperto il segnale non serve.	Rožnate pike: kam pade tvoj signal na 50 MHz po 2-5 skokih prek oblakov, ocenjenih v zadnjih 30 minutah iz spotov vseh pasov (28-144 MHz). Prvi kratek skok 500-1200 km, nato skoki do 2200 km. Prikazani so samo kvadrati, kjer so postaje (CALL3 in spoti): na odprtem morju signal ne koristi.
+doppio salto uguale	enakomeren dvojni skok
+ABACO DEI SALTI	DIAGRAM SKOKOV
+Quanti salti servono in 50 MHz da 500 a 12000 km, e da quali fonti	Koliko skokov je potrebnih na 50 MHz od 500 do 12000 km in po katerih virih
+{0} - doppio salto a salti uguali: {1}	{0} - dvojni skok z enakima skokoma: {1}
+Distanza {0:F0} km, azimut {1:F0}°: due salti uguali da {2:F0} km (ITU-R P.534-6)	Razdalja {0:F0} km, azimut {1:F0}°: dva enaka skoka po {2:F0} km (ITU-R P.534-6)
+1) Primo salto, punto a un quarto della tratta: nube {0}	1) Prvi skok, točka na četrtini poti: oblak {0}
+nube con foEs ≥ {0:F1} MHz a {1:F0} km	oblak s foEs ≥ {0:F1} MHz na {1:F0} km
+2) Secondo salto, punto a tre quarti della tratta: {0}, foEs necessaria {1:F1} MHz - {2}	2) Drugi skok, točka na treh četrtinah poti: {0}, potreben foEs {1:F1} MHz - {2}
+Doppio salto a salti uguali (ITU-R P.534-6): per l'autore è il caso tipico fino a circa 4700 km, per esempio verso il Kazakhstan; oltre, verso gli altri continenti, valgono le catene con i salti corti alle estremità.	Dvojni skok z enakima skokoma (ITU-R P.534-6): po avtorju je to značilen primer do približno 4700 km, na primer proti Kazahstanu; dlje, proti drugim celinam, veljajo verige s kratkima skokoma na koncih.
+Benchmark: {0} ALLERTE, seguite da un QSO o una decodifica multi-salto nella stessa direzione entro un'ora: {1:F0}% (falsi allarmi {2:F0}%).	Benchmark: OPOZORILA {0}, ki jim je v eni uri sledil QSO ali dekodiranje z več skoki v isti smeri: {1:F0}% (lažni alarmi {2:F0}%).
+Riferimento negli stessi settori senza catene: {0:F0}%.	Referenca v istih sektorjih brez verig: {0:F0}%.
+Benchmark: {0} PRECURSORI, seguiti da un QSO o una decodifica multi-salto nella stessa direzione entro un'ora: {1:F0}%.	Benchmark: ZNANILCI {0}, ki jim je v eni uri sledil QSO ali dekodiranje z več skoki v isti smeri: {1:F0}%.
+corridoio a salti uguali, ti riguarda	koridor z enakimi skoki, zadeva te
+corridoio a salti uguali	koridor z enakimi skoki
+Filtro locale: scarta le righe del cluster sotto 27990,0 kHz e sopra 145 MHz (non mostrate e non memorizzate), tranne i 24890-24990 kHz (prodromi dei 50 MHz); in 430-440 MHz passano solo gli spot di aurora	Lokalni filter: zavrzi vrstice clustra pod 27990,0 kHz in nad 145 MHz (se ne prikažejo in ne shranijo), razen 24890-24990 kHz (zgodnji znaki za 50 MHz); na 430-440 MHz gredo skozi samo spoti avrore
+Filtro locale: riga scartata (fuori dalla gamma 27990 kHz - 145 MHz e dai 24890-24990 kHz; in 430-440 MHz passano solo gli spot di aurora)	Lokalni filter: vrstica zavržena (zunaj območij 27990 kHz - 145 MHz in 24890-24990 kHz; na 430-440 MHz gredo skozi samo spoti avrore)
+ALLERTA 144 MHz: salti APRS ripetuti oltre i 900 km su {0} ({1})	OPOZORILO 144 MHz: ponavljajoči se skoki APRS nad 900 km nad {0} ({1})
+h'Es GIRO	h'Es GIRO
+Quota dello strato Es dalle ionosonde GIRO: mediana delle h'Es degli ultimi 90 minuti entro 2500 km dalla tua stazione. Senza dati recenti vale la quota scritta.	Višina sloja Es iz ionosond GIRO: mediana vrednosti h'Es zadnjih 90 minut do 2500 km od tvoje postaje. Brez nedavnih podatkov velja vpisana višina.
+Nessuna h'Es recente dalle ionosonde GIRO entro 2500 km: vale la quota scritta.	Ni nedavnih h'Es iz ionosond GIRO do 2500 km: velja vpisana višina.
+Il servizio GIRO non ha dato le h'Es: vale la quota scritta.	Storitev GIRO ni vrnila h'Es: velja vpisana višina.
+h'Es GIRO: {0:F0} km, mediana di {1} ionosonde ({2})	h'Es GIRO: {0:F0} km, mediana, ionosonde: {1} ({2})
+APRS ripetuto ({0})	ponavljajoči se APRS ({0})
+nube in {0}	oblak na {0}
+Verifica della proiezione in questa sessione: {0} stazioni ti hanno ascoltato in 50 MHz oltre i 2800 km, {1} entro 500 km da un punto rosa.	Preverjanje odtisa v tej seji: postaje, ki so te slišale na 50 MHz nad 2800 km: {0}, od tega do 500 km od rožnate pike: {1}.
+APRS 144 MHz	APRS 144 MHz
+prodromo: nube in {0}	zgodnji znak: oblak na {0}
+ALLERTA 144 MHz da APRS: {0} salti radio APRS in 2 m oltre i 900 km negli ultimi 30 minuti, punto medio su {1} ({2}), ultimo alle {3:HH:mm} UTC.	OPOZORILO 144 MHz iz APRS: radijski skoki APRS na 2 m nad 900 km v zadnjih 30 minutah: {0}, srednja točka nad {1} ({2}), zadnji ob {3:HH:mm} UTC.
+Stazioni: {0}	Postaje: {0}
+Il punto medio è a {0:F0} km dalla tua stazione (azimut {1:F0}°).	Srednja točka je {0:F0} km od tvoje postaje (azimut {1:F0}°).
+Regola dell'autore: un pacchetto APRS da solo non dice nulla (può essere un aereo o un meteor scatter); conta la ricorrenza a breve tempo, almeno due salti con il punto medio entro 150 km e a non più di 10 minuti l'uno dall'altro. Lettore dei pacchetti come in LIVETROPOVHF (APRS-IS in sola lettura).	Avtorjevo pravilo: posamezen paket APRS ne pove ničesar (lahko je letalo ali meteor scatter); šteje ponavljanje v kratkem času, vsaj dva skoka s srednjo točko do 150 km in največ 10 minut narazen. Bralnik paketov kot v LIVETROPOVHF (APRS-IS samo za branje).
+PRODROMO: nube Es in {0} su {1} ({2}), foEs ≥ {3:F1} MHz, {4} spot negli ultimi 15 minuti; in 50 MHz nessuno spot Es entro 300 km negli ultimi 30 minuti.	ZGODNJI ZNAK: oblak Es na {0} nad {1} ({2}), foEs ≥ {3:F1} MHz, spoti v zadnjih 15 minutah: {4}; na 50 MHz v zadnjih 30 minutah ni spotov Es do 300 km.
+Spot: {0} - {1} {2} MHz, {3:F0} km	Spot: {0} - {1} {2} MHz, {3:F0} km
+La nube è a {0:F0} km dalla tua stazione (azimut {1:F0}°).	Oblak je {0:F0} km od tvoje postaje (azimut {1:F0}°).
+Verifica sulle decodifiche di tre stazioni italiane (94 giorni): dopo una nube in 28 MHz i 50 MHz hanno aperto entro 300 km nell'ora dopo nel 50% dei casi, contro il 30% delle zone senza nube in 28 MHz; anticipo mediano 9-16 minuti.	Preverjanje na dekodiranjih treh italijanskih postaj (94 dni): po oblaku na 28 MHz se je 50 MHz v naslednji uri odprl do 300 km v 50% primerov, v primerjavi s 30% na območjih brez oblaka na 28 MHz; mediana časovne prednosti 9-16 minut.
+Ginevra	Ženeva
+Budapest	Budimpešta
+Bruxelles	Bruselj
+Albania	Albanija
+Corsica	Korzika
+F.A.I. IN CORSO: {0} spot F.A.I. negli ultimi 30 minuti (ultimo {1} - {2}, {3} MHz).	F.A.I. POTEKA: spoti F.A.I. v zadnjih 30 minutah: {0} (zadnji {1} - {2}, {3} MHz).
+F.A.I. POSSIBILE: nube Es su {0} ({1}), {2:F0} km, QTF {3:F0}°, ore {4:00}:{5:00} locali; linea di massima ricezione su {6}.	F.A.I. MOŽEN: oblak Es nad {0} ({1}), {2:F0} km, QTF {3:F0}°, ob {4:00}:{5:00} po lokalnem času; črta najboljšega sprejema nad {6}.
+PRODROMO	ZGODNJI ZNAK
+Clic: linee di iso-riflessione dalla tua stazione sulla prima nube indicata	Klik: črte izorefleksije s tvoje postaje na prvem navedenem oblaku
+Archivio storico degli spot: alla chiusura ogni giorno va compresso in data/archivio_spot	Zgodovinski arhiv spotov: ob zaprtju se vsak dan stisne v data/archivio_spot
+Archivio degli spot	Arhiv spotov
+Alla chiusura il database degli spot si svuota (regola dell'autore); con l'archivio acceso, prima di svuotarlo, ogni giorno si aggiunge al file AAAA-MM-GG.csv.gz (circa 1 MB al giorno nelle giornate di apertura). I file si caricano in NUBI Es NEL TEMPO e nel BENCHMARK 50 MHz per le statistiche di stagione.	Ob zaprtju se baza spotov izprazni (avtorjevo pravilo); pri vklopljenem arhivu se pred izpraznitvijo vsak dan doda v datoteko LLLL-MM-DD.csv.gz (približno 1 MB na dan ob dnevih z odprtji). Datoteke lahko naložiš v OBLAKI Es SKOZI ČAS in v BENCHMARK 50 MHz za sezonsko statistiko.
+APRS-IS in sola lettura: salti APRS in 2 m oltre i 900 km ripetuti a breve tempo = ALLERTA 144 MHz	APRS-IS samo za branje: skoki APRS na 2 m nad 900 km, ki se ponovijo v kratkem času = OPOZORILO 144 MHz
+APRS in 144 MHz	APRS na 144 MHz
+Collegamento a rotate.aprs2.net in sola lettura (senza password), con i pacchetti entro 3000 km dalla tua stazione. Un salto vale solo fra stazioni di posizione nota (sorgente, digipeater, IGate), come in LIVETROPOVHF; conta solo se si ripete entro 10 minuti con il punto medio entro 150 km.	Povezava z rotate.aprs2.net samo za branje (brez gesla), s paketi do 3000 km od tvoje postaje. Skok velja samo med postajami z znanim položajem (vir, digipeater, IGate), kot v LIVETROPOVHF; šteje samo, če se ponovi v 10 minutah s srednjo točko do 150 km.
+La linguetta F.A.I. lampeggia quando il F.A.I. è possibile o in corso	Zavihek F.A.I. utripa, ko je F.A.I. možen ali poteka
+Allerta F.A.I.	Opozorilo F.A.I.
+Regole dell'articolo IC8FAX-IC8TEM (2011): da maggio a settembre, fra le 18 e le 24 ora locale, dopo una nube Es in 50, 70 o 144 MHz a 300-1300 km dalla tua stazione, se la linea di massima ricezione passa dove ci sono stazioni. F.A.I. in corso: spot F.A.I. negli ultimi 30 minuti.	Pravila iz članka IC8FAX-IC8TEM (2011): od maja do septembra, med 18. in 24. uro po lokalnem času, po oblaku Es na 50, 70 ali 144 MHz na 300-1300 km od tvoje postaje, če črta najboljšega sprejema poteka tam, kjer so postaje. F.A.I. poteka: spoti F.A.I. v zadnjih 30 minutah.
+sotto 27990 kHz (tranne 24890-24990 kHz) o sopra 145 MHz; in 430-440 MHz solo aurora	pod 27990 kHz (razen 24890-24990 kHz) ali nad 145 MHz; na 430-440 MHz samo avrora
+{0} {1:00}h, indice {2:F0}	{0} {1:00}h, indeks {2:F0}
+TEP: {0}.	TEP: {0}.
+{0} verso {1}: {2:F0} km, azimut {3:F0}°, {4} con {5:00}:{6:00} ora solare sull'equatore magnetico; indice {7:F0} su 100.	{0} proti {1}: {2:F0} km, azimut {3:F0}°, {4} ob {5:00}:{6:00} po sončnem času na magnetnem ekvatorju; indeks {7:F0} od 100.
+Fattori: stagione {0:F2} (massimo agli equinozi), SFI {1} → {2:F2}, Kp {3} → {4:F2} (solo eTEP), ora {5:F2}, foF2 delle ionosonde {6:F2}.	Dejavniki: letni čas {0:F2} (največ ob enakonočjih), SFI {1} → {2:F2}, Kp {3} → {4:F2} (samo eTEP), ura {5:F2}, foF2 ionosond {6:F2}.
+Nessuna ionosonda GIRO recente entro 2500 km dal punto medio: il fattore foF2 vale 1.	Do 2500 km od srednje točke ni nedavnih podatkov ionosond GIRO: faktor foF2 je 1.
+foF2 più alta entro 2500 km dal punto medio: {0:F1} MHz ({1}).	Najvišji foF2 do 2500 km od srednje točke: {0:F1} MHz ({1}).
+Spot TEP nell'ultima ora vicino a te o alla zona: {0}.	Spoti TEP v zadnji uri blizu tebe ali območja: {0}.
+aTEP (pomeridiano): 15-19 ora locale, fino a circa 60 MHz; eTEP (serale): 20-23, anche 144 MHz e oltre, soprattutto agli equinozi. Il minimo solare rende il TEP raro ma non lo cancella: l'SFI pesa, non azzera (decisione dell'autore). I pesi non sono ancora tarati sui dati.	aTEP (popoldanski): 15-19 po lokalnem času, do približno 60 MHz; eTEP (večerni): 20-23, tudi 144 MHz in več, predvsem ob enakonočjih. Sončev minimum naredi TEP redek, a ga ne izniči: SFI vpliva, ne postavi pa na nič (avtorjeva odločitev). Uteži še niso umerjene na podatkih.
+TEP IN CORSO	TEP POTEKA
+TEP PROBABILE	TEP VERJETEN
+TEP POSSIBILE	TEP MOŽEN
+Rimanda a PSKReporter le stazioni MS che decodifichi, se il programma digitale non lo fa	Pošlji v PSKReporter postaje MS, ki jih dekodiraš, če tega ne dela digitalni program
+Scambio cifrato con gli altri utenti di YA-MS dei messaggi MS rivolti a te	Šifrirana izmenjava tebi namenjenih sporočil MS z drugimi uporabniki YA-MS
+Invii in rete del METEOR SCATTER	Pošiljanje METEOR SCATTER v omrežje
+PSKReporter: le stazioni in MSK144, FSK441, PSK2K e JTMS ricevute via UDP si mandano col tuo nominativo come ricevitore, solo se il tuo programma digitale non manda già i suoi rapporti. Scambio: i messaggi MS fra due stazioni che decodifichi vanno, cifrati, al destinatario se usa YA-MS o E-LAYER ANALYZER, attraverso tre server MQTT pubblici; tu ricevi quelli rivolti a te. Limiti: chiunque può pubblicare una chiave falsa per un nominativo o mandare messaggi finti, e il nominativo nascosto nell'argomento si ricava da un elenco di nominativi; si tratta comunque di messaggi radio.	PSKReporter: postaje v MSK144, FSK441, PSK2K in JTMS, prejete prek UDP, se pošljejo s tvojim klicnim znakom kot sprejemnikom, samo če tvoj digitalni program poročil ne pošilja že sam. Izmenjava: sporočila MS med dvema postajama, ki jih dekodiraš, gredo šifrirana k naslovniku, če uporablja YA-MS ali E-LAYER ANALYZER, prek treh javnih strežnikov MQTT; ti prejemaš tista, ki so namenjena tebi. Omejitve: kdor koli lahko objavi lažen ključ za klicni znak ali pošlje lažna sporočila, klicni znak, skrit v temi, pa je mogoče ugotoviti s seznamom klicnih znakov; v vsakem primeru gre za radijska sporočila.
+La release non contiene la firma dei pacchetti: per sicurezza l'aggiornamento automatico non si fa. Scarica il programma dalla pagina della release.	Izdaja ne vsebuje podpisa paketov: zaradi varnosti se samodejna posodobitev ne izvede. Prenesi program s strani izdaje.
+La firma dei pacchetti non è valida: l'aggiornamento non si fa.	Podpis paketov ni veljaven: posodobitev se ne izvede.
+Il pacchetto scaricato non corrisponde alla firma: l'aggiornamento non si fa.	Preneseni paket se ne ujema s podpisom: posodobitev se ne izvede.
+Controllo della firma...	Preverjanje podpisa...
+Scarico {0} profili verticali da Open-Meteo (GFS)...	Prenašam navpične profile ({0}) z Open-Meteo (GFS)...
+Open-Meteo ha rifiutato per il limite di richieste: si riprova fra 10 minuti.	Open-Meteo je zahtevo zavrnil zaradi omejitve števila zahtev: nov poskus čez 10 minut.
+Profili verticali in memoria: {0} (Open-Meteo, modello GFS; ultimo aggiornamento {1:HH:mm} UTC).	Navpični profili v pomnilniku: {0} (Open-Meteo, model GFS; zadnja posodobitev {1:HH:mm} UTC).
+Open-Meteo non risponde: {0}	Open-Meteo se ne odziva: {0}
+in formazione: possibile nei prossimi 15-30 minuti	v nastajanju: možno v naslednjih 15-30 minutah
+in calo: la nube si sta chiudendo	upada: oblak se zapira
+stabile: possibile adesso	stabilno: možno zdaj
+spot tropo {0}-{1} ({2:F0} km)	spot tropo {0}-{1} ({2:F0} km)
+primo salto utile	uporaben prvi skok
+doppio salto Es	dvojni skok Es
+tropo + Es	tropo + Es
+Profili verticali da Open-Meteo (condotti previsti)	Navpični profili z Open-Meteo (napovedani vodniki)
+TR+ES anche in REAL-TIME	TR+ES tudi v REAL-TIME
+Nube	Oblak
+Salto km	Skok km
+Arrivo	Prihod
+Priorità: primo salto utile, poi doppio salto Es, poi tropo + Es	Prednost: uporaben prvi skok, nato dvojni skok Es, nato tropo + Es
+Quadrato del centro della nube	Kvadrat središča oblaka
+foEs della nube (MHz), dagli spot o dalla ionosonda	foEs oblaka (MHz), iz spotov ali ionosonde
+Lunghezza dei salti Es (km)	Dolžina skokov Es (km)
+MUF del salto (MHz), legge della secante	MUF skoka (MHz), zakon sekansa
+Dove arriva il segnale (quadrato)	Kam pride signal (kvadrat)
+Abbattimento stimato della tratta (dB)	Ocenjeno slabljenje poti (dB)
+Punteggio dell'ipotesi	Ocena domneve
+Tendenza	Trend
+Profili verticali: Open-Meteo (open-meteo.com, CC BY 4.0), modello GFS di NOAA; calcolo dei condotti di LIVETROPOVHF (ITU-R P.453, Kerr, ITU-R P.834). Abbattimento del salto Es: ITU-R P.534-6.	Navpični profili: Open-Meteo (open-meteo.com, CC BY 4.0), model GFS od NOAA; izračun vodnikov iz LIVETROPOVHF (ITU-R P.453, Kerr, ITU-R P.834). Slabljenje skoka Es: ITU-R P.534-6.
+Ipotesi dalla mia stazione	Domneve z moje postaje
+Nubi Es degli ultimi 30 minuti	Oblaki Es zadnjih 30 minut
+Dettagli dell'ipotesi	Podrobnosti domneve
+Imposta il locator della stazione (IMPOSTAZIONI o barra in alto) per le ipotesi dalla tua stazione.	Nastavi lokator postaje (NASTAVITVE ali zgornja vrstica) za domneve s tvoje postaje.
+Nessuna nube Es negli ultimi {0:F0} minuti.	V zadnjih {0:F0} minutah ni oblakov Es.
+{0}: nessuna ipotesi utile dalla tua stazione con le nubi attuali.	{0}: s trenutnimi oblaki ni uporabnih domnev s tvoje postaje.
+in formazione	v nastajanju
+stabile	stabilen
+Nube Es {0} su {1} (foEs {2:F1} MHz)	Oblak Es {0} nad {1} (foEs {2:F1} MHz)
+primo salto utile in {0} verso {1}	uporaben prvi skok na {0} proti {1}
+possibile doppio salto in {0} verso {1}	možen dvojni skok na {0} proti {1}
+possibile tropo + Es in {0} verso {1}	možen tropo + Es na {0} proti {1}
+Nubi: {0}, di cui {1} in formazione. Ipotesi in {2}: {3}.	Oblaki: {0}, od tega v nastajanju {1}. Domneve na {2}: {3}.
+Profili verticali in attesa: {0}.	Navpični profili v čakanju: {0}.
+in calo	upada
+PREVISIONE Es - {0}: nubi in formazione e ipotesi dalla mia stazione	NAPOVED Es - {0}: oblaki v nastajanju in domneve z moje postaje
+foEs della nube	foEs oblaka
+▲ nube in formazione, ▼ in calo	▲ oblak v nastajanju, ▼ upada
+verde: primo salto utile; viola: doppio salto Es	zelena: uporaben prvi skok; vijolična: dvojni skok Es
+tratteggio azzurro: tratta in condotto (tropo + Es)	svetlo modro črtkano: odsek v vodniku (tropo + Es)
+giallo: arrivo sulla terra; anello grigio: arrivo in mare	rumena: prihod na kopno; sivi obroč: prihod na morje
+Nessuna ipotesi. La linguetta cerca, dalla tua stazione e nell'ordine: primo salto utile, doppio salto Es, tropo + Es (solo se il primo salto non c'è).	Ni domnev. Zavihek s tvoje postaje po vrsti išče: uporaben prvi skok, dvojni skok Es, tropo + Es (samo če prvega skoka ni).
+Una nube è «in formazione» quando la foEs degli ultimi 10 minuti supera quella dei 20 minuti prima, o quando è nata negli ultimi 10 minuti con almeno due spot.	Oblak je »v nastajanju«, ko foEs zadnjih 10 minut preseže foEs prejšnjih 20 minut ali ko je nastal v zadnjih 10 minutah z vsaj dvema spotoma.
+Nube {0}: foEs {1:F1} MHz, {2}, {3} spot	Oblak {0}: foEs {1:F1} MHz, {2}, spoti: {3}
+ionosonda {0} {1:F1} MHz	ionosonda {0} {1:F1} MHz
+Quando: {0}.	Kdaj: {0}.
+Tratta in condotto dalla stazione ad A′ {0}: {1:F0} km ({2}).	Odsek v vodniku od postaje do A′ {0}: {1:F0} km ({2}).
+Il primo salto diretto non c'è: la nube è fuori dalla geometria del salto dalla tua stazione, ma è a metà di un salto di {0:F0} km da A′.	Neposrednega prvega skoka ni: oblak je zunaj geometrije skoka s tvoje postaje, je pa na sredini skoka {0:F0} km od A′.
+Salto Es di {0:F0} km, azimut {1:F0}°, elevazione {2:F2}°, MUF {3:F1} MHz.	Skok Es {0:F0} km, azimut {1:F0}°, elevacija {2:F2}°, MUF {3:F1} MHz.
+Secondo salto di {0:F0} km sulla nube {1} (foEs {2:F1} MHz, MUF {3:F1} MHz), arrivo a {4}{5}.	Drugi skok {0:F0} km na oblaku {1} (foEs {2:F1} MHz, MUF {3:F1} MHz), prihod v {4}{5}.
+in mare	na morju
+Arrivo del primo salto a {0}{1}.	Prihod prvega skoka v {0}{1}.
+Accoppiamento nel condotto: elevazione {0:F2}° contro angolo critico {1:F2}° (ITU-R P.834), perdita di accoppiamento {2:F1} dB; condotto {3}.	Sklop v vodnik: elevacija {0:F2}° proti kritičnemu kotu {1:F2}° (ITU-R P.834), izguba sklopa {2:F1} dB; vodnik {3}.
+che intrappola la banda	z ujetjem pasu
+«morbido» (Kerr)	»mehak« (Kerr)
+Dopo l'arrivo il segnale può continuare in condotto per {0:F0} km fino a {1} ({2}).	Po prihodu lahko signal nadaljuje v vodniku še {0:F0} km do {1} ({2}).
+Abbattimento stimato: {0:F0} dB (ITU-R P.534-6 per il salto Es{1}).	Ocenjeno slabljenje: {0:F0} dB (ITU-R P.534-6 za skok Es{1}).
+più la tratta in condotto e l'accoppiamento	plus odsek v vodniku in sklop
+In 144 MHz le aperture Es sono rare (IK3XTV): serve una nube iperdensa.	Na 144 MHz so odprtja Es redka (IK3XTV): potreben je izjemno gost oblak.
+Priorità: il doppio salto Es viene prima del tropo + Es (fonte [88]); il tropo + Es si cerca solo se il primo salto utile non c'è. Valori di accoppiamento e di attenuazione nel condotto: scelte di partenza del programma, da tarare.	Prednost: dvojni skok Es je pred tropo + Es (vir [88]); tropo + Es se išče samo, če ni uporabnega prvega skoka. Vrednosti sklopa in slabljenja v vodniku: začetne izbire programa, ki jih je treba še umeriti.
+144 MHz oltre il singolo salto: {0} spot TR+ES (nube ricollocata, condotto dall'altra estremità).	144 MHz nad enojnim skokom: spoti TR+ES: {0} (prestavljeni oblak, vodnik z drugega konca).
+TR+ES: salto Es (arancio) con la nube ricollocata e tratta in condotto (tratteggio azzurro)	TR+ES: skok Es (oranžna) s prestavljenim oblakom in odsek v vodniku (svetlo modro črtkano)
+PREVISIONE	NAPOVED
+Probabilità di Es (sperimentale, 50 MHz)	Verjetnost Es (poskusno, 50 MHz)
+fra 30 minuti	čez 30 minut
+fra 1 ora	čez 1 uro
+fra 2 ore	čez 2 uri
+Modello addestrato su cinque estati di decodifiche FT8 (2022-2026) e provato su ogni estate esclusa; usa le decodifiche della tua stazione via UDP, le ionosonde GIRO, il Kp e il vento a 250 hPa. Non modifica il calcolo delle nubi e delle ipotesi.	Model, naučen na petih poletjih dekodiranj FT8 (2022-2026) in preizkušen na vsakem izpuščenem poletju; uporablja dekodiranja tvoje postaje prek UDP, ionosonde GIRO, Kp in veter na 250 hPa. Ne spreminja izračuna oblakov in domnev.
+Modello di previsione non disponibile	Napovedni model ni na voljo
+Imposta il locator della stazione per la probabilità di Es.	Nastavi lokator postaje za verjetnost Es.
+Probabilità di Es: servono almeno 5 decodifiche in 50 MHz della tua stazione nell'ultimo quarto d'ora (via UDP da WSJT-X, JTDX o MSHV); ora {0}.	Verjetnost Es: potrebnih je vsaj 5 dekodiranj tvoje postaje na 50 MHz v zadnjih 15 minutah (prek UDP iz WSJT-X, JTDX ali MSHV); zdaj {0}.
+Probabilità di Es in 50 MHz per le {0:HH:mm} UTC (dati fino alle {1:HH:mm}): {2} quadrati sopra la soglia di {3:F0}%.	Verjetnost Es na 50 MHz za {0:HH:mm} UTC (podatki do {1:HH:mm}): kvadrati nad pragom {3:F0}%: {2}.
+{0}: probabilità di Es {1:F0}% {2}	{0}: verjetnost Es {1:F0}% {2}
+Es adesso	Es zdaj
+probabilità di Es {0} (sperimentale)	verjetnost Es {0} (poskusno)
+  ? = da verificare (scarto tra 1,5° e 3°); ✗ = non coerente (oltre 3°).	  ? = treba preveriti (odstopanje med 1,5° in 3°); ✗ = neskladno (nad 3°).
+  Linee a terra (isoflection loci di K9SE) proiettate dal punto più congruente della scia.	  Črte na tleh (isoflection loci po K9SE), projicirane iz najbolj skladne točke sledi.
+  Linee a terra (scarto per la stazione A) proiettate dal punto più congruente della scia: B sta sulla linea 0°.	  Črte na tleh (odstopanje za postajo A), projicirane iz najbolj skladne točke sledi: B leži na črti 0°.
+  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).	  Skozi to točko gredo tudi nedavni spoti F.A.I. drugih parov: {0} od {1} (odstopanje do 1,5°).
+  α1 ({0}) = {1:F1}°	  α1 ({0}) = {1:F1}°
+  α2 ({0}) = {1:F1}°, somma {2:F1}°, scarto {3:+0.0;-0.0;0.0}°: {4}	  α2 ({0}) = {1:F1}°, vsota {2:F1}°, odstopanje {3:+0.0;-0.0;0.0}°: {4}
+Angoli tra raggio e campo B nel punto:	Koti med žarkom in poljem B v točki:
+Anno del campo IGRF	Leto polja IGRF
+Calcolo come l'atlante FAI Europa: Terra sferica di 6371 km, campo IGRF-14 (grado 13) dell'anno {0:F0} nel punto, condizione α1 + α2 = 180° (K9SE/K4GFG), tolleranza 1,5°.	Izračun kot v atlasu FAI Evropa: sferična Zemlja 6371 km, polje IGRF-14 (stopnja 13) za leto {0:F0} v točki, pogoj α1 + α2 = 180° (K9SE/K4GFG), toleranca 1,5°.
+Clic sinistro su un punto della scia: linee a terra (isoflection loci) da quel punto.	Levi klik na točko sledi: črte na tleh (isoflection loci) iz te točke.
+Colori come l'atlante FAI Europa nella stessa posizione; le etichette danno lo scarto con lo stesso segno della tabella degli angoli (nell'atlante l'etichetta della linea ha il segno opposto).	Barve kot v atlasu FAI Evropa na istem položaju; oznake podajajo odstopanje z istim predznakom kot tabela kotov (v atlasu ima oznaka črte nasprotni predznak).
+IGRF-14 dell'anno {0:F0}	IGRF-14 za leto {0:F0}
+Isoflection loci (K9SE): angolo dal punto di diffusione	Isoflection loci (K9SE): kot iz točke sipanja
+Isoflection loci (K9SE, SE-PROP e FLD-ALGN; Kneisel, QST gennaio 1982): linee di uguale angolo di riflessione dal punto, da 0 a ±20°. Una stazione sulla linea +x collega una stazione sulla linea −x, dall'altra parte della linea 0°; l'evidenziatore giallo segna le zone dei corrispondenti di A (entro 1,5° dalla linea −x).	Isoflection loci (K9SE, SE-PROP in FLD-ALGN; Kneisel, QST januar 1982): črte enakega kota odboja iz točke, od 0 do ±20°. Postaja na črti +x vzpostavi zvezo s postajo na črti −x na drugi strani črte 0°; rumena osvetlitev označuje območja postaj, dosegljivih iz A (do 1,5° od črte −x).
+Isoflection loci K9SE (angolo dal punto, 0…±20°)	Isoflection loci K9SE (kot iz točke, 0…±20°)
+Linee a terra	Črte na tleh
+Luogo degli scatter point e linee a terra (come l'atlante FAI Europa)	Območje točk sipanja in črte na tleh (kot v atlasu FAI Evropa)
+Per il modello nessun punto alla quota di {0:F0} km, visto da entrambe le stazioni ({1} e {2}), soddisfa la condizione α1 + α2 = 180° entro 1,5°.	Po modelu nobena točka na višini {0:F0} km, ki jo vidita obe postaji ({1} in {2}), ne izpolnjuje pogoja α1 + α2 = 180° do 1,5°.
+Punti del luogo entro 1,5° (passo 0,2°): {0}; entrambe le stazioni vedono il punto sopra {1:F1}° di elevazione.	Točke območja do 1,5° (korak 0,2°): {0}; obe postaji vidita točko nad {1:F1}° elevacije.
+Scarto per la stazione A (atlante, ±1…±20°)	Odstopanje za postajo A (atlas, ±1…±20°)
+Scarto per la stazione A (come l'atlante): dove deve stare il corrispondente perché lo scarto α1 + α2 − 180° valga il livello indicato, da −20° a +20°; se il punto è giusto i corrispondenti cadono sulla linea 0°.	Odstopanje za postajo A (kot v atlasu): kje mora biti druga postaja, da je odstopanje α1 + α2 − 180° enako navedeni ravni, od −20° do +20°; če je točka prava, druge postaje padejo na črto 0°.
+Scarto α1+α2−180° per {0} (atlante)	Odstopanje α1+α2−180° za {0} (atlas)
+Spot F.A.I. nel punto {0} (α = angolo tra raggio e campo B; scarto = α1 + α2 − 180°):	Spoti F.A.I. v točki {0} (α = kot med žarkom in poljem B; odstopanje = α1 + α2 − 180°):
+Terra sferica (atlante FAI)	Sferična Zemlja (atlas FAI)
+coerente (entro 1,5°, tolleranza dell'atlante)	skladno (do 1,5°, toleranca atlasa)
+corrispondenti di {0}	postaje, dosegljive iz {0}
+da verificare (entro 3°)	treba preveriti (do 3°)
+fascia |scarto| < 0,5° · 1,5° · 3°	pas |odstopanje| < 0,5° · 1,5° · 3°
+limite di visibilità da una delle due stazioni	meja vidnosti z ene od obeh postaj
+luogo α1+α2 = 180° a 110 km	območje α1+α2 = 180° na 110 km
+non coerente (oltre 3°)	neskladno (nad 3°)
+punto sotto l'orizzonte di una delle due stazioni	točka pod obzorjem ene od obeh postaj
+scarto	odstopanje
+scarto ±1° (tratteggio), linee sottili ±3°	odstopanje ±1° (črtkano), tanke črte ±3°
+stesso luogo a 100 km (tratteggio)	isto območje na 100 km (črtkano)
+stesso luogo a 120 km (tratteggio)	isto območje na 120 km (črtkano)
+Legenda	Legenda
+Puntamenti rosso-verde (QTF A e B)	Rdeče-zelene smeri anten (QTF A in B)
+Passo delle linee a terra	Korak črt na tleh
+come l'atlante (1…5, 10, 15, 20°)	kot v atlasu (1…5, 10, 15, 20°)
+{0} · centro {1}	{0} · središče {1}
+{0} · {1:F0} km · centro {2}	{0} · {1:F0} km · središče {2}
+({0} coppie)	(pari: {0})
+Tolleranza del F.A.I.	Toleranca F.A.I.
+0,75° (K9SE, SE-PROP)	0,75° (K9SE, SE-PROP)
+1,5° (atlante FAI Europa)	1,5° (atlas FAI Evropa)
+Scarto massimo α1 + α2 − 180° perché un punto o una stazione siano coerenti nel F.A.I.: 0,75° come K9SE, 1,5° come l'atlante FAI Europa (di partenza), 3° più largo. Vale per la scia, le linee a terra, l'evidenziatore e i conteggi degli spot; l'aurora resta a 3°.	Največje odstopanje α1 + α2 − 180°, pri katerem je točka ali postaja skladna za F.A.I.: 0,75° kot K9SE, 1,5° kot atlas FAI Evropa (privzeto), 3° širše. Velja za sled, črte na tleh, osvetlitev in štetje spotov; za avroro ostane 3°.
+coerente (entro {0}°)	skladno (do {0}°)
+luogo α1+α2 = 180° a {0:F0} km	območje α1+α2 = 180° na {0:F0} km
+stesso luogo a {0:F0} km (tratteggio)	isto območje na {0:F0} km (črtkano)
+Etichette α (I3LDS)	Oznake α (I3LDS)
+zona aurorale	avroralno območje
+zona equatoriale	ekvatorialno območje
+medie latitudini	srednje širine
+⏱ nube persistente (almeno 12 minuti)	⏱ obstojen oblak (vsaj 12 minut)
+Climatologia sopra la nube: {0}, {1:F0}% del massimo; ora locale della nube {2}.	Klimatologija nad oblakom: {0}, {1:F0}% maksimuma; lokalni čas oblaka {2}.
+Nube persistente: spot da {0:F0} minuti (Bailey 1955: un Es dura almeno 12 minuti).	Obstojen oblak: spoti že {0:F0} minut (Bailey 1955: Es traja vsaj 12 minut).
+Nube giovane: spot da {0:F0} minuti (sotto i 12 minuti potrebbero essere anche scie meteoriche lunghe).	Mlad oblak: spoti že {0:F0} minut (pod 12 minutami so to lahko tudi dolge meteorske sledi).
+Nessuno spot in 50 o 70 MHz su questa nube: in 144 MHz il punteggio è dimezzato (scala delle bande).	Na tem oblaku ni spotov na 50 ali 70 MHz: na 144 MHz je ocena prepolovljena (lestvica pasov).
+Come lavorarlo (K4GFG 1982): 4-5 minuti di trasmissione all'inizio di ogni mezz'ora, a sera inoltrata, e continuare almeno un'ora dopo la chiusura dei 50 MHz. Con l'Es a 50 MHz nella zona giusta per il percorso il F.A.I. a 144 MHz è comparso nel 53% delle serate (Florida-Texas, 1980).	Kako ga delati (K4GFG 1982): 4-5 minut oddaje na začetku vsake pol ure, pozno zvečer, in nadaljuj vsaj še eno uro po zaprtju 50 MHz. Z Es na 50 MHz na pravem območju za pot se je F.A.I. na 144 MHz pojavil v 53% večerov (Florida-Teksas, 1980).
+Copertura della stazione A (DF5AI)	Pokritost postaje A (DF5AI)
+Ellisse limite aurorale (Pocock)	Mejna elipsa avrore (Pocock)
+{0}: può ricevere {1} via {2}	{0}: lahko sprejema {1} prek {2}
+puntini verdi: scatter point utili per A (DF5AI)	zelene pike: uporabne točke sipanja za A (DF5AI)
+azzurro: zona dove altre stazioni possono ricevere A	svetlo modra: območje, kjer lahko druge postaje sprejemajo A
+Copertura di {0} (DF5AI, «FAI Radius»): {1} scatter point utili su {2} visibili a {3:F0} km di quota (tolleranza {4:F2}°); {5} quadrati raggiungibili, fino a {6:F0} km.	Pokritost {0} (DF5AI, »FAI Radius«): uporabne točke sipanja {1} od {2} vidnih na višini {3:F0} km (toleranca {4:F2}°); dosegljivi kvadrati {5}, do {6:F0} km.
+Nessun settore di azimut escluso da A.	Noben sektor azimuta ni izključen iz A.
+Azimut da A senza scatter utile (il cono si apre verso lo spazio): {0}.	Azimuti iz A brez uporabnega sipanja (stožec se odpira proti vesolju): {0}.
+Da questa posizione il cono non tocca mai la Terra: niente F.A.I. né aurora per via terrestre (DF5AI; Malaga 1986: oltre circa 62° di latitudine geomagnetica).	S tega položaja se stožec nikoli ne dotakne Zemlje: ne F.A.I. ne avrora po zemeljski poti (DF5AI; Malaga 1986: nad približno 62° geomagnetne širine).
+tratteggio arancio: ellisse limite aurorale (Pocock 1990)	oranžno črtkano: mejna elipsa avrore (Pocock 1990)
+Ellisse limite aurorale (Pocock 1990): circa 2000 km nord-sud e 4000 km est-ovest (geomagnetici) attorno alla stazione A; entrambe le stazioni devono stare entro circa 1100 km dal fronte aurorale e i contatti più lunghi sono est-ovest. I due estremi dell'ellisse non si lavorano nella stessa aurora.	Mejna elipsa avrore (Pocock 1990): približno 2000 km sever-jug in 4000 km vzhod-zahod (geomagnetno) okoli postaje A; obe postaji morata biti do približno 1100 km od avroralne fronte, najdaljše zveze pa so vzhod-zahod. Skrajnih koncev elipse ni mogoče povezati v isti avrori.
+Doppler atteso (Pocock 1990): 50 MHz {0:F1}-{1:F1} kHz, 144 MHz {2:F1}-{3:F1} kHz, 432 MHz {4:F1}-{5:F1} kHz (tipico-massimo); ora locale di A {6:00}:{7:00}, inversione delle correnti verso le 22 locali.	Pričakovani Doppler (Pocock 1990): 50 MHz {0:F1}-{1:F1} kHz, 144 MHz {2:F1}-{3:F1} kHz, 432 MHz {4:F1}-{5:F1} kHz (značilno-največ); lokalni čas v A {6:00}:{7:00}, obrat tokov okoli 22. ure po lokalnem času.
+Liguria e Alpi occidentali	Ligurija in Zahodne Alpe
+Germania del sud	Južna Nemčija
+Germania centrale	Osrednja Nemčija
+Alpi orientali	Vzhodne Alpe
+Ucraina occidentale e Romania	Zahodna Ukrajina in Romunija
+Corsica e Golfo del Leone	Korzika in Levji zaliv
+Albania (storico)	Albanija (zgodovinsko)
+(bassa probabilità: prima delle 18 locali)	(majhna verjetnost: pred 18. uro po lokalnem času)
+Periodo più favorevole della stagione F.A.I. (nei dati, giugno e luglio).	Najugodnejše obdobje sezone F.A.I. (po podatkih junij in julij).
+Inizio della stagione F.A.I.: possibile, ma meno frequente che nel periodo di picco.	Začetek sezone F.A.I.: možno, a redkeje kot na vrhuncu.
+Fine della stagione F.A.I.: aperture rare.	Konec sezone F.A.I.: odprtja so redka.
+Adriatico meridionale e Balcani	Južni Jadran in Balkan
+{0:F0} minuti dopo il tramonto sulla nube	{0:F0} minut po sončnem zahodu nad oblakom
+bassa probabilità: {0:F0} minuti al tramonto sulla nube	majhna verjetnost: {0:F0} minut do sončnega zahoda nad oblakom
+Es anche in 70 o 144 MHz: MUF di almeno 70 MHz (F6DRO)	Es tudi na 70 ali 144 MHz: MUF vsaj 70 MHz (F6DRO)
+nube vista dalla ionosonda {0} (foEs {1:F1} MHz), senza spot vicini	oblak, ki ga vidi ionosonda {0} (foEs {1:F1} MHz), brez spotov v bližini
+fuori stagione: Es in 144 MHz	zunaj sezone: Es na 144 MHz
+Eco della propria stazione (linea 0°)	Odmev lastne postaje (črta 0°)
+CSV campagna F.A.I. da un ADIF...	CSV kampanje F.A.I. iz ADIF...
+Antenna sul suolo m	Antena nad tlemi m
+  {0} con la quota della stazione ({1:F0} m s.l.m.): elevazione {2:F1}° (formula (4) di De Cesaris-Kraft)	  {0} z višino postaje ({1:F0} m n. m.): elevacija {2:F1}° (formula (4) De Cesaris-Kraft)
+  Angolo di diffusione {0:F0}°, scala di Bragg {1:F2} m; allargamento Doppler atteso {2:F0}-{3:F0} Hz (50-120 m/s, radar MU)	  Kot sipanja {0:F0}°, Braggovo merilo {1:F2} m; pričakovana Dopplerjeva razširitev {2:F0}-{3:F0} Hz (50-120 m/s, radar MU)
+  Modo consigliato: CW lento oppure {0} (spaziatura dei toni circa un quarto dell'allargamento, KA1GT); FT8 non adatto (toni a 6,25 Hz).	  Priporočeni način: počasni CW ali {0} (razmik tonov približno četrtina razširitve, KA1GT); FT8 ni primeren (toni po 6,25 Hz).
+  Ora solare locale sul punto {0:00}:{1:00}: i radar danno echi a 100-120 km dopo il tramonto e a 90-100 km dopo l'alba; per il singolo evento la quota resta un'ipotesi.	  Lokalni sončni čas v točki {0:00}:{1:00}: radarji zaznajo odmeve na 100-120 km po sončnem zahodu in na 90-100 km po sončnem vzhodu; za posamezen dogodek višina ostaja domneva.
+  Riflessione dal suolo (Kerr, suolo piano e liscio), antenna a {0:F0} m: primo lobo a {1:F1}°, primo minimo a {2:F1}°; verso il punto (elevazione {3:F1}°) {4} dB rispetto allo spazio libero.	  Odboj od tal (Kerr, ravna in gladka tla), antena na {0:F0} m: prvi snop pri {1:F1}°, prvi minimum pri {2:F1}°; proti točki (elevacija {3:F1}°) {4} dB glede na prazen prostor.
+  Attenzione: l'elevazione richiesta cade vicino a un minimo del diagramma; cambiare l'altezza dell'antenna o inclinarla può guadagnare diversi dB (I3LDS: IV3HWT 6-15 dB).	  Pozor: zahtevana elevacija pade blizu minimuma diagrama; sprememba višine antene ali njen nagib lahko prinese več dB (I3LDS: IV3HWT 6-15 dB).
+arancio: punti da cui si sente la propria eco (linea 0°)	oranžna: točke, iz katerih se sliši lastni odmev (črta 0°)
+Eco della stazione {0} (linea 0°): nessun punto a {1:F0} km di quota entro {2:F2}° dalla perpendicolarità.	Odmev postaje {0} (črta 0°): na višini {1:F0} km ni točk do {2:F2}° od pravokotnosti.
+Eco della stazione {0} (linea 0° di K4GFG): {1} punti a {2:F0} km di quota, a {3:F0}-{4:F0} km, elevazione {5:F1}-{6:F1}°, QTF {7}. Solo da questi punti si può sentire la propria eco.	Odmev postaje {0} (črta 0° po K4GFG): točke {1} na višini {2:F0} km, na {3:F0}-{4:F0} km, elevacija {5:F1}-{6:F1}°, QTF {7}. Lastni odmev se lahko sliši samo iz teh točk.
+Log ADIF con i QSO F.A.I.	Dnevnik ADIF s QSO F.A.I.
+CSV campagna F.A.I.	CSV kampanje F.A.I.
+{0} QSO F.A.I. in 144 MHz scritti in {1}.	QSO F.A.I. na 144 MHz: {0}, zapisani v {1}.
