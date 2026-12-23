@@ -1208,3 +1208,24 @@ Albania (storico)	แอลเบเนีย (ประวัติศาสต
 Periodo più favorevole della stagione F.A.I. (nei dati, giugno e luglio).	ช่วงที่เหมาะที่สุดของฤดู F.A.I. (ในข้อมูลคือมิถุนายนและกรกฎาคม)
 Inizio della stagione F.A.I.: possibile, ma meno frequente che nel periodo di picco.	ต้นฤดู F.A.I.: เป็นไปได้ แต่น้อยกว่าช่วงสูงสุด
 Fine della stagione F.A.I.: aperture rare.	ปลายฤดู F.A.I.: การเปิดมีน้อย
+Adriatico meridionale e Balcani	ทะเลเอเดรียติกตอนใต้และคาบสมุทรบอลข่าน
+{0:F0} minuti dopo il tramonto sulla nube	{0:F0} นาทีหลังดวงอาทิตย์ตกเหนือกลุ่มเมฆ
+bassa probabilità: {0:F0} minuti al tramonto sulla nube	โอกาสต่ำ: อีก {0:F0} นาทีดวงอาทิตย์จะตกเหนือกลุ่มเมฆ
+Es anche in 70 o 144 MHz: MUF di almeno 70 MHz (F6DRO)	มี Es ที่ 70 หรือ 144 MHz ด้วย: MUF อย่างน้อย 70 MHz (F6DRO)
+nube vista dalla ionosonda {0} (foEs {1:F1} MHz), senza spot vicini	กลุ่มเมฆที่ไอโอโนซอนด์ {0} เห็น (foEs {1:F1} MHz) ไม่มีสปอตใกล้เคียง
+fuori stagione: Es in 144 MHz	นอกฤดู: Es ที่ 144 MHz
+Eco della propria stazione (linea 0°)	เสียงสะท้อนของสถานีตนเอง (เส้น 0°)
+CSV campagna F.A.I. da un ADIF...	CSV แคมเปญ F.A.I. จาก ADIF...
+Antenna sul suolo m	เสาอากาศสูงจากพื้น m
+  {0} con la quota della stazione ({1:F0} m s.l.m.): elevazione {2:F1}° (formula (4) di De Cesaris-Kraft)	  {0} รวมความสูงของสถานี ({1:F0} m จากระดับน้ำทะเล): มุมเงย {2:F1}° (สูตร (4) ของ De Cesaris-Kraft)
+  Angolo di diffusione {0:F0}°, scala di Bragg {1:F2} m; allargamento Doppler atteso {2:F0}-{3:F0} Hz (50-120 m/s, radar MU)	  มุมกระเจิง {0:F0}° มาตราส่วนแบรกก์ {1:F2} m; การแผ่กว้างดอปเพลอร์ที่คาด {2:F0}-{3:F0} Hz (50-120 m/s, เรดาร์ MU)
+  Modo consigliato: CW lento oppure {0} (spaziatura dei toni circa un quarto dell'allargamento, KA1GT); FT8 non adatto (toni a 6,25 Hz).	  โหมดแนะนำ: CW ช้า หรือ {0} (ระยะห่างโทนราวหนึ่งในสี่ของการแผ่กว้าง, KA1GT); FT8 ไม่เหมาะ (โทนห่างกัน 6,25 Hz)
+  Ora solare locale sul punto {0:00}:{1:00}: i radar danno echi a 100-120 km dopo il tramonto e a 90-100 km dopo l'alba; per il singolo evento la quota resta un'ipotesi.	  เวลาสุริยะท้องถิ่นที่จุดนั้น {0:00}:{1:00}: เรดาร์เห็นเสียงสะท้อนที่ 100-120 km หลังดวงอาทิตย์ตก และที่ 90-100 km หลังดวงอาทิตย์ขึ้น; สำหรับเหตุการณ์เดียวความสูงยังเป็นข้อสมมติ
+  Riflessione dal suolo (Kerr, suolo piano e liscio), antenna a {0:F0} m: primo lobo a {1:F1}°, primo minimo a {2:F1}°; verso il punto (elevazione {3:F1}°) {4} dB rispetto allo spazio libero.	  การสะท้อนจากพื้น (Kerr พื้นราบเรียบ) เสาอากาศสูง {0:F0} m: โลบแรกที่ {1:F1}° จุดต่ำสุดแรกที่ {2:F1}°; ไปทางจุดนั้น (มุมเงย {3:F1}°) {4} dB เทียบกับอวกาศอิสระ
+  Attenzione: l'elevazione richiesta cade vicino a un minimo del diagramma; cambiare l'altezza dell'antenna o inclinarla può guadagnare diversi dB (I3LDS: IV3HWT 6-15 dB).	  ข้อควรระวัง: มุมเงยที่ต้องการตกใกล้จุดต่ำสุดของแพตเทิร์น; การเปลี่ยนความสูงหรือเอียงเสาอากาศอาจได้เพิ่มหลาย dB (I3LDS: IV3HWT 6-15 dB)
+arancio: punti da cui si sente la propria eco (linea 0°)	สีส้ม: จุดที่ได้ยินเสียงสะท้อนของตนเอง (เส้น 0°)
+Eco della stazione {0} (linea 0°): nessun punto a {1:F0} km di quota entro {2:F2}° dalla perpendicolarità.	เสียงสะท้อนของสถานี {0} (เส้น 0°): ไม่มีจุดที่ความสูง {1:F0} km ภายใน {2:F2}° จากแนวตั้งฉาก
+Eco della stazione {0} (linea 0° di K4GFG): {1} punti a {2:F0} km di quota, a {3:F0}-{4:F0} km, elevazione {5:F1}-{6:F1}°, QTF {7}. Solo da questi punti si può sentire la propria eco.	เสียงสะท้อนของสถานี {0} (เส้น 0° ของ K4GFG): {1} จุดที่ความสูง {2:F0} km ระยะ {3:F0}-{4:F0} km มุมเงย {5:F1}-{6:F1}° QTF {7} ได้ยินเสียงสะท้อนของตนเองได้จากจุดเหล่านี้เท่านั้น
+Log ADIF con i QSO F.A.I.	บันทึก ADIF ที่มี QSO แบบ F.A.I.
+CSV campagna F.A.I.	CSV แคมเปญ F.A.I.
+{0} QSO F.A.I. in 144 MHz scritti in {1}.	เขียน QSO แบบ F.A.I. ที่ 144 MHz จำนวน {0} รายการลงใน {1} แล้ว

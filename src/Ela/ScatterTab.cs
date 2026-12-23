@@ -9,11 +9,14 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using YAMS;
 
@@ -32,6 +35,9 @@ namespace ELA
         readonly ComboBox cmbIso, cmbStep;
         readonly CheckBox chkLeg, chkQtf, chkAlfa;   // chkAlfa: etichette alfa come I3LDS (0.8.5, richiesta dell'autore)   // miglioria (0.8.4, richiesta dell'autore): legenda e puntamenti rosso-verde a scelta
         readonly CheckBox chkOval, chkRefr, chkAuSpots;
+        // 0.9.2 (approvate dall'autore il 23/12/2026): eco della propria stazione (linea 0°, De Cesaris-Kraft [116]), altezza dell'antenna
+        // per i lobi del suolo (Kerr [121]), esportazione CSV della campagna F.A.I. 2027-2028 ([116], sezione 10)
+        readonly CheckBox chkEcho; readonly NumericUpDown numAnt; bool aIsStation;
         readonly CheckBox chkCov, chkEll;   // 0.9.0 (approvate dall'autore il 19/12/2026): copertura della stazione A (DF5AI [109]) ed ellisse limite aurorale (Pocock 1990 [111])
         readonly SelectableTextBlock txtRes;
         readonly TableView tSpots;
@@ -115,6 +121,12 @@ namespace ELA
             chkEll = Ui.C(Lang.T("Ellisse limite aurorale (Pocock)"), cf.GetB(pfx + "ellisse", true));
             chkCov.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
             chkEll.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
+            chkEcho = Ui.C(Lang.T("Eco della propria stazione (linea 0°)"), cf.GetB(pfx + "eco", false));   // 0.9.2
+            chkEcho.IsCheckedChanged += (s, e) => { Save(); Recalc(); };
+            numAnt = Ui.N(1, 200, Ui.Dm(cf.GetD(pfx + "antenna_m", 10)), 0, 1, 60);
+            numAnt.ValueChanged += (s, e) => { Save(); Recalc(); };
+            Button bCsv = Ui.B(Lang.T("CSV campagna F.A.I. da un ADIF..."));
+            bCsv.Click += async (s, e) => await ExportCampaign();
             chkAuSpots = Ui.C(Lang.T("Spot <AU>/<AUR> sulla mappa con il calcolo"), cf.GetB(pfx + "spot_mappa", true));
             chkAuSpots.IsCheckedChanged += (s, e) => Recalc();
             chkRefr.IsCheckedChanged += (s, e) => Recalc();
@@ -192,7 +204,7 @@ namespace ELA
             if (!aurora) Ui.Dock(right, Ui.Row(Ui.L(Lang.T("Anno del campo IGRF")), numYear), Dock.Top);
             if (!aurora) Ui.Dock(right, Ui.Row(chkLeg, chkQtf, chkAlfa, Ui.L(Lang.T("Passo delle linee a terra")), cmbStep), Dock.Top);
             else Ui.Dock(right, Ui.Row(chkLeg, chkQtf), Dock.Top);
-            Ui.Dock(right, aurora ? Ui.Row(chkCov, chkEll) : Ui.Row(chkCov), Dock.Top);   // 0.9.0
+            Ui.Dock(right, aurora ? Ui.Row(chkCov, chkEll) : Ui.Row(chkCov, chkEcho, Ui.L(Lang.T("Antenna sul suolo m")), numAnt, bCsv), Dock.Top);   // 0.9.0, 0.9.2
             TextBlock help = new TextBlock
             {
                 Text = Lang.T("A e B: nominativo (cercato in CALL3) e/o locator; A vuoto = la mia stazione. Clic sinistro sulla mappa = punto di riflessione da verificare (iso-riflessione); clic destro = posizione di B. \"Verifica il punto consigliato\" mostra le linee di iso-riflessione sullo scatter point proposto dal programma."),
@@ -285,6 +297,8 @@ namespace ELA
             cf.Set(pfx + "spot_mappa", chkAuSpots.IsChecked == true);
             if (chkCov != null) cf.Set(pfx + "copertura", chkCov.IsChecked == true);
             if (chkEll != null) cf.Set(pfx + "ellisse", chkEll.IsChecked == true);
+            if (chkEcho != null) cf.Set(pfx + "eco", chkEcho.IsChecked == true);   // 0.9.2
+            if (numAnt != null) cf.Set(pfx + "antenna_m", Ui.V(numAnt));
         }
 
         // "NOMINATIVO LOCATOR", "LOCATOR" o "NOMINATIVO" -> coordinate
@@ -323,7 +337,9 @@ namespace ELA
             if (!Parse(txtA.Text, out aLat, out aLon, out n))
             {
                 aLat = Station.Lat; aLon = Station.Lon; n = Station.Call.Length > 0 ? Station.Call : Station.Loc;
+                aIsStation = true;
             }
+            else aIsStation = Station.Valid && Math.Abs(aLat - Station.Lat) < 0.05 && Math.Abs(aLon - Station.Lon) < 0.05;   // 0.9.2
             aName = n;
             if (!Parse(txtB.Text, out bLat, out bLon, out n)) { bLat = double.NaN; n = ""; }
             bName = n;
@@ -340,6 +356,7 @@ namespace ELA
             else { if (aurora) Scia(sb); else SciaAtlas(sb); }
             if (impossible == null && chkCov != null && chkCov.IsChecked == true) Coverage(sb);              // 0.9.0, DF5AI [109]
             if (aurora && impossible == null && chkEll != null && chkEll.IsChecked == true) AuroraEllipse(sb);   // 0.9.0, Pocock [111]
+            if (!aurora && impossible == null && chkEcho != null && chkEcho.IsChecked == true) SelfEcho(sb);   // 0.9.2, [116]
             if (aurora && impossible == null) AuroraInfo(sb);
             if (aurora && impossible == null && chkAuSpots.IsChecked == true) AuroraSpots(sb);
             if (impossible != null)
@@ -716,6 +733,7 @@ namespace ELA
             sb.AppendLine(Lang.F("  {0}: QTF {1:F0}°, elevazione {2:F1}°, distanza {3:F0} km", bName, Geo.Bearing(bLat, bLon, best.Lat, best.Lon), elB, dBb));
             AngleLines(sb, best.Lat, best.Lon, h);
             sb.AppendLine(Lang.F("  Inclinazione magnetica nel punto: {0:F1}°", Geo.InclinationDeg(best.Lat, best.Lon)));
+            FaiExtras(sb, best, h);   // 0.9.2
             if (oth.Count > 0) sb.AppendLine(TolT(Lang.F("  Per questo punto passano anche {0} spot F.A.I. recenti di altre coppie su {1} (scarto entro 1,5°).", bestCount, oth.Count)));
             // linee a terra dal punto piu' congruente (come la scheda QSO dell'atlante, ma con il punto scelto dal programma)
             bool k9 = true;   // solo isoflection loci di K9SE (0.8.5)
@@ -1033,6 +1051,114 @@ namespace ELA
         }
 
         // ------------------------------------------------------------ 0.9.0 (migliorie approvate dall'autore il 19/12/2026)
+
+        // ---------------------------------------------------------------- 0.9.2 (approvate dall'autore il 23/12/2026)
+        // Quota della stazione, allargamento Doppler bistatico e modo consigliato, quota dai radar, lobi del suolo (De Cesaris-Kraft [116], Kerr [121])
+        void FaiExtras(StringBuilder sb, PerpPoint best, double h)
+        {
+            if (aIsStation && Station.AltM > 0)
+                sb.AppendLine(Lang.F("  {0} con la quota della stazione ({1:F0} m s.l.m.): elevazione {2:F1}° (formula (4) di De Cesaris-Kraft)", aName, Station.AltM,
+                    Geo.ElevationDeg(best.DistKm, h, Station.AltKm, 1.0)));
+            Geo.V3 sp = Geo.Ecef(best.Lat, best.Lon, h), pa = Geo.Ecef(aLat, aLon, 0), pb = Geo.Ecef(bLat, bLon, 0);
+            double th = Math.Acos(Math.Max(-1, Math.Min(1, (sp - pa).Unit.Dot((pb - sp).Unit))));   // angolo di diffusione (180° = retrodiffusione)
+            double lam = 299.792458 / 144.3, si = Math.Max(1e-3, Math.Sin(th / 2));
+            double f1 = 2 * si * 50 / lam, f2 = 2 * si * 120 / lam;   // larghezze spettrali 50-120 m/s (radar MU) in [116]
+            sb.AppendLine(Lang.F("  Angolo di diffusione {0:F0}°, scala di Bragg {1:F2} m; allargamento Doppler atteso {2:F0}-{3:F0} Hz (50-120 m/s, radar MU)", th * Geo.R2D, lam / (2 * si), f1, f2));
+            sb.AppendLine(Lang.F("  Modo consigliato: CW lento oppure {0} (spaziatura dei toni circa un quarto dell'allargamento, KA1GT); FT8 non adatto (toni a 6,25 Hz).", Q65Sub(f2 / 4)));
+            DateTime now = DateTime.UtcNow;
+            double lt = ((now.Hour + now.Minute / 60.0 + best.Lon / 15.0) % 24 + 24) % 24;
+            sb.AppendLine(Lang.F("  Ora solare locale sul punto {0:00}:{1:00}: i radar danno echi a 100-120 km dopo il tramonto e a 90-100 km dopo l'alba; per il singolo evento la quota resta un'ipotesi.", Math.Floor(lt), Math.Floor((lt % 1) * 60)));
+            if (aIsStation) GroundLobes(sb, aIsStation && Station.AltM > 0 ? Geo.ElevationDeg(best.DistKm, h, Station.AltKm, 1.0) : best.Elev);
+        }
+
+        // sottomodo Q65 (periodo 30 s) con spaziatura dei toni piu' vicina a q Hz (Q65 quick-start guide, KA1GT in [116])
+        static string Q65Sub(double q)
+        {
+            double[] sp = { 3.33, 6.67, 13.33, 26.67 }; string[] nm = { "Q65-30A", "Q65-30B", "Q65-30C", "Q65-30D" };
+            int k = 0; double bd = double.MaxValue;
+            for (int i = 0; i < sp.Length; i++) { double d = Math.Abs(Math.Log(sp[i] / Math.Max(0.5, q))); if (d < bd) { bd = d; k = i; } }
+            return nm[k];
+        }
+
+        // Lobi del suolo (Kerr [121]): antenna orizzontale ad altezza h sopra un suolo piano e liscio (mare), riflessione con coefficiente -1;
+        // guadagno rispetto allo spazio libero 2|sin(2 pi h sin e / lambda)|: massimi a sin e = (2n-1) lambda / 4h, minimi a sin e = n lambda / 2h
+        void GroundLobes(StringBuilder sb, double elev)
+        {
+            double hA = Ui.V(numAnt), lam = 299.792458 / 144.3;
+            double e1 = Math.Asin(Math.Min(1, lam / (4 * hA))) * Geo.R2D, n1 = Math.Asin(Math.Min(1, lam / (2 * hA))) * Geo.R2D;
+            double g = 2 * Math.Abs(Math.Sin(2 * Math.PI * hA * Math.Sin(Math.Max(0, elev) * Math.PI / 180) / lam));
+            double gdb = 20 * Math.Log10(Math.Max(1e-3, g));
+            sb.AppendLine(Lang.F("  Riflessione dal suolo (Kerr, suolo piano e liscio), antenna a {0:F0} m: primo lobo a {1:F1}°, primo minimo a {2:F1}°; verso il punto (elevazione {3:F1}°) {4} dB rispetto allo spazio libero.",
+                hA, e1, n1, elev, gdb.ToString("+0.0;-0.0", CultureInfo.CurrentCulture)));
+            if (gdb < -3) sb.AppendLine(Lang.T("  Attenzione: l'elevazione richiesta cade vicino a un minimo del diagramma; cambiare l'altezza dell'antenna o inclinarla può guadagnare diversi dB (I3LDS: IV3HWT 6-15 dB)."));
+        }
+
+        // Eco della propria stazione: punti dove il raggio da A e' perpendicolare al campo (linea 0° di K4GFG); con la condizione
+        // |s1 + s2| <= tolleranza e s2 = s1 serve |s1| <= tolleranza / 2. Capri: Italia centrale, 200-470 km, 11-29° ([116], 3.3)
+        void SelfEcho(StringBuilder sb)
+        {
+            double Hk = H, minEl = Math.Max(0, Ui.V(numElev)), tol = FaiAtlas.Tol / 2, hA = aIsStation ? Station.AltKm : 0;
+            double maxD = Geo.HalfHopKm(minEl, Hk, Geo.K);
+            Geo.V3 tx = Geo.Ecef(aLat, aLon, hA);
+            int n = 0; double dMin = double.MaxValue, dMax = 0, eMin = 99, eMax = -99;
+            List<int> azs = new List<int>();
+            for (int az = 0; az < 360; az += 3)
+                for (double d = 50; d <= maxD; d += 15)
+                {
+                    double la, lo; Geo.DestinationFast(aLat, aLon, az, d, out la, out lo);
+                    Geo.V3 sp = Geo.Ecef(la, lo, Hk), b = Geo.FieldDir(sp);
+                    double s1 = Math.Asin(Math.Max(-1, Math.Min(1, (sp - tx).Unit.Dot(b)))) * Geo.R2D;
+                    if (Math.Abs(s1) > tol) continue;
+                    double e = Geo.ElevationTo(aLat, aLon, hA, la, lo, Hk);
+                    if (e < minEl) continue;
+                    n++; dMin = Math.Min(dMin, d); dMax = Math.Max(dMax, d); eMin = Math.Min(eMin, e); eMax = Math.Max(eMax, e);
+                    if (!azs.Contains(az)) azs.Add(az);
+                    map.Markers.Add(new MapMarker { Lat = la, Lon = lo, Radius = 2, Fill = Pal.Orange, Stroke = Pal.Orange });
+                }
+            map.Legend.Add(new KeyValuePair<string, Color>(Lang.T("arancio: punti da cui si sente la propria eco (linea 0°)"), Pal.Orange));
+            if (n == 0) sb.AppendLine(Lang.F("Eco della stazione {0} (linea 0°): nessun punto a {1:F0} km di quota entro {2:F2}° dalla perpendicolarità.", aName, Hk, tol));
+            else sb.AppendLine(Lang.F("Eco della stazione {0} (linea 0° di K4GFG): {1} punti a {2:F0} km di quota, a {3:F0}-{4:F0} km, elevazione {5:F1}-{6:F1}°, QTF {7}. Solo da questi punti si può sentire la propria eco.",
+                aName, n, Hk, dMin, dMax, eMin, eMax, AzRanges(azs)));
+        }
+
+        static string AzRanges(List<int> azs)
+        {
+            azs.Sort();
+            List<string> r = new List<string>();
+            for (int i = 0; i < azs.Count;)
+            {
+                int j = i;
+                while (j + 1 < azs.Count && azs[j + 1] - azs[j] <= 3) j++;
+                r.Add(i == j ? azs[i] + "°" : azs[i] + "-" + azs[j] + "°");
+                i = j + 1;
+            }
+            if (r.Count > 1 && azs[0] == 0 && azs[azs.Count - 1] >= 357)   // intervallo a cavallo del nord
+            {
+                string first = r[0], last = r[r.Count - 1];
+                r[0] = last.Split('-')[0].TrimEnd('°') + "-" + (first.Contains("-") ? first.Split('-')[1] : first);
+                r.RemoveAt(r.Count - 1);
+            }
+            return string.Join(", ", r);
+        }
+
+        // CSV della campagna di osservazione F.A.I. 2027-2028 (De Cesaris-Kraft [116], sezione 10) dai QSO F.A.I. in 144 MHz di un log ADIF
+        async Task ExportCampaign()
+        {
+            TopLevel tl = TopLevel.GetTopLevel(Root);
+            if (tl == null) return;
+            IReadOnlyList<IStorageFile> files = await tl.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = Lang.T("Log ADIF con i QSO F.A.I."),
+                AllowMultiple = false,
+                FileTypeFilter = new[] { new FilePickerFileType("ADIF") { Patterns = new[] { "*.adi", "*.adif", "*.ADI", "*.ADIF" } } }
+            });
+            if (files == null || files.Count == 0) return;
+            string p = files[0].TryGetLocalPath();
+            if (p == null) return;
+            string outp = "", err = null; int n = 0;
+            await Task.Run(() => { try { n = FaiCampaign.Export(p, out outp); } catch (Exception ex) { err = ex.Message; } });
+            await Dialogs.Message(tl as Window, Lang.T("CSV campagna F.A.I."), err != null ? Lang.F("Errore: {0}", err) : Lang.F("{0} QSO F.A.I. in 144 MHz scritti in {1}.", n, outp));
+        }
 
         // Copertura della stazione A (V. Grassmann DF5AI, «FAI Radius» [109]; geometria del cono anche in Malaga 1986 [108]):
         // tutti gli scatter point alla quota scelta visibili da A (entro l'orizzonte, elevazione minima) il cui cono di Bragg tocca

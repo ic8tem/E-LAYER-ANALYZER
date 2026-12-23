@@ -14,6 +14,14 @@
 //    Albania tenuta come riferimento storico (quasi assente nei dati);
 //  - finestra oraria 16-24: fra le 16 e le 18 locali «bassa probabilita'» (18-24 copre il 77% delle tratte, 16-24 l'86%);
 //  - peso stagionale nel testo: giugno-luglio favorevoli, maggio possibile, agosto-settembre rari (mesi dell'emisfero nord).
+// 0.9.2 (approvate dall'autore il 23/12/2026; De Cesaris-Kraft [116], F6DRO [117]-[119]):
+//  - orario dal tramonto al suolo sul punto della nube invece dell'ora fissa: dopo il tramonto (e prima della mezzanotte locale)
+//    l'allerta e' piena, nelle due ore prima del tramonto e' «bassa probabilita'»; prima e' giorno pieno e non si avvisa;
+//  - MUF dell'Es: una nube con spot in 70 o 144 MHz vicino (entro 300 km) ha MUF di almeno 70 MHz, la soglia utile di F6DRO, e va in testa;
+//  - ionosonde GIRO: con foEs di almeno 5 MHz e nessuno spot vicino la nube conta lo stesso (echi piu' forti con foEs di circa 6 MHz,
+//    quando i 50 MHz possono essere chiusi: Helmboldt in [116]);
+//  - fuori stagione l'allerta resta possibile se c'e' Es in 144 MHz (5/10/2010 e 6/9/2014 in [116]);
+//  - Albania di nuovo zona attiva come «Adriatico meridionale e Balcani» (una delle cinque zone di Capri, tabella III di [116]).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,14 +33,24 @@ namespace ELA
     {
         public double Lat, Lon, Km, Az, LocalHour;
         public string Zone = "", Known = "", Partners = "";
-        public bool Historic, Low;   // 0.9.1: luogo solo storico; ora fra le 16 e le 18 locali (bassa probabilita')
+        public bool Historic, Low;   // 0.9.1: luogo solo storico; 0.9.2: nelle due ore prima del tramonto (bassa probabilita')
+        public double SunsetMin = double.NaN;   // 0.9.2: minuti dal tramonto al suolo sulla nube (negativi = prima)
+        public bool Muf70, OutSeason;           // 0.9.2: Es in 70/144 MHz vicino; allerta fuori stagione per Es in 144 MHz
+        public string Giro = ""; public double GiroFoEs = double.NaN;   // 0.9.2: nube vista solo da una ionosonda
         public Spot Spot;
     }
 
     public static class FaiAlert
     {
         public const double MinKm = 300, MaxKm = 1300;
-        public const double KnownKm = 300, LowHour = 16, MainHour = 18;   // 0.9.1
+        public const double KnownKm = 300, LowHour = 16, MainHour = 18;   // 0.9.1 (dalla 0.9.2 solo senza tramonto: giorno o notte polare)
+        public const double LowBeforeSunsetMin = 120;                     // 0.9.2: bassa probabilita' nelle due ore prima del tramonto
+
+        static double MidKm(Spot q, double la, double lo)
+        {
+            double a, b; Geo.Intermediate(q.LatS, q.LonS, q.LatD, q.LonD, 0.5, out a, out b);
+            return Geo.DistanceKmFast(a, b, la, lo);
+        }
         // 0.9.1: stessa quota e tolleranza della scheda F.A.I. (prima 105 km e 1 grado fissi)
         public static double Hkm { get { return Station.Cfg != null ? Math.Max(80, Math.Min(160, Station.Cfg.GetD("fai_quota_km", 110))) : 110; } }
         public static double TolDeg { get { return Station.Cfg != null ? Math.Max(0.25, Math.Min(5, Station.Cfg.GetD("fai_tolleranza", FaiAtlas.Tol))) : FaiAtlas.Tol; } }
@@ -48,13 +66,13 @@ namespace ELA
         // Ucraina occidentale e Romania KN06/KN16/KN26-27, Corsica e Golfo del Leone JN33/JN43 (prima JN41-42); Albania JN92 storica.
         // Nomi tradotti con Lang.T: Lang.T("Ginevra") Lang.T("Budapest") Lang.T("Bruxelles") Lang.T("Liguria e Alpi occidentali")
         // Lang.T("Germania del sud") Lang.T("Germania centrale") Lang.T("Alpi orientali") Lang.T("Ucraina occidentale e Romania")
-        // Lang.T("Corsica e Golfo del Leone") Lang.T("Albania (storico)")
+        // Lang.T("Corsica e Golfo del Leone") Lang.T("Adriatico meridionale e Balcani")
         static readonly (string Name, double Lat, double Lon, bool Historic)[] Known =
         {
             ("Ginevra", 46.5, 7.0, false), ("Budapest", 47.5, 19.0, false), ("Bruxelles", 50.5, 5.0, false),
             ("Liguria e Alpi occidentali", 45.0, 9.0, false), ("Germania del sud", 48.5, 10.0, false), ("Germania centrale", 50.8, 10.3, false),
             ("Alpi orientali", 47.5, 13.0, false), ("Ucraina occidentale e Romania", 46.8, 24.3, false),
-            ("Corsica e Golfo del Leone", 43.5, 7.0, false), ("Albania (storico)", 42.5, 19.0, true),
+            ("Corsica e Golfo del Leone", 43.5, 7.0, false), ("Adriatico meridionale e Balcani", 41.5, 19.5, false),   // 0.9.2 (prima «Albania (storico)»)
         };
 
         // 0.9.1: luogo noto piu' vicino entro KnownKm, altrimenti -1
@@ -86,18 +104,40 @@ namespace ELA
         {
             List<FaiCandidate> res = new List<FaiCandidate>();
             FaiSpots = SpotStore.Recent(30, s => Filters.IsFaiSpot(s)).ToList();
-            if (Station.Valid && Season(now, Station.Lat))
+            bool inSeason = Station.Valid && Season(now, Station.Lat);
+            if (Station.Valid)
             {
                 double minEl = Math.Max(0, EsModel.DefaultElevMin);
+                // 0.9.2: punti delle nubi da spot (fuori stagione solo con Es in 144 MHz) e da ionosonde con foEs >= 5 MHz
+                List<Spot> esSpots = SpotStore.Recent(AfterEsMin, x => x.HasBoth && x.EsCandidate && !x.IsTep && (x.Band == "6m" || x.Band == "4m" || x.Band == "2m")).ToList();
+                List<(double La, double Lo, Spot S, string G, double Fo)> pts = new List<(double, double, Spot, string, double)>();
+                foreach (Spot s in esSpots)
+                {
+                    if (!inSeason && s.Band != "2m") continue;
+                    double d0 = s.DistanceKm;
+                    if (d0 < 400 || d0 > Precursors.MaxHopKm) continue;
+                    double la0, lo0; Geo.Intermediate(s.LatS, s.LonS, s.LatD, s.LonD, 0.5, out la0, out lo0);
+                    pts.Add((la0, lo0, s, "", double.NaN));
+                }
+                if (inSeason)
+                    foreach (GiroStation st in Giro.Stations)
+                    {
+                        DateTime when; double fo = st.LastValue(r => r.FoEs, Giro.FreshMin, out when);
+                        if (double.IsNaN(fo) || fo < 5) continue;
+                        if (pts.Any(q => Geo.DistanceKmFast(q.La, q.Lo, st.Lat, st.Lon) <= 300)) continue;
+                        pts.Add((st.Lat, st.Lon, null, st.Name, fo));
+                    }
                 // 0.9.0: spot Es degli ultimi 90 minuti (prima 60): il F.A.I. dura da 30 a 60 minuti piu' dell'Es in 50 MHz e si continua
                 // almeno un'ora dopo la chiusura dei 6 m (K4GFG 1982 [10]); persiste un'ora o piu' dopo l'Es (Pocock 1988 [35])
-                foreach (Spot s in SpotStore.Recent(AfterEsMin, x => x.HasBoth && x.EsCandidate && !x.IsTep && (x.Band == "6m" || x.Band == "4m" || x.Band == "2m")))
+                foreach (var pt in pts)
                 {
-                    double d = s.DistanceKm;
-                    if (d < 400 || d > Precursors.MaxHopKm) continue;
-                    double la, lo; Geo.Intermediate(s.LatS, s.LonS, s.LatD, s.LonD, 0.5, out la, out lo);
+                    Spot s = pt.S; double la = pt.La, lo = pt.Lo;
                     double lt = ((now.Hour + now.Minute / 60.0 + lo / 15.0) % 24 + 24) % 24;      // ora solare locale sulla nube
-                    if (lt < LowHour) continue;   // 0.9.1: 16-18 bassa probabilita', 18-24 come prima
+                    // 0.9.2: dal tramonto al suolo sulla nube; si avvisa fino alla mezzanotte solare locale
+                    double sm = SunCalc.MinutesFromSunset(la, lo, now);
+                    bool low;
+                    if (!double.IsNaN(sm)) { if (lt < 12 || sm < -LowBeforeSunsetMin) continue; low = sm < 0; }
+                    else { if (lt < LowHour) continue; low = lt < MainHour; }   // giorno o notte polare: regola 0.9.1
                     double km = Geo.DistanceKm(Station.Lat, Station.Lon, la, lo);
                     if (km < MinKm || km > MaxKm) continue;
                     if (Geo.ElevationTo(Station.Lat, Station.Lon, Station.AltKm, la, lo, Hkm) < minEl) continue;
@@ -112,18 +152,34 @@ namespace ELA
                         if (!who.Contains(z)) who.Add(z);
                     }
                     if (who.Count == 0) continue;
-                    FaiCandidate c = new FaiCandidate { Lat = la, Lon = lo, Km = km, Az = Geo.Bearing(Station.Lat, Station.Lon, la, lo), LocalHour = lt, Spot = s, Zone = Chains.ZoneName(la, lo) };
+                    FaiCandidate c = new FaiCandidate { Lat = la, Lon = lo, Km = km, Az = Geo.Bearing(Station.Lat, Station.Lon, la, lo), LocalHour = lt, Spot = s, Zone = Chains.ZoneName(la, lo), SunsetMin = sm, Giro = pt.G, GiroFoEs = pt.Fo, OutSeason = !inSeason };
+                    c.Muf70 = esSpots.Any(q => (q.Band == "4m" || q.Band == "2m") && MidKm(q, la, lo) <= 300);   // 0.9.2: MUF >= 70 MHz (F6DRO)
                     int ki = KnownAt(la, lo);   // 0.9.1: per distanza
                     if (ki >= 0) { c.Known = Known[ki].Name; c.Historic = Known[ki].Historic; }
-                    c.Low = lt < MainHour;
+                    c.Low = low;
                     c.Partners = string.Join(", ", who.Take(6));
                     res.Add(c);
                 }
             }
             // 0.9.1: prima le ore principali, poi i luoghi noti (non storici), poi la distanza
-            Candidates = res.OrderBy(c => c.Low ? 1 : 0).ThenBy(c => c.Known.Length > 0 && !c.Historic ? 0 : 1).ThenBy(c => c.Km).Take(8).ToList();
+            // 0.9.2: a parita' di ora prima le nubi con MUF di almeno 70 MHz
+            Candidates = res.OrderBy(c => c.Low ? 1 : 0).ThenBy(c => c.Muf70 ? 0 : 1).ThenBy(c => c.Known.Length > 0 && !c.Historic ? 0 : 1).ThenBy(c => c.Km).Take(8).ToList();
             Level = FaiSpots.Count > 0 ? 2 : Candidates.Count > 0 ? 1 : 0;
             Text = BuildText();
+        }
+
+        // 0.9.2: dettagli della nube (tramonto, MUF, ionosonda, fuori stagione)
+        static string Extra(FaiCandidate c)
+        {
+            List<string> e = new List<string>();
+            if (!double.IsNaN(c.SunsetMin))
+                e.Add(c.SunsetMin >= 0 ? YAMS.Lang.F("{0:F0} minuti dopo il tramonto sulla nube", c.SunsetMin)
+                                       : YAMS.Lang.F("bassa probabilità: {0:F0} minuti al tramonto sulla nube", -c.SunsetMin));
+            else if (c.Low) e.Add(YAMS.Lang.T("(bassa probabilità: prima delle 18 locali)"));
+            if (c.Muf70) e.Add(YAMS.Lang.T("Es anche in 70 o 144 MHz: MUF di almeno 70 MHz (F6DRO)"));
+            if (c.Giro.Length > 0) e.Add(YAMS.Lang.F("nube vista dalla ionosonda {0} (foEs {1:F1} MHz), senza spot vicini", c.Giro, c.GiroFoEs));
+            if (c.OutSeason) e.Add(YAMS.Lang.T("fuori stagione: Es in 144 MHz"));
+            return e.Count == 0 ? "" : " [" + string.Join("; ", e) + "]";
         }
 
         static string BuildText()
@@ -138,7 +194,7 @@ namespace ELA
             foreach (FaiCandidate c in Candidates.Take(3))
                 l.Add(YAMS.Lang.F("F.A.I. POSSIBILE: nube Es su {0} ({1}), {2:F0} km, QTF {3:F0}°, ore {4:00}:{5:00} locali; linea di massima ricezione su {6}.",
                     c.Known.Length > 0 ? YAMS.Lang.T(c.Known) : c.Zone, Geo.LatLonToLoc(c.Lat, c.Lon, 4), c.Km, c.Az, Math.Floor(c.LocalHour), Math.Floor((c.LocalHour % 1) * 60), c.Partners)
-                    + (c.Low ? " " + YAMS.Lang.T("(bassa probabilità: prima delle 18 locali)") : ""));   // 0.9.1
+                    + Extra(c));   // 0.9.1-0.9.2
             if (Level >= 1 && Candidates.Count > 0 && Station.Valid)   // 0.9.1: peso stagionale [114] [115]
             {
                 int ph = SeasonPhase(DateTime.UtcNow, Station.Lat);
