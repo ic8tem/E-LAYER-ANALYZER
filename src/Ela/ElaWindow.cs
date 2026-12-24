@@ -215,7 +215,20 @@ namespace ELA
             esTabs.Select(Math.Max(0, Math.Min(esTabs.Count - 1, (int)Station.Cfg.GetD("linguetta_es", 0))));
 
             status = new TextBlock { Text = Lang.T("Pronto"), Foreground = Pal.B(Pal.BarMuted), TextTrimming = TextTrimming.CharacterEllipsis };
-            Border sb = new Border { Background = Pal.B(Pal.Track), Padding = new Thickness(8, 3), Child = status };
+            // pulsanti Ko-fi e GitHub, a destra nella barra di stato
+            DockPanel sbLine = new DockPanel();
+            foreach (string[] lk in new[] { new[] { "♥ Ko-fi", "https://ko-fi.com/ic8tem" }, new[] { "GitHub", "https://github.com/" + Updater.Repo } })
+            {
+                Button bl = Ui.B(lk[0]);
+                bl.Padding = new Thickness(8, 0); bl.Margin = new Thickness(8, 0, 0, 0); bl.FontSize = 11;
+                string url = lk[1];
+                ToolTip.SetTip(bl, url);
+                bl.Click += (s3, e3) => Updater.OpenUrl(url);
+                DockPanel.SetDock(bl, Dock.Right);
+                sbLine.Children.Add(bl);
+            }
+            sbLine.Children.Add(status);
+            Border sb = new Border { Background = Pal.B(Pal.Track), Padding = new Thickness(8, 3), Child = sbLine };
 
             DockPanel root = new DockPanel();
             DockPanel.SetDock(topB, Dock.Top); root.Children.Add(topB);
