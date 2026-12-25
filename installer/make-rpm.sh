@@ -5,10 +5,11 @@
 # Uso: installer/make-rpm.sh <rid> <versione> <file .deb> <cartella di uscita>
 set -euo pipefail
 RID="$1"; VERSION="$2"; DEB="$3"; OUT="$4"
+# LIB: librerie richieste con il nome della libreria, uguale in Fedora e openSUSE (i nomi dei pacchetti sono diversi)
 case "$RID" in
-  linux-x64)   ARCH=x86_64 ;;
-  linux-arm64) ARCH=aarch64 ;;
-  linux-arm)   ARCH=armv7hl ;;
+  linux-x64)   ARCH=x86_64;  LIB="()(64bit)" ;;
+  linux-arm64) ARCH=aarch64; LIB="()(64bit)" ;;
+  linux-arm)   ARCH=armv7hl; LIB="" ;;
   *) echo "rid non gestito: $RID"; exit 1 ;;
 esac
 TOP="$(mktemp -d)"
@@ -26,7 +27,7 @@ License:        PolyForm-Noncommercial-1.0.0
 URL:            https://github.com/ic8tem/E-LAYER-ANALYZER
 Packager:       Costantino Cerrotta IC8TEM
 AutoReqProv:    no
-Requires:       fontconfig, libX11, libICE, libSM
+Requires:       fontconfig, libX11.so.6${LIB}, libICE.so.6${LIB}, libSM.so.6${LIB}
 %global debug_package %{nil}
 %global __strip /bin/true
 %global __os_install_post %{nil}
