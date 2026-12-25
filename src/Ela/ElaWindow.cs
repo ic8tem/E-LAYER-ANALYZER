@@ -46,6 +46,7 @@ namespace ELA
         readonly ComboBox cmbTheme;
         YAMS.MainWindow ms;
         bool replaced;
+        YAMS.FinestraMemorizzata placement;
         static bool startedOnce;
 
         public ElaWindow()
@@ -53,9 +54,8 @@ namespace ELA
             string dataDir = AppPaths.DataDir;
             if (Station.Cfg == null) Station.Load(dataDir);
             Title = AppName + " " + Version + " - " + Lang.T("a cura di Costantino IC8TEM") + (Station.Call.Length > 0 && Station.Call != "IC8TEM" ? " " + Lang.F("per {0}", Station.Call) : "");
-            Width = 1600; Height = 980;
-            if (Program.ShotW > 0) { Width = Program.ShotW; Height = Program.ShotH; }
-            WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            if (Program.ShotW > 0) { Width = Program.ShotW; Height = Program.ShotH; WindowStartupLocation = WindowStartupLocation.CenterScreen; }
+            else placement = new YAMS.FinestraMemorizzata(this, k => Station.Cfg.Get(k, null), 1600, 980);   // dimensione, posizione, stato e monitor ricordati, sempre dentro lo schermo (richiesta dell'autore del 20-25/12/2026)
             Background = Pal.B(Pal.Back);
             Foreground = Pal.B(Pal.Fore);
             FontSize = 13;
@@ -327,6 +327,7 @@ namespace ELA
                 Station.Cfg.Set("linguetta2", Math.Max(0, tabs.Selected)); Station.Cfg.Set("linguetta_es", Math.Max(0, esTabs.Selected));
                 es.Save(); bench.Save(); bench50.Save(); fai.Save(); au.Save(); dc.Save(); log.Save();
                 Station.Set(Ui.Up(txtCall), Ui.Up(txtLoc), Ui.V(numAlt), false);
+                if (placement != null) placement.Save(Station.Cfg.Set);
                 Station.Save();
             }
             catch { }
@@ -517,10 +518,8 @@ namespace ELA
         {
             replaced = true;
             int sel = tabs.Selected, esSel = esTabs.Selected;
+            if (placement != null) { placement.Save(Station.Cfg.Set); try { Station.Cfg.Save(); } catch { } }   // la nuova finestra rilegge posizione e dimensione
             ElaWindow w = new ElaWindow();
-            w.WindowStartupLocation = WindowStartupLocation.Manual;
-            w.Position = Position;
-            if (WindowState == WindowState.Normal) { w.Width = Width; w.Height = Height; }
             w.WindowState = WindowState == WindowState.Minimized ? WindowState.Normal : WindowState;
             if (esSel >= 0) w.esTabs.Select(esSel);
             if (sel >= 0) w.tabs.Select(sel);
