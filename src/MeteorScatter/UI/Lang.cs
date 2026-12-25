@@ -34,6 +34,7 @@ namespace YAMS
             new[] { "lt", "Lietuvių" },
             new[] { "pl", "Polski" },
             new[] { "cs", "Čeština" },
+            new[] { "sk", "Slovenčina" },   // tradotto dalla 0.9.2 ma non era in elenco
             new[] { "sl", "Slovenščina" },
             new[] { "hu", "Magyar" },
             new[] { "ro", "Română" },
@@ -76,6 +77,7 @@ namespace YAMS
             new[] { "lt", "lt-LT" },
             new[] { "pl", "pl-PL" },
             new[] { "cs", "cs-CZ" },
+            new[] { "sk", "sk-SK" },
             new[] { "sl", "sl-SI" },
             new[] { "hu", "hu-HU" },
             new[] { "ro", "ro-RO" },
